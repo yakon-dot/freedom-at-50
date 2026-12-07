@@ -68,8 +68,10 @@ function readIdentities(pbx) {
   const ids = readIdentities(pbx);
   assert.match(ids.debug, new RegExp(`PRODUCT_BUNDLE_IDENTIFIER = ${DEV_BUNDLE_ID};`));
   assert.match(ids.debug, /ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;/);
+  assert.match(ids.debug, /TARGETED_DEVICE_FAMILY = "1,2";/);
   assert.match(ids.release, new RegExp(`PRODUCT_BUNDLE_IDENTIFIER = ${PROD_BUNDLE_ID};`));
   assert.match(ids.release, /ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;/);
+  assert.match(ids.release, /TARGETED_DEVICE_FAMILY = 1;/);
   assert.match(pbx, /release\.xcconfig/);
   assert.match(pbx, /Write Freedom native env/);
   assert.match(pbx, /isDevBuild: true/);

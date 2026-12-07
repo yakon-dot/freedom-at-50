@@ -11,10 +11,12 @@ Freedom remains a static PWA on GitHub Pages. Capacitor adds a separate native i
 
 Xcode then splits identities by configuration (re-applied after every `cap:sync`):
 
-| Configuration | Bundle ID | Display name | App icon |
-|---------------|-----------|--------------|----------|
-| **Release** | `com.yakondot.freedom` | `Freedom` | `AppIcon` |
-| **Debug** | `com.yakondot.freedom.dev` | `Freedom Dev` | `AppIconDev` (existing yellow-dot icon + DEV ribbon) |
+| Configuration | Bundle ID | Display name | App icon | Devices |
+|---------------|-----------|--------------|----------|---------|
+| **Release** | `com.yakondot.freedom` | `Freedom` | `AppIcon` | iPhone only (`TARGETED_DEVICE_FAMILY = 1`) |
+| **Debug** | `com.yakondot.freedom.dev` | `Freedom Dev` | `AppIconDev` (existing yellow-dot icon + DEV ribbon) | iPhone + iPad (`TARGETED_DEVICE_FAMILY = 1,2`) |
+
+V2 Phase 1 enables native iPad on **Freedom Dev (Debug)** only. Production Release stays iPhone-only until adaptive iPad UI is approved for ship. `apply-ios-dev-identity.mjs` re-applies this device-family split after every `cap:sync`.
 
 Apple Developer App ID `com.yakondot.freedom.dev` (description **Freedom Dev**) is registered on the same team. Debug and Release can be installed side by side; each app has its own sandbox, so financial storage, native mirror, local notifications, and backup cache stay separate without renaming storage keys.
 

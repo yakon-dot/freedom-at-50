@@ -64,14 +64,13 @@ const nativeEnv = fs.readFileSync(path.join(root, "freedom-native-env.js"), "utf
   console.log("PASS: layout mode stays out of personal financial state");
 }
 
-/* No Phase 0 visual adaptive CSS / sidebar / iPad family change. */
+/* Phase 0/1: no card grids or sidebar yet; device family split is Debug iPad / Release iPhone. */
 {
-  assert.equal(/body\.layout-wide\s*\{/.test(index), false);
   assert.equal(/layout-wide[^{]*\{[^}]*grid-template-columns:\s*repeat\(2/.test(index), false);
   assert.equal(/detail-sidebar|layout-sidebar/.test(index), false);
+  assert.match(pbx, /TARGETED_DEVICE_FAMILY = "1,2";/);
   assert.match(pbx, /TARGETED_DEVICE_FAMILY = 1;/);
-  assert.equal(/TARGETED_DEVICE_FAMILY = 1,2;/.test(pbx), false);
-  console.log("PASS: no wide visual CSS, no sidebar, iPhone-only device family retained");
+  console.log("PASS: no sidebar/two-column yet; Debug iPad + Release iPhone family retained");
 }
 
 /* Dev / production isolation unchanged. */

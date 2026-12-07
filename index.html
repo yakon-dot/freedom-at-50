@@ -877,8 +877,16 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     /* Shared Notes header origin: wallpaper, description, Add note and list padding
        all measure from the same safe-area top so Safari and standalone PWA stay aligned. */
     --notes-safe-top:env(safe-area-inset-top,0px);
+    /* Portrait-phone defaults. Wide/landscape caps below keep paper + Add above the nav. */
     --notes-paper-bottom:61.5vw;
     --notes-desc-top:39.2vw;
+  }
+  /* iPad / landscape: vw-tall paper fills the short viewport and traps scroll + Add hits in the nav. */
+  @media (orientation:landscape),(min-width:900px){
+    body.notes-active-v318{
+      --notes-paper-bottom:min(61.5vw,34dvh);
+      --notes-desc-top:min(39.2vw,22dvh);
+    }
   }
   html:has(body.notes-active-v318){background:#f0d8c2!important;overscroll-behavior-y:none}
   body.notes-active-v318::before{
@@ -900,7 +908,7 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     position:relative;z-index:5;
     /* Compact stack: paper → ~14px → Add note → ~22px → first card. */
     padding:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 72px) 16px calc(180px + var(--safe-bottom));
-    min-height:calc(100dvh + 75vw);
+    min-height:calc(100dvh + min(75vw,42dvh));
   }
   body.notes-active-v318 #notes .notes-hero{
     position:fixed;left:0;right:0;z-index:2;pointer-events:none;
@@ -926,12 +934,12 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     /* ~14px below the yellow scrap bottom. */
     top:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 14px);
     display:flex;justify-content:flex-end;align-items:center;
-    margin:0;pointer-events:none;
+    margin:0;pointer-events:auto;
     /* Avoid any inherited transform/filter creating a fixed containing block. */
     transform:none;filter:none;will-change:auto;
   }
   body.notes-active-v318 #notes #toggleAddNote{
-    pointer-events:auto;
+    pointer-events:auto;touch-action:manipulation;
     border:0;background:#ffd52a;color:#101010;
     padding:8px 13px;border-radius:999px;font-size:13px;font-weight:760;
     box-shadow:
@@ -952,12 +960,13 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     display:grid;gap:12px;position:relative;z-index:5;
   }
   body.notes-active-v318 #notes .note-card.card{
-    position:relative;overflow:hidden;
+    position:relative;overflow:hidden;touch-action:pan-y;
     border:1px solid rgba(80,55,30,.08);
     border-left:0;
     border-radius:20px;
     padding:11px 12px 10px 21px;
-    /* Accent strip + body fill abut at 12px — no gap/seam between colour and card. */
+    /* Accent strip + body fill abut at 12px — no gap/seam between colour and card.
+       Opaque fill — no backdrop-filter (WKWebView otherwise pans the card layer alone). */
     background-color:transparent;
     background-image:
       linear-gradient(180deg,var(--note-accent-hi,var(--note-accent)) 0%,var(--note-accent) 46%,var(--note-accent-lo,var(--note-accent)) 100%),
@@ -966,7 +975,6 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     background-size:12px 100%,calc(100% - 12px) 100%,calc(100% - 12px) 100%;
     background-position:left top,12px top,12px top;
     background-repeat:no-repeat;
-    backdrop-filter:blur(12px) saturate(1.02);-webkit-backdrop-filter:blur(12px) saturate(1.02);
     box-shadow:
       0 5px 12px rgba(55,35,15,.24),
       0 2px 4px rgba(55,35,15,.14),
@@ -1455,7 +1463,7 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
 @media(min-width:600px){main{padding-left:28px;padding-right:28px}.overview-support{grid-template-columns:repeat(2,1fr)}}
 
 /* ===== Freedom v1.8.5 mobile overview ===== */
-@media(max-width:820px){
+@media screen{/* adaptive shell: designed UI at all widths */
   .overview-mobile{
     min-height:calc(100dvh - var(--safe-bottom));
     margin:-4px -18px -106px;
@@ -1553,7 +1561,7 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
 
 
 /* ===== Overview full-page integration + glass refinement ===== */
-@media(max-width:820px){
+@media screen{/* adaptive shell: designed UI at all widths */
   body.overview-active .app > header{display:none}
   body.overview-active .app > main{padding-top:0}
   body.overview-active .overview-mobile{margin-top:0}
@@ -1569,7 +1577,7 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
 
 
 /* ===== Dots app: established Overview + Journey visual system ===== */
-@media(max-width:820px){
+@media screen{/* adaptive shell: designed UI at all widths */
   /* Still Overview wallpaper lives on the body so glass cards can see it */
   body.overview-active-v300{
     background:transparent;
@@ -2776,7 +2784,7 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
 
 /* ===== Freedom v1.8.5 mobile home ===== */
 .mobile183{display:none}
-@media(max-width:820px){
+@media screen{/* adaptive shell: designed UI at all widths */
   body.home183{overflow:hidden}
   body.home183 .app, body.home183 .bottom-nav{visibility:hidden}
 
@@ -3888,8 +3896,28 @@ body.home183 .demo183.is-demo-active{
   animation:none;opacity:1;will-change:auto;
   box-shadow:0 0 12px 2px rgba(96,170,117,.3);
 }
-@media(min-width:821px){.demo183-wrap{display:none!important}}
-@media(min-width:821px){.mobile183{display:none!important}}
+/* Phase 1: Home + Demo remain available on wide viewports (no 821px hide). */
+
+/* ===== Phase 1 adaptive shell (wide viewports) =====
+   Temporary single-column shell: existing cards/nav/wallpapers, wider max width,
+   horizontal safe-area. No two-column grid or detail sidebar yet. */
+body.layout-wide .app{
+  max-width:min(980px,100%);
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+}
+body.layout-wide .bottom-nav{
+  padding-left:calc(8px + env(safe-area-inset-left,0px));
+  padding-right:calc(8px + env(safe-area-inset-right,0px));
+}
+body.layout-wide .mobile183 .inner183{
+  padding-left:calc(28px + env(safe-area-inset-left,0px));
+  padding-right:calc(28px + env(safe-area-inset-right,0px));
+}
+body.layout-wide .freedom-landscape{
+  padding-left:calc(28px + env(safe-area-inset-left,0px));
+  padding-right:calc(28px + env(safe-area-inset-right,0px));
+}
 
 /* ===== Freedom mobile zoom + phone landscape fallback (Patricia) =====
    Phone landscape must cover in the same style pass as rotation.
@@ -3934,10 +3962,18 @@ body.home183 .demo183.is-demo-active{
     animation:none;clip-path:inset(0 0 0 0);
   }
 }
-/* Synchronous CSS cover for phone landscape (max-height = short side). */
+/* Synchronous CSS cover for phone landscape (max-height = short side).
+   body.freedom-wide-device is set from screen short-side (stable across Split View),
+   so iPad multitasking windows cannot false-trigger Patricia via viewport height alone. */
 @media (orientation:landscape) and (hover:none) and (pointer:coarse) and (max-height:599px){
-  .freedom-landscape{display:flex}
-  .app,.bottom-nav,.mobile183,.demo183-wrap,.update-banner,.freedom-save-fail-banner,.save-note{
+  body:not(.freedom-wide-device) .freedom-landscape{display:flex}
+  body:not(.freedom-wide-device) .app,
+  body:not(.freedom-wide-device) .bottom-nav,
+  body:not(.freedom-wide-device) .mobile183,
+  body:not(.freedom-wide-device) .demo183-wrap,
+  body:not(.freedom-wide-device) .update-banner,
+  body:not(.freedom-wide-device) .freedom-save-fail-banner,
+  body:not(.freedom-wide-device) .save-note{
     visibility:hidden!important;pointer-events:none!important;
   }
 }
@@ -9011,6 +9047,8 @@ function hidePatriciaNote(id){
   syncPatriciaStickyLayerClass();
   if(layer&&!layer.children.length){layer.hidden=true;layer.classList.remove("is-sticky-centered");}
 }
+/* Home navigation IIFE is outside this scope — expose for leave-Home hide-without-dismiss. */
+window.hidePatriciaNote=hidePatriciaNote;
 function hideOtherPatriciaNotes(keepId){
   const layer=byId("patriciaNoteLayer");
   if(!layer)return;
@@ -9072,8 +9110,22 @@ function renderPatriciaNote(note,options){
   }
   return wrap;
 }
+/* Contextual Demo notes (Life Happens / Runaway Money / credit-card complete)
+   must not interrupt the first guided Demo tour. First-visit stickies (home,
+   journeyFirst, goalsFirst, pensionFirst) remain the onboarding voice.
+   Hold until first-time onboarding is marked complete; do not consume the
+   once-per-session triggered flag while held. */
+function demoContextualNotesHeldForOnboarding(){
+  return !!(window.freedomMakeItYours
+    &&typeof window.freedomMakeItYours.isFirstTimeDone==="function"
+    &&!window.freedomMakeItYours.isFirstTimeDone());
+}
+function isContextualDemoPatriciaNote(key){
+  return key==="lifeHappens"||key==="runawayMoney"||key==="creditCardComplete";
+}
 function showPatriciaNoteIfNeeded(key){
   if(!demoMode)return;
+  if(isContextualDemoPatriciaNote(key)&&demoContextualNotesHeldForOnboarding())return;
   const note=PATRICIA_NOTE_COPY[key];
   if(!note||demoSession.dismissedNotes[note.id])return;
   renderPatriciaNote(note);
@@ -9445,12 +9497,14 @@ window.archiveCompletedActiveItem=function(kind,itemName){
 };
 function checkDemoLifeHappensNote(){
   if(!demoMode||demoSession.triggered.lifeHappens)return;
+  if(demoContextualNotesHeldForOnboarding())return;
   demoSession.triggered.lifeHappens=true;
   persistDemoSession();
   setTimeout(()=>showPatriciaNoteIfNeeded("lifeHappens"),420);
 }
 function checkDemoRunawayMoneyNote(key,amount){
   if(!demoMode||demoSession.triggered.runawayMoney||amount<=0||!key.startsWith("custom:"))return;
+  if(demoContextualNotesHeldForOnboarding())return;
   const g=state.customGoals[Number(key.slice(7))];
   if(!g||g.name!=="Runaway Money")return;
   demoSession.triggered.runawayMoney=true;
@@ -9886,7 +9940,18 @@ async function activateFreshPersonal(opts){
   render();
   if(!opts.skipHome&&typeof window.showHome==="function")window.showHome();
 }
-window.freedomDemo={openEntry:openDemoEntryFlow,exit:exitDemo,onHomeShown:handleDemoHomeShown,isActive:()=>demoMode};
+window.freedomDemo={
+  openEntry:openDemoEntryFlow,
+  exit:exitDemo,
+  onHomeShown:handleDemoHomeShown,
+  isActive:()=>demoMode,
+  /* Test hooks — contextual onboarding priority */
+  _contextualNotesHeldForTests:demoContextualNotesHeldForOnboarding,
+  _checkLifeHappensNoteForTests:checkDemoLifeHappensNote,
+  _checkRunawayMoneyNoteForTests:checkDemoRunawayMoneyNote,
+  _showPatriciaNoteIfNeededForTests:showPatriciaNoteIfNeeded,
+  _demoSessionTriggeredForTests:()=>({...demoSession.triggered})
+};
 window.freedomDev={
   resetFreshStart:resetFreedomFreshStart,
   activateFreshPersonal:activateFreshPersonal,
@@ -14817,7 +14882,8 @@ function freedomBootNavPreview(open){
     closeLegalSub();
   }
   function showHome(){
-    if(!isMobile())return;
+    /* Phase 1 adaptive shell: Home is available on all viewport widths (iPad included).
+       isMobile() remains for legacy callers but must not gate Home visibility. */
     /* Unresolved / unfinished companion selection must never land on Home. */
     if(window.freedomCompanionSelect&&typeof window.freedomCompanionSelect.isPending==="function"&&window.freedomCompanionSelect.isPending())return;
     document.body.classList.remove("overview-active","overview-active-v300","journey-active-v313","goals-active-v314","pension-active-v315","notes-active-v318","archive-active-v316","victories-active-v317");
@@ -14833,9 +14899,26 @@ function freedomBootNavPreview(open){
       window.FreedomSubscriptionGate.syncReadOnlyUi();
     }
   }
+  function syncBodyThemeFromActivePage(){
+    /* When Home closes without page(), restore designed theme for the still-active .page
+       so legacy chrome (header / grey cards / black Notes) cannot flash underneath overlays. */
+    const active=document.querySelector(".page.active");
+    const id=active&&active.id;
+    document.body.classList.toggle("overview-active-v300",id==="overview");
+    document.body.classList.toggle("journey-active-v313",id==="journey");
+    document.body.classList.toggle("goals-active-v314",id==="goals");
+    document.body.classList.toggle("pension-active-v315",id==="pension");
+    document.body.classList.toggle("notes-active-v318",id==="notes");
+    document.body.classList.toggle("archive-active-v316",id==="archive");
+    document.body.classList.toggle("victories-active-v317",id==="victories");
+    document.body.classList.remove("overview-active");
+  }
   function hideHome(){
     document.body.classList.remove("home183");
     if(home)home.setAttribute("aria-hidden","true");
+    /* Hide without dismissing — returning to Home restores via onHomeShown. */
+    if(typeof window.hidePatriciaNote==="function")window.hidePatriciaNote("home");
+    syncBodyThemeFromActivePage();
     if(window.FreedomSubscriptionGate&&typeof window.FreedomSubscriptionGate.syncReadOnlyUi==="function"){
       window.FreedomSubscriptionGate.syncReadOnlyUi();
     }
@@ -14895,6 +14978,16 @@ function freedomBootNavPreview(open){
         }
         return;
       }
+      /* Change companion: present overlay while Home still covers .app, then let
+         presentCompanionSelect call hideHome. Hiding first flashes legacy page chrome. */
+      if(key==="companion"){
+        closeMore();
+        const opened=window.freedomCompanionSelect&&typeof window.freedomCompanionSelect.openForChange==="function"
+          ? window.freedomCompanionSelect.openForChange()
+          : false;
+        if(!opened&&!document.body.classList.contains("home183"))showHome();
+        return;
+      }
       hideHome();
       closeMore();
       if(key==="archive"){
@@ -14907,12 +15000,6 @@ function freedomBootNavPreview(open){
       }
       if(key==="reminders"){
         if(typeof window.openFreedomRemindersPanel==="function")window.openFreedomRemindersPanel();
-        return;
-      }
-      if(key==="companion"){
-        if(window.freedomCompanionSelect&&typeof window.freedomCompanionSelect.openForChange==="function"){
-          window.freedomCompanionSelect.openForChange();
-        }
         return;
       }
       /* Unknown More keys stay on Home — never open the retired legacy More page. */
@@ -14951,7 +15038,6 @@ function freedomBootNavPreview(open){
   });
 
   window.addEventListener("load",()=>{
-    if(!isMobile()){ hideHome(); return; }
     if(window.__FREEDOM_FROM_REMINDER__){
       if(typeof window.freedomOpenHomeFromReminder==="function"){
         window.freedomOpenHomeFromReminder({force:true,cleanUrl:true});
@@ -14970,12 +15056,12 @@ function freedomBootNavPreview(open){
     if(!document.body.classList.contains("home183")) return;
     showHome();
   });
-  window.addEventListener("resize",()=>{if(!isMobile())hideHome()});
+  /* Phase 1: do not hide Home when the viewport grows — adaptive shell keeps Home on iPad/wide. */
 })();
 
-/* Viewport layout mode (Phase 0 foundations).
+/* Viewport layout mode (Phase 0–1 foundations).
    Independent of isMobile() / Home gating. Never written into personal financial state.
-   layout-wide currently has no visual CSS — class only, for future adaptive work. */
+   layout-wide enables the Phase 1 adaptive shell (wider column + safe-area), not grids/sidebar. */
 (function(){
   const WIDE_MIN_WIDTH_PX=900;
   /* Phone short side stays below this CSS px value. iPhone ~390–440; iPad mini ~744. */
@@ -15006,12 +15092,15 @@ function freedomBootNavPreview(open){
     return isPhoneSizedScreen()&&isLandscapeOrientation()&&isCoarseTouch();
   }
   function syncLayoutMode(){
+    const phoneSized=isPhoneSizedScreen();
     const phoneLandscape=shouldRestrictPhoneLandscape();
     const wide=wideMq.matches&&!phoneLandscape;
+    /* Wide-device uses physical screen short-side — stable in Split View / Stage Manager. */
+    document.body.classList.toggle("freedom-wide-device",!phoneSized);
     document.body.classList.toggle("layout-wide",wide);
     document.body.classList.toggle("layout-narrow",!wide);
     document.body.classList.toggle("freedom-phone-landscape",phoneLandscape);
-    return {wide,narrow:!wide,phoneLandscape};
+    return {wide,narrow:!wide,phoneLandscape,wideDevice:!phoneSized};
   }
 
   window.FreedomViewportLayout={
@@ -15020,6 +15109,7 @@ function freedomBootNavPreview(open){
     sync:syncLayoutMode,
     isWide:()=>document.body.classList.contains("layout-wide"),
     isNarrow:()=>document.body.classList.contains("layout-narrow"),
+    isWideDevice:()=>document.body.classList.contains("freedom-wide-device"),
     shouldRestrictPhoneLandscape,
     screenShortSidePx,
     isLandscapeOrientation,

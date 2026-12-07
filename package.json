@@ -18,7 +18,10 @@
     "test:subscription-gate": "node scripts/test-subscription-gate.mjs",
     "test:privacy-prerelease": "node scripts/test-privacy-prerelease.mjs",
     "test:legal-support-links": "node scripts/test-legal-support-links.mjs",
-    "test:viewport-layout-phase0": "node scripts/test-viewport-layout-phase0.mjs"
+    "test:viewport-layout-phase0": "node scripts/test-viewport-layout-phase0.mjs",
+    "test:adaptive-shell-phase1": "node scripts/test-adaptive-shell-phase1.mjs",
+    "test:phase1-ipad-regressions": "node scripts/test-phase1-ipad-regressions.mjs",
+    "test:demo-contextual-onboarding": "node scripts/test-demo-contextual-onboarding-priority.mjs"
   },
   "dependencies": {
     "@capacitor/browser": "^8.0.5",

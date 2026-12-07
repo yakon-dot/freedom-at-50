@@ -52,10 +52,22 @@ function ensureReleaseXcconfigReference(pbx) {
   return pbx;
 }
 
+function replaceTargetDeviceFamily(pbx, configName, family) {
+  const pattern = new RegExp(
+    `(504EC31[78]1FED79650016851F \\/\\* ${configName} \\*\\/ = \\{[\\s\\S]*?TARGETED_DEVICE_FAMILY = )[^;]+;`,
+    "m"
+  );
+  assert.match(pbx, pattern, `Missing TARGETED_DEVICE_FAMILY in ${configName}`);
+  return pbx.replace(pattern, `$1${family};`);
+}
+
 function applyPbxIdentities(pbx) {
   let next = ensureReleaseXcconfigReference(pbx);
   next = replaceTargetBundleAndIcon(next, "Debug", DEV_BUNDLE_ID, "AppIconDev");
   next = replaceTargetBundleAndIcon(next, "Release", PROD_BUNDLE_ID, "AppIcon");
+  /* Freedom Dev (Debug) enables native iPad; production Release stays iPhone-only until V2 ships. */
+  next = replaceTargetDeviceFamily(next, "Debug", '"1,2"');
+  next = replaceTargetDeviceFamily(next, "Release", "1");
   return next;
 }
 
@@ -114,8 +126,10 @@ function main() {
   assert.ok(releaseBlock, "Release target configuration missing");
   assert.match(debugBlock[0], new RegExp(`PRODUCT_BUNDLE_IDENTIFIER = ${DEV_BUNDLE_ID};`));
   assert.match(debugBlock[0], /ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;/);
+  assert.match(debugBlock[0], /TARGETED_DEVICE_FAMILY = "1,2";/);
   assert.match(releaseBlock[0], new RegExp(`PRODUCT_BUNDLE_IDENTIFIER = ${PROD_BUNDLE_ID};`));
   assert.match(releaseBlock[0], /ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;/);
+  assert.match(releaseBlock[0], /TARGETED_DEVICE_FAMILY = 1;/);
   assert.equal(
     (pbx.match(new RegExp(`PRODUCT_BUNDLE_IDENTIFIER = ${DEV_BUNDLE_ID};`, "g")) || []).length,
     1
@@ -130,11 +144,11 @@ function main() {
       DEV_BUNDLE_ID +
       " / " +
       DEV_DISPLAY_NAME +
-      " / AppIconDev; Release=" +
+      " / AppIconDev / iPhone+iPad; Release=" +
       PROD_BUNDLE_ID +
       " / " +
       PROD_DISPLAY_NAME +
-      " / AppIcon"
+      " / AppIcon / iPhone-only"
   );
 }
 
