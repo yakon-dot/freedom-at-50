@@ -3891,7 +3891,13 @@ body.home183 .demo183.is-demo-active{
 @media(min-width:821px){.demo183-wrap{display:none!important}}
 @media(min-width:821px){.mobile183{display:none!important}}
 
-/* ===== Freedom mobile zoom + portrait-only landscape fallback ===== */
+/* ===== Freedom mobile zoom + phone landscape fallback (Patricia) =====
+   Phone landscape must cover in the same style pass as rotation.
+   On rotate, CSS width often exceeds 820px before JS runs, which would
+   briefly reveal the desktop fallback. The max-height:599px term matches
+   PHONE_SHORT_SIDE_MAX_PX so iPad / wide viewports stay unrestricted.
+   body.freedom-phone-landscape remains the JS/aria authority (screen
+   short-side + screen.orientation; no visualViewport). */
 .freedom-landscape{
   display:none;position:fixed;inset:0;z-index:10000;
   align-items:center;justify-content:center;text-align:center;
@@ -3928,11 +3934,23 @@ body.home183 .demo183.is-demo-active{
     animation:none;clip-path:inset(0 0 0 0);
   }
 }
-@media (orientation:landscape) and (hover:none) and (pointer:coarse){
+/* Synchronous CSS cover for phone landscape (max-height = short side). */
+@media (orientation:landscape) and (hover:none) and (pointer:coarse) and (max-height:599px){
   .freedom-landscape{display:flex}
   .app,.bottom-nav,.mobile183,.demo183-wrap,.update-banner,.freedom-save-fail-banner,.save-note{
     visibility:hidden!important;pointer-events:none!important;
   }
+}
+/* JS authority class — keeps overlay up through the rotate event tick and drives aria/sign. */
+body.freedom-phone-landscape .freedom-landscape{display:flex}
+body.freedom-phone-landscape .app,
+body.freedom-phone-landscape .bottom-nav,
+body.freedom-phone-landscape .mobile183,
+body.freedom-phone-landscape .demo183-wrap,
+body.freedom-phone-landscape .update-banner,
+body.freedom-phone-landscape .freedom-save-fail-banner,
+body.freedom-phone-landscape .save-note{
+  visibility:hidden!important;pointer-events:none!important;
 }
 
 /* Goal + Journey card collapsible sections — Your Plan / Money Movements */
@@ -4116,7 +4134,7 @@ body.pension-active-v315 #pension .pension-action-row .save-btn[data-save-pensio
 
 </style>
 </head>
-<body class="home183 overview-active-v300">
+<body class="home183 overview-active-v300 layout-narrow">
 <div id="freedomSplash" class="freedom-splash is-particle-loading" role="presentation" aria-hidden="true">
   <canvas class="freedom-splash-particles" id="freedomSplashParticles" aria-hidden="true"></canvas>
   <img class="freedom-splash-logo" src="./assets/freedom-logo-horizontal.png" alt="" width="1547" height="302">
@@ -14955,40 +14973,113 @@ function freedomBootNavPreview(open){
   window.addEventListener("resize",()=>{if(!isMobile())hideHome()});
 })();
 
-// Disable accidental pinch zoom on touch devices; portrait-only landscape fallback.
+/* Viewport layout mode (Phase 0 foundations).
+   Independent of isMobile() / Home gating. Never written into personal financial state.
+   layout-wide currently has no visual CSS — class only, for future adaptive work. */
+(function(){
+  const WIDE_MIN_WIDTH_PX=900;
+  /* Phone short side stays below this CSS px value. iPhone ~390–440; iPad mini ~744. */
+  const PHONE_SHORT_SIDE_MAX_PX=599;
+  const coarseMq=window.matchMedia("(hover: none) and (pointer: coarse)");
+  const wideMq=window.matchMedia("(min-width: "+WIDE_MIN_WIDTH_PX+"px)");
+
+  function screenShortSidePx(){
+    return Math.min(screen.width||0,screen.height||0);
+  }
+  function isPhoneSizedScreen(){
+    const shortSide=screenShortSidePx();
+    return shortSide>0&&shortSide<=PHONE_SHORT_SIDE_MAX_PX;
+  }
+  function isLandscapeOrientation(){
+    const type=screen.orientation&&screen.orientation.type;
+    if(typeof type==="string"&&type.length){
+      return type.startsWith("landscape");
+    }
+    /* Fallback uses screen edges, not visualViewport / layout viewport height,
+       so the on-screen keyboard does not flip orientation. */
+    return (screen.width||0)>(screen.height||0);
+  }
+  function isCoarseTouch(){
+    return coarseMq.matches;
+  }
+  function shouldRestrictPhoneLandscape(){
+    return isPhoneSizedScreen()&&isLandscapeOrientation()&&isCoarseTouch();
+  }
+  function syncLayoutMode(){
+    const phoneLandscape=shouldRestrictPhoneLandscape();
+    const wide=wideMq.matches&&!phoneLandscape;
+    document.body.classList.toggle("layout-wide",wide);
+    document.body.classList.toggle("layout-narrow",!wide);
+    document.body.classList.toggle("freedom-phone-landscape",phoneLandscape);
+    return {wide,narrow:!wide,phoneLandscape};
+  }
+
+  window.FreedomViewportLayout={
+    WIDE_MIN_WIDTH_PX,
+    PHONE_SHORT_SIDE_MAX_PX,
+    sync:syncLayoutMode,
+    isWide:()=>document.body.classList.contains("layout-wide"),
+    isNarrow:()=>document.body.classList.contains("layout-narrow"),
+    shouldRestrictPhoneLandscape,
+    screenShortSidePx,
+    isLandscapeOrientation,
+    isPhoneSizedScreen
+  };
+
+  syncLayoutMode();
+  wideMq.addEventListener("change",syncLayoutMode);
+  coarseMq.addEventListener("change",syncLayoutMode);
+  if(screen.orientation&&typeof screen.orientation.addEventListener==="function"){
+    screen.orientation.addEventListener("change",syncLayoutMode);
+  }
+  window.addEventListener("orientationchange",syncLayoutMode);
+  window.addEventListener("resize",syncLayoutMode);
+  /* Intentionally no visualViewport listener — keyboard height must not drive layout or Patricia. */
+})();
+
+// Disable accidental pinch zoom on touch devices; phone landscape Patricia fallback.
 (function(){
   ["gesturestart","gesturechange","gestureend"].forEach(type=>{
     document.addEventListener(type,e=>{e.preventDefault()},{passive:false});
   });
-  const landscapeMq=window.matchMedia("(orientation: landscape) and (hover: none) and (pointer: coarse)");
   const overlay=document.getElementById("freedomLandscape");
   const sign=overlay?.querySelector(".freedom-landscape-sign");
   const signDelayMs=800;
   let signDelayTimer=null;
+  function phoneLandscapeActive(){
+    return document.body.classList.contains("freedom-phone-landscape");
+  }
   function resetSignAnimation(){
     if(signDelayTimer){clearTimeout(signDelayTimer);signDelayTimer=null}
     if(sign)sign.classList.remove("is-writing");
   }
   function scheduleSignAnimation(){
     resetSignAnimation();
-    if(!landscapeMq.matches||!sign)return;
+    if(!phoneLandscapeActive()||!sign)return;
     signDelayTimer=setTimeout(()=>{
       signDelayTimer=null;
-      if(!landscapeMq.matches||!sign)return;
+      if(!phoneLandscapeActive()||!sign)return;
       sign.classList.add("is-writing");
     },signDelayMs);
   }
   function syncLandscapeOverlay(){
+    if(window.FreedomViewportLayout)window.FreedomViewportLayout.sync();
     if(!overlay)return;
-    const on=landscapeMq.matches;
+    const on=phoneLandscapeActive();
     overlay.setAttribute("aria-hidden",on?"false":"true");
     if(on)scheduleSignAnimation();
     else resetSignAnimation();
   }
   syncLandscapeOverlay();
-  landscapeMq.addEventListener("change",syncLandscapeOverlay);
+  if(screen.orientation&&typeof screen.orientation.addEventListener==="function"){
+    screen.orientation.addEventListener("change",syncLandscapeOverlay);
+  }
+  window.addEventListener("orientationchange",syncLandscapeOverlay);
+  window.addEventListener("resize",syncLandscapeOverlay);
   function tryPortraitLock(){
     if(!window.matchMedia("(display-mode: standalone)").matches)return;
+    /* Only attempt OS portrait lock on phone-sized screens. Wider devices may use landscape later. */
+    if(window.FreedomViewportLayout&&!window.FreedomViewportLayout.isPhoneSizedScreen())return;
     const lock=screen.orientation?.lock;
     if(typeof lock!=="function")return;
     lock.call(screen.orientation,"portrait").catch(()=>{});

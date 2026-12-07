@@ -17,7 +17,8 @@
     "test:native-purchases": "node scripts/test-native-purchases.mjs",
     "test:subscription-gate": "node scripts/test-subscription-gate.mjs",
     "test:privacy-prerelease": "node scripts/test-privacy-prerelease.mjs",
-    "test:legal-support-links": "node scripts/test-legal-support-links.mjs"
+    "test:legal-support-links": "node scripts/test-legal-support-links.mjs",
+    "test:viewport-layout-phase0": "node scripts/test-viewport-layout-phase0.mjs"
   },
   "dependencies": {
     "@capacitor/browser": "^8.0.5",
