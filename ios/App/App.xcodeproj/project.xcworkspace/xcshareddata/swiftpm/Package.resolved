@@ -1,5 +1,5 @@
 {
-  "originHash" : "6501ab47fac23ddbc8090be7f313795e7d6108036c954ab74ea6495f30f148c3",
+  "originHash" : "9ba3ed1851e0cc19c2270d04cea587cebb7c7ece5b911741a8164e01eee304d6",
   "pins" : [
     {
       "identity" : "capacitor-swift-pm",
@@ -17,6 +17,24 @@
       "state" : {
         "revision" : "549c18ad9d9bb70d05df37cc3f6f7aa7f5d0ee52",
         "version" : "2.0.1"
+      }
+    },
+    {
+      "identity" : "purchases-hybrid-common",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RevenueCat/purchases-hybrid-common.git",
+      "state" : {
+        "revision" : "c74f91e3e0bb1bfcec2f327b62df8e1fcee5c0f5",
+        "version" : "20.10.0"
+      }
+    },
+    {
+      "identity" : "purchases-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RevenueCat/purchases-ios-spm",
+      "state" : {
+        "revision" : "5f7c6a01399038a20fe568d4c68db66b55865f6c",
+        "version" : "5.103.1"
       }
     }
   ],

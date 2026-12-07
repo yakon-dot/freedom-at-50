@@ -49,7 +49,15 @@ assert.match(sw, /freedom-subscription-gate\.js/);
 assert.equal(!!pkg.scripts["test:subscription-gate"], true);
 assert.match(gateSrc, /FreedomSubscriptionGate/);
 assert.match(gateSrc, /buildOfferCopy/);
+assert.match(gateSrc, /isDevPremiumOverride/);
+assert.match(gateSrc, /dev-premium-override/);
+assert.match(gateSrc, /unlockPremiumWithoutPurchases/);
+assert.match(gateSrc, /com\.yakondot\.freedom\.dev/);
 assert.match(purchasesSrc, /unwrapCustomerInfo/);
+const envSrc = fs.readFileSync(path.join(root, "freedom-native-env.js"), "utf8");
+assert.match(envSrc, /unlockPremiumWithoutPurchases:\s*false/);
+assert.match(envSrc, /bundleId:\s*"com\.yakondot\.freedom"/);
+assert.equal(/unlockPremiumWithoutPurchases:\s*true/.test(envSrc), false);
 console.log("PASS: source contracts for Phase 2 subscription gate");
 
 function loadGate(opts) {
@@ -75,6 +83,12 @@ function loadGate(opts) {
     },
     Capacitor: opts.capacitor,
     FreedomNativePurchases: opts.purchases,
+    FREEDOM_NATIVE_ENV: opts.nativeEnv || {
+      flavor: "production",
+      isDevBuild: false,
+      bundleId: "com.yakondot.freedom",
+      unlockPremiumWithoutPurchases: false
+    },
     freedomDemo: opts.freedomDemo || { isActive: () => false },
     enterDemo: opts.enterDemo || (() => {})
   };
@@ -83,6 +97,13 @@ function loadGate(opts) {
   vm.runInNewContext(gateSrc, sandbox, { filename: "freedom-subscription-gate.js" });
   return { api: sandbox.FreedomSubscriptionGate, store, sandbox };
 }
+
+const DEV_PREMIUM_ENV = {
+  flavor: "dev",
+  isDevBuild: true,
+  bundleId: "com.yakondot.freedom.dev",
+  unlockPremiumWithoutPurchases: true
+};
 
 function mockPurchases({ isPro, product, cancelled }) {
   const entitlement = isPro
@@ -515,6 +536,139 @@ function mockPurchases({ isPro, product, cancelled }) {
   );
   gate.hidePaywall();
   console.log("PASS: renew paywall dismiss returns to tab without enabling edits");
+}
+
+/* Freedom Dev Premium override: native Debug + Dev bundle only; no RevenueCat. */
+{
+  let configureCalls = 0;
+  let entitlementCalls = 0;
+  const purchases = {
+    isNative: () => true,
+    ensureConfigured: async () => {
+      configureCalls += 1;
+      return { ok: true };
+    },
+    getCustomerEntitlement: async () => {
+      entitlementCalls += 1;
+      return {
+        ok: true,
+        entitlement: { isPro: false, activeEntitlementIds: [] }
+      };
+    },
+    getMonthlyOffering: async () => ({ ok: false, code: "missing-dev-api-key" }),
+    purchaseMonthly: async () => ({ ok: false, code: "missing-dev-api-key" }),
+    restorePurchases: async () => ({ ok: false, code: "missing-dev-api-key" })
+  };
+  const { api, store } = loadGate({
+    capacitor: { isNativePlatform: () => true },
+    purchases,
+    nativeEnv: DEV_PREMIUM_ENV
+  });
+  assert.equal(api.isDevPremiumOverride(), true);
+  assert.equal(api.allowsPersonalWrites(), true);
+  assert.equal(api.isReadOnlyPersonal(), false);
+  assert.equal(api.getAccess().isPro, true);
+  assert.equal(api.getAccess().devPremiumOverride, true);
+  assert.equal(api.getAccess().entitlement.source, "dev-premium-override");
+  assert.equal(store.has(api._test.CACHE_KEY), false, "override must not write entitlement cache");
+
+  let continuedFrom = null;
+  await api.afterCompanionSelection((result) => {
+    continuedFrom = result;
+  });
+  assert.equal(continuedFrom.ok, true);
+  assert.equal(continuedFrom.from, "dev-premium-override");
+  assert.equal(configureCalls, 0);
+  assert.equal(entitlementCalls, 0);
+
+  const refreshed = await api.refreshEntitlement();
+  assert.equal(refreshed.ok, true);
+  assert.equal(refreshed.devPremiumOverride, true);
+  assert.equal(configureCalls, 0);
+  assert.equal(entitlementCalls, 0);
+  assert.equal(api.allowsPersonalWrites(), true);
+  console.log("PASS: Freedom Dev Premium override unlocks writes without RevenueCat");
+}
+
+/* Production native env: override cannot activate even if unlock flag is forged alone. */
+{
+  const cases = [
+    {
+      name: "production Release defaults",
+      env: {
+        flavor: "production",
+        isDevBuild: false,
+        bundleId: "com.yakondot.freedom",
+        unlockPremiumWithoutPurchases: false
+      }
+    },
+    {
+      name: "forged unlock on production bundle",
+      env: {
+        flavor: "production",
+        isDevBuild: false,
+        bundleId: "com.yakondot.freedom",
+        unlockPremiumWithoutPurchases: true
+      }
+    },
+    {
+      name: "dev flavor but production bundle id",
+      env: {
+        flavor: "dev",
+        isDevBuild: true,
+        bundleId: "com.yakondot.freedom",
+        unlockPremiumWithoutPurchases: true
+      }
+    },
+    {
+      name: "Dev bundle without unlock flag",
+      env: {
+        flavor: "dev",
+        isDevBuild: true,
+        bundleId: "com.yakondot.freedom.dev",
+        unlockPremiumWithoutPurchases: false
+      }
+    }
+  ];
+
+  for (const testCase of cases) {
+    let entitlementCalls = 0;
+    const purchases = mockPurchases({ isPro: false });
+    const originalGet = purchases.getCustomerEntitlement;
+    purchases.getCustomerEntitlement = async () => {
+      entitlementCalls += 1;
+      return originalGet();
+    };
+    const { api } = loadGate({
+      capacitor: { isNativePlatform: () => true },
+      purchases,
+      nativeEnv: testCase.env
+    });
+    assert.equal(
+      api.isDevPremiumOverride(),
+      false,
+      `override must stay off for ${testCase.name}`
+    );
+    assert.equal(api.allowsPersonalWrites(), false, `writes blocked for ${testCase.name}`);
+    await api.refreshEntitlement();
+    assert.equal(api.getAccess().isPro, false);
+    assert.equal(api.allowsPersonalWrites(), false);
+    assert.ok(entitlementCalls >= 1, `production path still uses purchases for ${testCase.name}`);
+  }
+  console.log("PASS: Premium override cannot activate in production-like native envs");
+}
+
+/* PWA: override helper stays false; full access remains via non-native path. */
+{
+  const { api } = loadGate({
+    capacitor: { isNativePlatform: () => false },
+    purchases: { isNative: () => false },
+    nativeEnv: DEV_PREMIUM_ENV
+  });
+  assert.equal(api.isNative(), false);
+  assert.equal(api.isDevPremiumOverride(), false);
+  assert.equal(api.allowsPersonalWrites(), true);
+  console.log("PASS: PWA ignores Dev Premium override flags");
 }
 
 console.log("PASS: Phase 2 subscription gate unit contracts");

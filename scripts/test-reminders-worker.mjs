@@ -287,7 +287,7 @@ assert.match(pkg, /"@block65\/webcrypto-web-push"\s*:\s*"\^2\./);
 const sw = fs.readFileSync("service-worker.js", "utf8");
 assert.match(sw, /addEventListener\("push"/);
 assert.match(sw, /notificationclick/);
-assert.match(sw, /freedom-at-50-v1\.8\.6\.162/);
+assert.match(sw, /freedom-at-50-v1\.8\.6\.166/);
 assert.match(sw, /freedom-push-config\.js/);
 assert.match(sw, /freedom-native-notifications\.js/);
 assert.match(sw, /A little nudge/);

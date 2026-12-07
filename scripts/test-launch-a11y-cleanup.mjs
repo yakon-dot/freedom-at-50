@@ -12,7 +12,7 @@ const index = fs.readFileSync("index.html", "utf8");
 const sw = fs.readFileSync("service-worker.js", "utf8");
 
 assert.match(index, /Web app v1\.8\.6\.160/);
-assert.match(sw, /CACHE_NAME = "freedom-at-50-v1\.8\.6\.160"/);
+assert.match(sw, /CACHE_NAME = "freedom-at-50-v1\.8\.6\.166"/);
 assert.match(index, /service-worker\.js\?v=1941/);
 assert.equal(/Web app v1\.8\.6\.2\.2\.2/.test(index), false);
 assert.equal(/freedom-at-50-v1\.8\.6\.159/.test(sw), false);

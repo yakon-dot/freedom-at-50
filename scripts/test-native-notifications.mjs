@@ -38,7 +38,8 @@ assert.match(
 );
 assert.match(index, /Always dismiss blocking overlays first/);
 assert.match(sw, /freedom-native-notifications\.js/);
-assert.match(sw, /freedom-at-50-v1\.8\.6\.165/);
+assert.match(sw, /freedom-native-env\.js/);
+assert.match(sw, /freedom-at-50-v1\.8\.6\.166/);
 assert.match(index, /resetFreedomFreshStart[\s\S]*?disableMonthlyReminders/);
 assert.match(prepare, /freedom-native-notifications\.js/);
 assert.equal(
@@ -48,7 +49,9 @@ assert.equal(
 );
 assert.match(capAppSpm, /import LocalNotificationsPlugin/);
 assert.match(capAppSpm, /LocalNotificationsPlugin\.self/);
-assert.equal(/DEVELOPMENT_TEAM\s*=/.test(pbx), false, "Do not commit a personal DEVELOPMENT_TEAM");
+assert.match(pbx, /DEVELOPMENT_TEAM = W4Q27CK54T;/);
+assert.match(pbx, /PRODUCT_BUNDLE_IDENTIFIER = com\.yakondot\.freedom\.dev;/);
+assert.match(pbx, /PRODUCT_BUNDLE_IDENTIFIER = com\.yakondot\.freedom;/);
 assert.match(nativeSrc, /A little nudge/);
 assert.match(nativeSrc, /Your companion has something for you\. Tap to see what’s waiting\./);
 assert.match(nativeSrc, /freedomOpened/);

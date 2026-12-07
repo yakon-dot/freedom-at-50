@@ -4,6 +4,10 @@
  * Uses FreedomNativePurchases for offerings, purchase, restore, and entitlement.
  * PWA / web: always full access (no paywall, no read-only).
  * Demo Mode: personal data is snapshotted; demo writes stay allowed.
+ *
+ * Freedom Dev (native Debug only): optional Premium override via FREEDOM_NATIVE_ENV
+ * when unlockPremiumWithoutPurchases + isDevBuild + com.yakondot.freedom.dev.
+ * Never contacts RevenueCat in that path. Production Release / PWA cannot activate it.
  */
 (function (global) {
   "use strict";
@@ -55,6 +59,43 @@
       }
     } catch (e) {}
     return !!(global.document && global.document.body && global.document.body.classList.contains("demo-mode-active"));
+  }
+
+  var DEV_BUNDLE_ID = "com.yakondot.freedom.dev";
+
+  /**
+   * Strict Freedom Dev Premium override. All of these must be true:
+   * native platform, Debug env flavor, Dev bundle id, and explicit unlock flag.
+   * Production Release env and PWA defaults keep unlockPremiumWithoutPurchases false.
+   */
+  function isDevPremiumOverride() {
+    if (!isNative()) return false;
+    try {
+      var env = global.FREEDOM_NATIVE_ENV || {};
+      if (env.unlockPremiumWithoutPurchases !== true) return false;
+      if (env.isDevBuild !== true && env.flavor !== "dev") return false;
+      if (String(env.bundleId || "") !== DEV_BUNDLE_ID) return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function applyDevPremiumOverride() {
+    access.refreshed = true;
+    access.isPro = true;
+    access.entitlement = {
+      isPro: true,
+      source: "dev-premium-override",
+      expirationDate: null,
+      periodType: "DEV_OVERRIDE",
+      willRenew: false,
+      productIdentifier: null,
+      activeEntitlementIds: ["pro"]
+    };
+    access.introEligibility = "unknown";
+    syncReadOnlyUi();
+    return access.entitlement;
   }
 
   function byId(id) {
@@ -120,6 +161,7 @@
   function allowsPersonalWrites() {
     if (!isNative()) return true;
     if (isDemo()) return true;
+    if (isDevPremiumOverride()) return true;
     if (access.refreshed) return !!access.isPro;
     /* Before refresh: trust cache only if still unexpired. No cache → deny. */
     return effectiveIsPro(readCache());
@@ -371,6 +413,15 @@
       syncReadOnlyUi();
       return { ok: true, native: false, entitlement: access.entitlement };
     }
+    if (isDevPremiumOverride()) {
+      var overridden = applyDevPremiumOverride();
+      return {
+        ok: true,
+        native: true,
+        devPremiumOverride: true,
+        entitlement: overridden
+      };
+    }
     var api = purchases();
     if (!api || typeof api.getCustomerEntitlement !== "function") {
       access.refreshed = true;
@@ -405,6 +456,15 @@
     }
     if (isDemo()) {
       done({ skipped: true, reason: "demo" });
+      return;
+    }
+    if (isDevPremiumOverride()) {
+      applyDevPremiumOverride();
+      done({
+        ok: true,
+        entitlement: access.entitlement,
+        from: "dev-premium-override"
+      });
       return;
     }
     var result = await refreshEntitlement();
@@ -531,9 +591,16 @@
     global.document.addEventListener("click", onWriteIntentClick, true);
   }
 
+  /* Freedom Dev: unlock Premium in-memory only — never write override into RC cache. */
+  (function hydrateDevPremiumOverride() {
+    if (!isDevPremiumOverride()) return;
+    applyDevPremiumOverride();
+  })();
+
   /* Hydrate from cache so a brief boot flash does not unlock writes after expiry. */
   (function hydrateFromCache() {
     if (!isNative()) return;
+    if (isDevPremiumOverride()) return;
     var cached = readCache();
     if (!cached) return;
     var isPro = effectiveIsPro(cached);
@@ -561,6 +628,7 @@
 
   global.FreedomSubscriptionGate = {
     isNative: isNative,
+    isDevPremiumOverride: isDevPremiumOverride,
     allowsPersonalWrites: allowsPersonalWrites,
     isReadOnlyPersonal: isReadOnlyPersonal,
     refreshEntitlement: refreshEntitlement,
@@ -579,7 +647,8 @@
         isPro: access.isPro,
         entitlement: access.entitlement,
         product: access.product,
-        introEligibility: access.introEligibility
+        introEligibility: access.introEligibility,
+        devPremiumOverride: isDevPremiumOverride()
       };
     },
     _test: {
@@ -588,8 +657,11 @@
       formatIso8601Period: formatIso8601Period,
       effectiveIsPro: effectiveIsPro,
       applyEntitlement: applyEntitlement,
+      isDevPremiumOverride: isDevPremiumOverride,
+      applyDevPremiumOverride: applyDevPremiumOverride,
       isFreeIntroPrice: isFreeIntroPrice,
       CACHE_KEY: CACHE_KEY,
+      DEV_BUNDLE_ID: DEV_BUNDLE_ID,
       WRITE_BLOCK_SELECTORS: WRITE_BLOCK_SELECTORS,
       getPaywallContext: function () {
         return paywallContext;

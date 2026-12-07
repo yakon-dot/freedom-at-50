@@ -1,1 +1,4 @@
+// Freedom Debug / Dev identity. Keep production values out of this file.
 CAPACITOR_DEBUG = true
+FREEDOM_DISPLAY_NAME = Freedom Dev
+FREEDOM_NATIVE_FLAVOR = dev

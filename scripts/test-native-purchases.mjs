@@ -37,7 +37,13 @@ assert.match(cfgSrc, /monthlyPackageId:\s*"\$rc_monthly"/);
 assert.match(cfgSrc, /productId:\s*"freedom\.monthly"/);
 assert.equal(/sk_[a-zA-Z0-9]/.test(cfgSrc), false);
 assert.match(cfgSrc, /applePublicSdkKey:\s*"appl_aJQTfBycvAHKnyfWuiGlIfPtDqW"/);
+assert.match(cfgSrc, /applePublicSdkKeyDev:\s*""/);
+assert.match(index, /freedom-native-env\.js/);
+assert.match(prepare, /freedom-native-env\.js/);
+assert.match(sw, /freedom-native-env\.js/);
 assert.match(nativeSrc, /FreedomNativePurchases/);
+assert.match(nativeSrc, /missing-dev-api-key/);
+assert.match(nativeSrc, /dev-key-is-production/);
 assert.match(nativeSrc, /purchaseMonthly/);
 assert.match(nativeSrc, /restorePurchases/);
 assert.match(nativeSrc, /getMonthlyOffering/);
@@ -50,7 +56,7 @@ assert.match(capSpm, /import RevenuecatPurchasesCapacitor/);
 assert.match(packageSwift, /RevenuecatPurchasesCapacitor/);
 console.log("PASS: source contracts for Phase 1 native purchases");
 
-function loadApi(capMock, purchasesConfig) {
+function loadApi(capMock, purchasesConfig, nativeEnv) {
   const sandbox = {
     window: {},
     globalThis: {},
@@ -60,6 +66,7 @@ function loadApi(capMock, purchasesConfig) {
   sandbox.globalThis = sandbox;
   sandbox.Capacitor = capMock;
   sandbox.FREEDOM_PURCHASES = purchasesConfig;
+  sandbox.FREEDOM_NATIVE_ENV = nativeEnv || { flavor: "production", isDevBuild: false };
   vm.runInNewContext(nativeSrc, sandbox, { filename: "freedom-native-purchases.js" });
   return sandbox.FreedomNativePurchases;
 }
@@ -109,6 +116,94 @@ const baseCfg = {
   assert.equal(ready.ok, false);
   assert.equal(ready.code, "missing-api-key");
   console.log("PASS: refuses to configure without appl_ public key");
+}
+
+/* Freedom Dev: empty Dev key must not fall back to production. */
+{
+  let configuredWith = null;
+  const purchases = {
+    configure: async (opts) => {
+      configuredWith = opts;
+    },
+    getOfferings: async () => ({}),
+    getCustomerInfo: async () => ({}),
+    purchasePackage: async () => ({}),
+    restorePurchases: async () => ({})
+  };
+  const api = loadApi(
+    {
+      isNativePlatform: () => true,
+      Plugins: { Purchases: purchases },
+      registerPlugin: () => purchases
+    },
+    {
+      ...baseCfg,
+      applePublicSdkKey: "appl_aJQTfBycvAHKnyfWuiGlIfPtDqW",
+      applePublicSdkKeyDev: ""
+    },
+    { flavor: "dev", isDevBuild: true }
+  );
+  const ready = await api.ensureConfigured();
+  assert.equal(ready.ok, false);
+  assert.equal(ready.code, "missing-dev-api-key");
+  assert.equal(configuredWith, null);
+  console.log("PASS: Dev build refuses production RevenueCat key fallback");
+}
+
+/* Freedom Dev: Dev key identical to production key is rejected. */
+{
+  let configuredWith = null;
+  const purchases = {
+    configure: async (opts) => {
+      configuredWith = opts;
+    }
+  };
+  const prodKey = "appl_aJQTfBycvAHKnyfWuiGlIfPtDqW";
+  const api = loadApi(
+    {
+      isNativePlatform: () => true,
+      Plugins: { Purchases: purchases },
+      registerPlugin: () => purchases
+    },
+    {
+      ...baseCfg,
+      applePublicSdkKey: prodKey,
+      applePublicSdkKeyDev: prodKey
+    },
+    { flavor: "dev", isDevBuild: true }
+  );
+  const ready = await api.ensureConfigured();
+  assert.equal(ready.ok, false);
+  assert.equal(ready.code, "dev-key-is-production");
+  assert.equal(configuredWith, null);
+  console.log("PASS: Dev build rejects applePublicSdkKeyDev when it matches production");
+}
+
+/* Freedom Dev: separate Dev key configures successfully. */
+{
+  let configuredWith = null;
+  const purchases = {
+    configure: async (opts) => {
+      configuredWith = opts;
+    }
+  };
+  const api = loadApi(
+    {
+      isNativePlatform: () => true,
+      Plugins: { Purchases: purchases },
+      registerPlugin: () => purchases
+    },
+    {
+      ...baseCfg,
+      applePublicSdkKey: "appl_aJQTfBycvAHKnyfWuiGlIfPtDqW",
+      applePublicSdkKeyDev: "appl_dev_public_key_for_unit_tests"
+    },
+    { flavor: "dev", isDevBuild: true }
+  );
+  const ready = await api.ensureConfigured();
+  assert.equal(ready.ok, true);
+  assert.equal(configuredWith.apiKey, "appl_dev_public_key_for_unit_tests");
+  console.log("PASS: Dev build configures only with applePublicSdkKeyDev");
 }
 
 function makeMonthlyPackage() {

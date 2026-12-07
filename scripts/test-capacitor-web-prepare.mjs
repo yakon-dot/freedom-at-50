@@ -19,6 +19,7 @@ assert.ok(fs.existsSync(path.join(www, "index.html")));
 assert.ok(fs.existsSync(path.join(www, "service-worker.js")));
 assert.ok(fs.existsSync(path.join(www, "manifest.webmanifest")));
 assert.ok(fs.existsSync(path.join(www, "freedom-push-config.js")));
+assert.ok(fs.existsSync(path.join(www, "freedom-native-env.js")));
 assert.ok(fs.existsSync(path.join(www, "freedom-purchases-config.js")));
 assert.ok(fs.existsSync(path.join(www, "freedom-native-storage.js")));
 assert.ok(fs.existsSync(path.join(www, "freedom-native-notifications.js")));
@@ -43,6 +44,13 @@ assert.equal(config.appName, "Freedom");
 assert.equal(config.appId, "com.yakondot.freedom");
 assert.equal(config.webDir, "www");
 assert.equal(config.ios.contentInset, "never");
+
+const wwwEnv = fs.readFileSync(path.join(www, "freedom-native-env.js"), "utf8");
+assert.match(wwwEnv, /isDevBuild:\s*false/);
+assert.match(wwwEnv, /flavor:\s*"production"/);
+assert.match(wwwEnv, /unlockPremiumWithoutPurchases:\s*false/);
+assert.match(wwwEnv, /bundleId:\s*"com\.yakondot\.freedom"/);
+assert.equal(/unlockPremiumWithoutPurchases:\s*true/.test(wwwEnv), false);
 
 assert.equal(fs.existsSync(path.join(root, ".github", "workflows")), false);
 assert.ok(fs.existsSync(path.join(root, "service-worker.js")), "PWA service worker must remain at repo root");

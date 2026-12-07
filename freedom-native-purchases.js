@@ -22,10 +22,26 @@
     }
   }
 
+  function isDevNativeBuild() {
+    try {
+      var env = global.FREEDOM_NATIVE_ENV || {};
+      return env.isDevBuild === true || env.flavor === "dev";
+    } catch (e) {
+      return false;
+    }
+  }
+
   function getConfig() {
     var cfg = global.FREEDOM_PURCHASES || {};
+    var isDev = isDevNativeBuild();
+    var productionKey = String(cfg.applePublicSdkKey || "").trim();
+    var devKey = String(cfg.applePublicSdkKeyDev || "").trim();
+    /* Dev builds must never fall back to the production RevenueCat key. */
+    var applePublicSdkKey = isDev ? devKey : productionKey;
     return {
-      applePublicSdkKey: String(cfg.applePublicSdkKey || "").trim(),
+      isDevBuild: isDev,
+      applePublicSdkKey: applePublicSdkKey,
+      productionApplePublicSdkKey: productionKey,
       entitlementId: String(cfg.entitlementId || "pro").trim() || "pro",
       offeringId: String(cfg.offeringId || "default").trim() || "default",
       monthlyPackageId: String(cfg.monthlyPackageId || "$rc_monthly").trim() || "$rc_monthly",
@@ -178,7 +194,24 @@
       );
     }
     var cfg = getConfig();
+    if (
+      cfg.isDevBuild &&
+      cfg.applePublicSdkKey &&
+      cfg.productionApplePublicSdkKey &&
+      cfg.applePublicSdkKey === cfg.productionApplePublicSdkKey
+    ) {
+      return fail(
+        "dev-key-is-production",
+        "Freedom Dev cannot use the production RevenueCat key. Configure applePublicSdkKeyDev for com.yakondot.freedom.dev first."
+      );
+    }
     if (!cfg.applePublicSdkKey || !/^appl_/.test(cfg.applePublicSdkKey)) {
+      if (cfg.isDevBuild) {
+        return fail(
+          "missing-dev-api-key",
+          "Freedom Dev subscription testing is not enabled yet. Add a separate RevenueCat public SDK key for com.yakondot.freedom.dev."
+        );
+      }
       return fail(
         "missing-api-key",
         "RevenueCat Apple public SDK key is not configured yet."

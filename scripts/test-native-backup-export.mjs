@@ -31,7 +31,7 @@ assert.match(index, /Hide password/);
 assert.match(index, /wireFreedomBackupPasswordVisibility/);
 assert.match(index, /resetFreedomBackupPasswordVisibility/);
 assert.match(sw, /freedom-native-backup\.js/);
-assert.match(sw, /freedom-at-50-v1\.8\.6\.163/);
+assert.match(sw, /freedom-at-50-v1\.8\.6\.166/);
 assert.match(prepare, /freedom-native-backup\.js/);
 assert.equal(!!pkg.dependencies["@capacitor/share"], true);
 assert.match(capAppSpm, /import SharePlugin/);

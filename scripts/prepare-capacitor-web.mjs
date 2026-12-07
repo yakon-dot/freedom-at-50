@@ -15,6 +15,7 @@ const ROOT_FILES = [
   "manifest.webmanifest",
   "service-worker.js",
   "freedom-push-config.js",
+  "freedom-native-env.js",
   "freedom-purchases-config.js",
   "freedom-native-storage.js",
   "freedom-native-notifications.js",

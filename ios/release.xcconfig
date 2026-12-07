@@ -1,0 +1,4 @@
+// Freedom Release / production identity.
+CAPACITOR_DEBUG = false
+FREEDOM_DISPLAY_NAME = Freedom
+FREEDOM_NATIVE_FLAVOR = production

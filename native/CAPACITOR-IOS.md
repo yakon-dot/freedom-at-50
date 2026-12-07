@@ -2,14 +2,35 @@
 
 Freedom remains a static PWA on GitHub Pages. Capacitor adds a separate native iOS shell that loads a staged copy of the same web assets.
 
-## Bundle identifier
+## Bundle identifiers (production + Freedom Dev)
 
-Locked in `capacitor.config.json`:
+`capacitor.config.json` stays locked to **production** forever (Capacitor sync reads this file):
 
 - **App name:** `Freedom`
 - **Bundle ID:** `com.yakondot.freedom`
 
-Rationale: reverse-DNS from the GitHub org `yakon-dot`, hyphen removed (common Apple ID style), with a short product segment. Treat this as permanent before App Store / push certificates are created.
+Xcode then splits identities by configuration (re-applied after every `cap:sync`):
+
+| Configuration | Bundle ID | Display name | App icon |
+|---------------|-----------|--------------|----------|
+| **Release** | `com.yakondot.freedom` | `Freedom` | `AppIcon` |
+| **Debug** | `com.yakondot.freedom.dev` | `Freedom Dev` | `AppIconDev` (existing yellow-dot icon + DEV ribbon) |
+
+Apple Developer App ID `com.yakondot.freedom.dev` (description **Freedom Dev**) is registered on the same team. Debug and Release can be installed side by side; each app has its own sandbox, so financial storage, native mirror, local notifications, and backup cache stay separate without renaming storage keys.
+
+### Capacitor sync safeguard
+
+`npx cap sync ios` rewrites **every** `PRODUCT_BUNDLE_IDENTIFIER` in `project.pbxproj` and hardcodes `CFBundleDisplayName` from `capacitor.config.json`. Never put the `.dev` bundle ID into `capacitor.config.json` — that would stamp Dev onto Release too.
+
+`npm run cap:sync` therefore runs:
+
+1. `cap:prepare`
+2. `npx cap sync ios`
+3. `node scripts/apply-ios-dev-identity.mjs` — restores Debug → `.dev` / `Freedom Dev` / `AppIconDev`, keeps Release production, and restores `Info.plist` display name to `$(FREEDOM_DISPLAY_NAME)`.
+
+Display names come from `ios/debug.xcconfig` and `ios/release.xcconfig`. An Xcode Run Script phase writes `App/public/freedom-native-env.js` per configuration so Debug sets `isDevBuild: true`, `bundleId: "com.yakondot.freedom.dev"`, and `unlockPremiumWithoutPurchases: true`. Release writes production values with the unlock flag **false**.
+
+Archive / TestFlight / App Store **only** from the **Release** configuration.
 
 ## Safe areas / splash layout
 
@@ -34,9 +55,10 @@ If Xcode lives elsewhere (for example Downloads), use that path instead.
 
 ```bash
 npm install
-npm run cap:prepare   # copies PWA assets → www/ (gitignored)
-npm run cap:sync      # prepare + sync into ios/
-npm run cap:open      # opens the Xcode project
+npm run cap:prepare            # copies PWA assets → www/ (gitignored)
+npm run cap:sync               # prepare + sync ios + re-apply Dev/production identities
+npm run test:ios-dev-identity  # assert production lock + Debug Dev split + Cap sync repair
+npm run cap:open               # opens the Xcode project
 ```
 
 Or open directly:
@@ -45,7 +67,7 @@ Or open directly:
 open ios/App/App.xcodeproj
 ```
 
-In Xcode: select an iPhone simulator or device → Run.
+In Xcode: select the **Debug** configuration for Freedom Dev (`com.yakondot.freedom.dev`), or **Release** for production branding. Prefer Debug for day-to-day V2 work so the App Store app is not overwritten.
 
 After any change to root web files that should appear in the native app:
 
@@ -65,10 +87,43 @@ npm run cap:sync
 - JS service: `freedom-native-purchases.js` + public config `freedom-purchases-config.js`.
 - Phase 2 gate/UI: `freedom-subscription-gate.js` — paywall after companion selection, Restore Purchases, Demo escape, and personal read-only when Premium is inactive.
 - Uses `@revenuecat/purchases-capacitor` via Capacitor SPM. `CapApp-SPM.swift` retains `PurchasesPlugin` so it is not dead-stripped.
-- Put only the **Apple public SDK key** (`appl_…`) in `freedom-purchases-config.js`. Never commit secret API keys.
+- Put only **Apple public SDK keys** (`appl_…`) in `freedom-purchases-config.js`. Never commit secret API keys.
 - PWA / GitHub Pages: purchases no-op; full personal access remains (no paywall / read-only).
 - Paywall terms come from App Store product fields (`priceString`, intro offer), not hardcoded prices.
-- After web changes: `npm run cap:sync`, then verify on a device with a Sandbox Apple ID.
+- After web changes: `npm run cap:sync`, then verify production purchases on a device with a Sandbox Apple ID using a **Release** build.
+
+### Freedom Dev must not use production RevenueCat
+
+Debug builds set `FREEDOM_NATIVE_ENV.isDevBuild = true`. `freedom-native-purchases.js` then:
+
+- Uses **only** `applePublicSdkKeyDev`
+- Never falls back to `applePublicSdkKey`
+- Rejects a Dev key that equals the production key (`dev-key-is-production`)
+- Returns `missing-dev-api-key` while `applePublicSdkKeyDev` is empty (current state)
+
+Production Release behaviour is unchanged.
+
+### Freedom Dev Premium override (no purchase / no RevenueCat)
+
+For V2 feature work on Freedom Dev, the subscription gate can grant full Premium locally when **all** of these are true:
+
+- Native platform
+- `FREEDOM_NATIVE_ENV.isDevBuild === true` (or `flavor === "dev"`)
+- `FREEDOM_NATIVE_ENV.bundleId === "com.yakondot.freedom.dev"`
+- `FREEDOM_NATIVE_ENV.unlockPremiumWithoutPurchases === true`
+
+That path skips the paywall, unlocks personal writes (Journeys, Goals, Pensions, Notes), and **does not** call RevenueCat or write a fake entitlement into `freedom50-entitlement-cache-v1`. Production Release env, forged unlock flags on the production bundle id, and the PWA cannot activate the override (`npm run test:subscription-gate` covers this).
+
+### Configuration required before enabling Dev subscription testing
+
+Do **not** paste the production public SDK key into `applePublicSdkKeyDev`. Before enabling Dev purchases, complete outside this repo:
+
+1. In RevenueCat, add a **second iOS app** with bundle ID `com.yakondot.freedom.dev`.
+2. Copy that app’s **Apple public SDK key** (`appl_…`) into `applePublicSdkKeyDev` only.
+3. Prefer a **separate** Store product for Dev (for example `freedom.dev.monthly`) attached to the Dev RC app / offering, still mapped to entitlement `pro` if desired — avoids Restore confusion with production.
+4. Optional safer first step: Xcode **StoreKit Configuration** file for offline paywall UI testing with no Sandbox/ASC traffic.
+5. For Sandbox: create matching IAP on a Dev App Store Connect listing (internal only; do not submit Freedom Dev), then test with a Sandbox Apple ID on a Debug install.
+6. Re-run `npm run test:native-purchases` and `npm run test:ios-dev-identity` after filling `applePublicSdkKeyDev`.
 
 ## Encrypted backup export (native)
 
@@ -102,7 +157,7 @@ npm run cap:sync
 - **SPM linking:** `CapApp-SPM.swift` also retains `LocalNotificationsPlugin.self` (same dead-strip pattern as Filesystem).
 - Tap handling uses the existing Home + one-shot companion check-in path (`freedomOpenHomeFromReminder` / `FreedomMonthlyReminderCheckIn`). Native and Web Push are mutually exclusive at runtime (`freedomRemindersNativeAvailable()`).
 - **Apple Developer Program:** installing on a real iPhone / App Store still needs a paid membership (already required for the native shell). Local notifications do **not** need the Push Notifications capability, APNs keys, or App Store Connect push setup. Those are only required if Freedom later moves to remote APNs.
-- **Signing:** `DEVELOPMENT_TEAM` is not committed in the Xcode project. Select your Team in Xcode (Signing & Capabilities) for local device builds.
+- **Signing:** `DEVELOPMENT_TEAM` is committed for Automatic Signing on this Mac (`W4Q27CK54T`). Debug uses the Freedom Dev App ID (`com.yakondot.freedom.dev`); Release keeps production.
 - **Disable / reschedule:** turning reminders off cancels every pending/delivered Freedom reminder (monthly ids + test id) discovered via `getPending` / delivered lists — not `cancelAll`, so unrelated notifications stay. Reschedule writes the new 12-month set first, then removes Freedom orphans, so a failed refresh cannot wipe active reminders while the UI still says they are on. Disable only flips the preference after cancel succeeds.
 
 ## After cloning
