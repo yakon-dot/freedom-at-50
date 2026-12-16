@@ -1,6 +1,6 @@
 /* Freedom at 50 — wallpaper cache + safe offline shell responses + Web Push */
 const CACHE_NAME = "freedom-at-50-v1.8.6.166";
-const WALLPAPER_CACHE = "freedom-wallpapers-v3";
+const WALLPAPER_CACHE = "freedom-wallpapers-v4";
 const APP_SHELL = ["./index.html", "./manifest.webmanifest", "./freedom-push-config.js", "./freedom-native-env.js", "./freedom-purchases-config.js", "./freedom-native-storage.js", "./freedom-native-notifications.js", "./freedom-native-backup.js", "./freedom-native-purchases.js", "./freedom-legal-links.js", "./freedom-subscription-gate.js"];
 const REMINDER_TITLE = "A little nudge";
 const REMINDER_BODY = "Your companion has something for you. Tap to see what’s waiting.";
@@ -12,10 +12,22 @@ const WALLPAPERS = [
   "./overview-wallpaper.png",
   "./journey-wallpaper.png?v=3",
   "./goals-wallpaper.png",
-  "./pension-wallpaper.png?v=3",
   "./archive-wallpaper.png",
   "./notes-wallpaper.jpg",
-  "./welcome-wallpaper.jpg?v=2"
+  "./welcome-wallpaper.jpg?v=2",
+  "./assets/wallpapers/overview-portrait.webp",
+  "./assets/wallpapers/overview-landscape.webp",
+  "./assets/wallpapers/journey-portrait.webp",
+  "./assets/wallpapers/journey-landscape.webp",
+  "./assets/wallpapers/goals-portrait.webp",
+  "./assets/wallpapers/goals-landscape.webp",
+  "./assets/wallpapers/pension-portrait.webp",
+  "./assets/wallpapers/pension-landscape.webp",
+  "./assets/wallpapers/pension-wallpaper.webp",
+  "./assets/wallpapers/home-portrait.webp",
+  "./assets/wallpapers/home-landscape.webp",
+  "./assets/wallpapers/notes-portrait.webp",
+  "./assets/wallpapers/notes-landscape.webp"
 ];
 
 function isWallpaperRequest(url) {

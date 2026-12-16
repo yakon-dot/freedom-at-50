@@ -814,7 +814,7 @@ body:not(.home183) #freedomReadOnlyBanner{display:none!important}
 <link rel="preload" as="image" href="./overview-wallpaper.png">
 <link rel="preload" as="image" href="./journey-wallpaper.png?v=3">
 <link rel="preload" as="image" href="./goals-wallpaper.png">
-<link rel="preload" as="image" href="./pension-wallpaper.png?v=3">
+<link rel="preload" as="image" href="./assets/wallpapers/pension-wallpaper.webp">
 <link rel="preload" as="image" href="./notes-wallpaper.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2444,7 +2444,7 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
       linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.10)),
-      #070809 url("./pension-wallpaper.png?v=3") center -150px/cover no-repeat;
+      #070809 url("./assets/wallpapers/pension-wallpaper.webp") center -150px/cover no-repeat;
   }
   body.pension-active-v315 .app::before{display:none}
   body.pension-active-v315 .app{position:relative;z-index:1;background:transparent}
@@ -2783,6 +2783,42 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
 }
 
 /* ===== Freedom v1.8.5 mobile home ===== */
+/* Phase 03 iPad wallpapers — orientation-specific WebP, proportional cover, no iPhone offsets/scrims. */
+body.freedom-wide-device.overview-active-v300::before{
+  background:#070809 url("./assets/wallpapers/overview-portrait.webp") center center/cover no-repeat;
+}
+body.freedom-wide-device.journey-active-v313::before{
+  background:#070809 url("./assets/wallpapers/journey-portrait.webp") center center/cover no-repeat;
+}
+body.freedom-wide-device.goals-active-v314::before{
+  background-color:#070809;
+  background-image:url("./assets/wallpapers/goals-portrait.webp");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+body.freedom-wide-device.pension-active-v315::before{
+  background:#070809 url("./assets/wallpapers/pension-portrait.webp") center center/cover no-repeat;
+}
+body.freedom-wide-device.notes-active-v318::before{
+  background-color:#f0d8c2;
+  background-image:url("./assets/wallpapers/notes-portrait.webp");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+body.freedom-wide-device.home183 .mobile183{
+  background:#070809 url("./assets/wallpapers/home-portrait.webp") center center/cover no-repeat;
+}
+@media (orientation:landscape){
+  body.freedom-wide-device.overview-active-v300::before{background-image:url("./assets/wallpapers/overview-landscape.webp")}
+  body.freedom-wide-device.journey-active-v313::before{background-image:url("./assets/wallpapers/journey-landscape.webp")}
+  body.freedom-wide-device.goals-active-v314::before{background-image:url("./assets/wallpapers/goals-landscape.webp")}
+  body.freedom-wide-device.pension-active-v315::before{background-image:url("./assets/wallpapers/pension-landscape.webp")}
+  body.freedom-wide-device.notes-active-v318::before{background-image:url("./assets/wallpapers/notes-landscape.webp")}
+  body.freedom-wide-device.home183 .mobile183{background-image:url("./assets/wallpapers/home-landscape.webp")}
+}
+
 .mobile183{display:none}
 @media screen{/* adaptive shell: designed UI at all widths */
   body.home183{overflow:hidden}
@@ -7313,25 +7349,110 @@ const DEMO_SESSION_KEY="freedom50-demo-session-v1";
 /* Device-local internal-test permission. Survives Reset; not part of user data. */
 const INTERNAL_TEST_KEY="freedom50-internal-test-v1";
 const FREEDOM_SHARE_URL=location.origin+location.pathname.replace(/[^/]*$/,"");
+const FREEDOM_WALLPAPER_WEBP_DIR="./assets/wallpapers/";
+const FREEDOM_WALLPAPER_IPAD={
+  overview:{portrait:FREEDOM_WALLPAPER_WEBP_DIR+"overview-portrait.webp",landscape:FREEDOM_WALLPAPER_WEBP_DIR+"overview-landscape.webp"},
+  journey:{portrait:FREEDOM_WALLPAPER_WEBP_DIR+"journey-portrait.webp",landscape:FREEDOM_WALLPAPER_WEBP_DIR+"journey-landscape.webp"},
+  goals:{portrait:FREEDOM_WALLPAPER_WEBP_DIR+"goals-portrait.webp",landscape:FREEDOM_WALLPAPER_WEBP_DIR+"goals-landscape.webp"},
+  pension:{portrait:FREEDOM_WALLPAPER_WEBP_DIR+"pension-portrait.webp",landscape:FREEDOM_WALLPAPER_WEBP_DIR+"pension-landscape.webp"},
+  notes:{portrait:FREEDOM_WALLPAPER_WEBP_DIR+"notes-portrait.webp",landscape:FREEDOM_WALLPAPER_WEBP_DIR+"notes-landscape.webp"},
+  home:{portrait:FREEDOM_WALLPAPER_WEBP_DIR+"home-portrait.webp",landscape:FREEDOM_WALLPAPER_WEBP_DIR+"home-landscape.webp"}
+};
 const FREEDOM_WALLPAPERS={
   overview:"./overview-wallpaper.png",
   journey:"./journey-wallpaper.png?v=3",
   goals:"./goals-wallpaper.png",
-  pension:"./pension-wallpaper.png?v=3",
+  pension:FREEDOM_WALLPAPER_WEBP_DIR+"pension-wallpaper.webp",
   notes:"./notes-wallpaper.jpg",
   archive:"./archive-wallpaper.png"
 };
+const freedomWallpaperDecodeCache=new Map();
 const freedomWallpapers={
-  preload(pageId){
-    const url=FREEDOM_WALLPAPERS[pageId];
-    if(!url)return;
-    const img=new Image();
-    if("decoding" in img)img.decoding="async";
-    img.src=url;
+  _booted:false,
+  _viewportBound:false,
+  resolveUrl(pageId){
+    const layout=window.FreedomViewportLayout;
+    const wide=layout&&typeof layout.isWideDevice==="function"&&layout.isWideDevice();
+    const landscape=layout&&typeof layout.isLandscapeOrientation==="function"&&layout.isLandscapeOrientation();
+    const ipad=FREEDOM_WALLPAPER_IPAD[pageId];
+    if(wide&&ipad)return landscape?ipad.landscape:ipad.portrait;
+    return FREEDOM_WALLPAPERS[pageId]||null;
   },
-  preloadAll(){["overview","journey","goals","pension","notes"].forEach(id=>this.preload(id));}
+  urlsForSection(pageId){
+    const layout=window.FreedomViewportLayout;
+    const wide=layout&&typeof layout.isWideDevice==="function"&&layout.isWideDevice();
+    const ipad=FREEDOM_WALLPAPER_IPAD[pageId];
+    if(wide&&ipad)return[ipad.portrait,ipad.landscape];
+    const phone=FREEDOM_WALLPAPERS[pageId];
+    return phone?[phone]:[];
+  },
+  preloadUrl(url){
+    if(!url)return Promise.resolve(null);
+    if(freedomWallpaperDecodeCache.has(url))return freedomWallpaperDecodeCache.get(url);
+    const p=new Promise(resolve=>{
+      const img=new Image();
+      if("decoding" in img)img.decoding="async";
+      img.onload=function(){
+        if(typeof img.decode==="function")img.decode().then(()=>resolve(img)).catch(()=>resolve(img));
+        else resolve(img);
+      };
+      img.onerror=function(){resolve(null);};
+      img.src=url;
+    });
+    freedomWallpaperDecodeCache.set(url,p);
+    return p;
+  },
+  trimDecodeCache(keepUrls){
+    const keep=new Set((keepUrls||[]).filter(Boolean));
+    freedomWallpaperDecodeCache.forEach((_,url)=>{if(!keep.has(url))freedomWallpaperDecodeCache.delete(url);});
+  },
+  activePageId(){
+    if(document.body.classList.contains("home183"))return"home";
+    if(document.body.classList.contains("overview-active-v300"))return"overview";
+    if(document.body.classList.contains("journey-active-v313"))return"journey";
+    if(document.body.classList.contains("goals-active-v314"))return"goals";
+    if(document.body.classList.contains("pension-active-v315"))return"pension";
+    if(document.body.classList.contains("notes-active-v318"))return"notes";
+    return null;
+  },
+  preload(pageId){
+    if(pageId==="home"&&!window.FreedomViewportLayout?.isWideDevice?.())return Promise.resolve();
+    const urls=this.urlsForSection(pageId);
+    this.trimDecodeCache(urls);
+    return Promise.all(urls.map(url=>this.preloadUrl(url)));
+  },
+  preloadActive(){
+    const id=this.activePageId();
+    if(!id)return Promise.resolve();
+    return this.preload(id);
+  },
+  preloadAll(){
+    const layout=window.FreedomViewportLayout;
+    const wide=layout&&typeof layout.isWideDevice==="function"&&layout.isWideDevice();
+    if(wide)return this.preload("overview");
+    return Promise.all(["overview","journey","goals","pension","notes"].map(id=>this.preload(id)));
+  },
+  onViewportChange(){
+    return this.preloadActive();
+  },
+  bindViewportListeners(){
+    if(this._viewportBound)return;
+    this._viewportBound=true;
+    const refresh=()=>{this.onViewportChange();};
+    if(screen.orientation&&typeof screen.orientation.addEventListener==="function"){
+      screen.orientation.addEventListener("change",refresh);
+    }
+    window.addEventListener("orientationchange",refresh);
+    window.addEventListener("resize",refresh);
+  },
+  boot(){
+    if(this._booted)return;
+    this._booted=true;
+    this.bindViewportListeners();
+    return Promise.all([this.preloadAll(),this.preloadActive()]);
+  }
 };
-freedomWallpapers.preloadAll();
+window.freedomWallpapers=freedomWallpapers;
 const HOUSE_POCKET_START=1000;
 /* Structural merge base for returning users — empty finances only, never sample figures.
    Clean-install markers (overviewExcludeHousePocket / hidden built-ins) live in buildFreshUserState(). */
@@ -14890,6 +15011,9 @@ function freedomBootNavPreview(open){
     closeMore();
     document.body.classList.add("home183");
     if(home)home.setAttribute("aria-hidden","false");
+    if(window.freedomWallpapers&&typeof window.freedomWallpapers.preload==="function"){
+      window.freedomWallpapers.preload("home");
+    }
     /* Keep URL in sync with Home (replaceState — same as other tabs; no extra history). */
     if(!window.__freedomIgnoreHistory){
       history.replaceState({freedomPage:"home"},"","#home");
@@ -15125,6 +15249,9 @@ function freedomBootNavPreview(open){
   window.addEventListener("orientationchange",syncLayoutMode);
   window.addEventListener("resize",syncLayoutMode);
   /* Intentionally no visualViewport listener — keyboard height must not drive layout or Patricia. */
+  if(window.freedomWallpapers&&typeof window.freedomWallpapers.boot==="function"){
+    window.freedomWallpapers.boot();
+  }
 })();
 
 // Disable accidental pinch zoom on touch devices; phone landscape Patricia fallback.

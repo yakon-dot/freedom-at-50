@@ -38,6 +38,10 @@ assert.doesNotMatch(wwwIndex, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 assert.match(wwwIndex, /assets\/fonts\/Caveat-Regular\.woff2/);
 assert.match(wwwIndex, /assets\/fonts\/Caveat-Medium\.woff2/);
 assert.match(wwwIndex, /font-display:block/);
+assert.ok(
+  fs.existsSync(path.join(www, "assets", "wallpapers", "overview-portrait.webp")),
+  "www must include Phase 03 iPad wallpapers under assets/wallpapers/"
+);
 
 const config = JSON.parse(fs.readFileSync(path.join(root, "capacitor.config.json"), "utf8"));
 assert.equal(config.appName, "Freedom");
