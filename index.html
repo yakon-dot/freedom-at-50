@@ -4033,9 +4033,15 @@ body.freedom-journey-adaptive-portrait #journey #toggleAddJourney{
   align-self:center;
 }
 body.freedom-journey-adaptive-portrait #journey #loanList{
+  display:flex;
+  flex-direction:column;
+  width:100%;
   margin-top:clamp(18px,3.5vh,32px);
   gap:18px;
 }
+body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card{width:100%;max-width:100%;margin-inline:0}
+body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .card-body-wrap{display:block}
+body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card.is-collapsed .card-body-wrap{display:none}
 body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .loan-title,
 body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .loan-title-input{
   font-size:clamp(17px,2vw,19px);
@@ -4480,6 +4486,352 @@ body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-footer .freedom
 @media (prefers-reduced-motion:reduce){
   body.freedom-journey-adaptive-landscape #journey .freedom-adaptive-main,
   body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card{transition:none}
+}
+
+/* ===== Phase 04 Goals adaptive layout (iPad wide only) ===== */
+body.freedom-goals-adaptive-portrait #goals .freedom-adaptive-main{
+  width:65vw;
+  max-width:65vw;
+  margin-inline:auto;
+  box-sizing:border-box;
+}
+body.freedom-goals-adaptive-portrait #goals .freedom-adaptive-main > .eyebrow{display:none}
+body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-hero{
+  --hero-text-top:auto;
+  position:relative;
+  width:100%;
+  min-height:0;
+  padding:clamp(28px,5.5vh,44px) 0 clamp(12px,1.8vh,18px);
+  text-align:center;
+}
+body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-hero h1{
+  position:static;left:auto;right:auto;top:auto;
+  margin:0 auto;
+  max-width:11.5em;
+  font-size:clamp(34px,4.6vw,44px);
+  font-weight:760;
+  line-height:1.06;
+  letter-spacing:-.04em;
+  color:#E5E0D8;
+}
+body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-hero p{
+  position:static;top:auto;
+  margin:clamp(6px,1vh,10px) auto 0;
+  max-width:22rem;
+  font-size:clamp(15px,1.85vw,17px);
+  line-height:1.45;
+  color:#B8B4AF;
+}
+body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-actions{
+  width:100%;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:clamp(10px,1.4vw,14px);
+  margin-top:clamp(12.5vh,13.5vh,14.5vh);
+  margin-bottom:clamp(10px,1.5vh,16px);
+}
+body.freedom-goals-adaptive-portrait #goals .monthly-summary-card{
+  flex:0 0 auto;
+  width:auto;
+  max-width:min(42%,198px);
+  margin:0;
+  height:calc(9px + 9px + 13px + 2px);
+  padding:0 11px;
+  border-radius:999px;
+  box-sizing:border-box;
+  justify-content:center;
+  line-height:1;
+  background:rgba(18,20,24,.50);
+  border:1px solid rgba(76,80,88,.62);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+body.freedom-goals-adaptive-portrait #goals .monthly-summary-amount{font-size:12px;font-weight:620;line-height:1;color:rgba(245,230,210,.96)}
+body.freedom-goals-adaptive-portrait #goals .monthly-summary-label{margin:1px 0 0;font-size:9px;font-weight:560;line-height:1;color:rgba(236,232,224,.86)}
+body.freedom-goals-adaptive-portrait #goals #toggleAddGoal{
+  margin-left:0;flex:0 0 auto;align-self:center;
+  background:rgba(18,20,24,.50);
+  border-color:rgba(76,80,88,.62);
+  color:rgba(231,177,137,.94);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+body.freedom-goals-adaptive-portrait #goals #goalsList{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  margin-top:clamp(18px,3.5vh,32px);
+  gap:18px;
+}
+body.freedom-goals-adaptive-portrait #goals #goalsList > .goal-card{width:100%;max-width:100%;margin-inline:0}
+body.freedom-goals-adaptive-portrait #goals #goalsList > .goal-card .card-body-wrap{display:block}
+body.freedom-goals-adaptive-portrait #goals #goalsList > .goal-card.is-collapsed .card-body-wrap{display:none}
+body.freedom-goals-adaptive-portrait #goals #goalsList > .goal-card .goal-title,
+body.freedom-goals-adaptive-portrait #goals #goalsList > .goal-card .goal-title-input{
+  font-size:clamp(17px,2vw,19px);
+  font-weight:780;
+  color:rgba(245,244,240,.9);
+  white-space:normal;
+  overflow:visible;
+  text-overflow:unset;
+  line-height:1.2;
+}
+body.goals-active-v314.freedom-goals-adaptive-landscape.layout-wide .app{max-width:none;width:100%;margin:0}
+body.freedom-goals-adaptive-landscape #goals .freedom-adaptive-page{width:100%;max-width:none}
+body.freedom-goals-adaptive-landscape #goals{
+  width:100%;max-width:none;box-sizing:border-box;
+  padding-left:calc(env(safe-area-inset-left,0px) + clamp(8px,1.2vw,14px));
+  padding-right:calc(env(safe-area-inset-right,0px) + clamp(8px,1.2vw,14px));
+}
+body.freedom-goals-adaptive-landscape.freedom-goals-drawer-open #goals{padding-right:0}
+body.freedom-goals-adaptive-landscape #goals .freedom-adaptive-main > .eyebrow{display:none}
+body.freedom-goals-adaptive-landscape #goals .freedom-adaptive-main{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:clamp(18px,3.2vh,32px);
+  transition:width .22s ease,margin .22s ease;
+}
+body.goals-active-v314.freedom-goals-adaptive-landscape #goals .goals-hero{
+  --hero-text-top:auto;position:relative;width:100%;min-height:0;
+  padding:clamp(24px,5vh,40px) 0 clamp(14px,2.4vh,20px);text-align:center;
+}
+body.goals-active-v314.freedom-goals-adaptive-landscape #goals .goals-hero h1{
+  position:static;margin:0 auto;max-width:11.5em;
+  font-size:clamp(34px,3.6vw,44px);font-weight:760;line-height:1.06;letter-spacing:-.04em;color:#E5E0D8;
+}
+body.goals-active-v314.freedom-goals-adaptive-landscape #goals .goals-hero p{
+  position:static;margin:clamp(8px,1.2vh,12px) auto 0;max-width:22rem;
+  font-size:clamp(15px,1.45vw,17px);line-height:1.5;color:#B8B4AF;
+}
+body.goals-active-v314.freedom-goals-adaptive-landscape #goals .goals-actions{
+  width:var(--goals-landscape-pane-width,88%);max-width:100%;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:clamp(10px,1.4vw,14px);
+  margin-top:clamp(7vh,8vh,9vh);
+  margin-bottom:clamp(10px,1.4vh,14px);
+}
+body.freedom-goals-adaptive-landscape #goals .monthly-summary-card{
+  flex:0 0 auto;
+  width:auto;
+  max-width:min(42%,198px);
+  margin:0;
+  height:calc(9px + 9px + 13px + 2px);
+  padding:0 11px;
+  border-radius:999px;
+  box-sizing:border-box;
+}
+body.freedom-goals-adaptive-landscape #goals #toggleAddGoal{margin-left:0;flex:0 0 auto;align-self:center}
+body.freedom-goals-adaptive-landscape:not(.freedom-goals-drawer-open) #goals .freedom-adaptive-main{
+  width:100%;margin-inline:0;--goals-landscape-pane-width:63.2%;
+}
+body.freedom-goals-adaptive-landscape.freedom-goals-drawer-open #goals .freedom-adaptive-main{
+  width:65vw;max-width:65vw;margin-left:0;margin-right:35vw;padding-top:clamp(22px,3.6vh,36px);
+  --goals-landscape-pane-width:79%;
+}
+body.freedom-goals-adaptive-landscape #goals #goalsList{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,22px);
+  align-content:start;
+  width:var(--goals-landscape-pane-width,88%);
+  max-width:100%;
+  margin-top:clamp(8px,1.2vh,14px);
+}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card{
+  margin:0;min-width:0;
+  padding:clamp(18px,2.2vw,22px) clamp(18px,2vw,20px) clamp(17px,2vw,21px);
+  transition:border-color .22s ease,border-width .22s ease,box-shadow .22s ease,background-color .22s ease;
+}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card .goal-title,
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card .goal-title-input{
+  font-size:clamp(17px,1.5vw,19px);
+  font-weight:780;
+  color:rgba(245,244,240,.9);
+  white-space:normal;
+  overflow:visible;
+  text-overflow:unset;
+  line-height:1.2;
+}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card .card-body-wrap{display:none!important}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card .goal-card-head{
+  position:relative;
+  padding-right:38px;
+  align-items:flex-start;
+}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card .journey-chevron{
+  display:grid;
+  position:absolute;
+  top:0;right:0;
+  margin-top:0;
+  transform:none;
+  flex:0 0 30px;
+}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card:not(.is-collapsed) .journey-chevron,
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card.is-collapsed .journey-chevron{
+  transform:none;
+}
+body.freedom-goals-adaptive-landscape.freedom-goals-drawer-open .freedom-adaptive-drawer{z-index:48}
+body.demo-mode-active.freedom-goals-adaptive-landscape.freedom-goals-drawer-open .demo183-wrap{
+  top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
+  left:auto;
+  right:calc(35vw + clamp(18px,2.8vw,28px));
+  transform:none;
+  z-index:22;
+  max-width:min(38vw,280px);
+}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail .goal-card-head{
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;cursor:default;gap:clamp(8px,1.2vh,11px);padding:0 0 clamp(6px,.9vh,8px);pointer-events:none;
+}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail .goal-head-main{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:clamp(8px,1.2vh,12px);pointer-events:auto}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail .goal-title,
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail .goal-title-input{
+  font-size:clamp(34px,3.3vw,44px);font-weight:900;text-align:left;width:100%;color:#f5f4f0;line-height:1.04;
+}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail .goal-amount{font-size:clamp(54px,5.5vw,72px);font-weight:820;line-height:.98;margin:0;color:#f5f4f0}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-footer .goal-action-row{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-footer .goal-action-row .save-btn{margin-left:auto}
+
+/* ===== Phase 04 Pension adaptive layout (iPad wide only) ===== */
+body.freedom-pension-adaptive-portrait #pension .freedom-adaptive-main{
+  width:65vw;max-width:65vw;margin-inline:auto;box-sizing:border-box;
+}
+body.freedom-pension-adaptive-portrait #pension .freedom-adaptive-main > .eyebrow{display:none}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-hero{
+  --hero-text-top:auto;position:relative;width:100%;min-height:0;
+  padding:clamp(28px,5.5vh,44px) 0 clamp(12px,1.8vh,18px);text-align:center;
+}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-hero h1{
+  position:static;margin:0 auto;max-width:11.5em;
+  font-size:clamp(34px,4.6vw,44px);font-weight:760;line-height:1.06;letter-spacing:-.04em;color:#E5E0D8;
+}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-hero p{
+  position:static;margin:clamp(6px,1vh,10px) auto 0;max-width:22rem;
+  font-size:clamp(15px,1.85vw,17px);line-height:1.45;color:#B8B4AF;
+}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-demo-intro{
+  width:100%;margin:clamp(6px,1vh,10px) 0;
+}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-actions{
+  width:100%;display:flex;justify-content:flex-end;margin-top:clamp(10vh,10.5vh,11vh);margin-bottom:clamp(10px,1.5vh,16px);
+}
+body.freedom-pension-adaptive-portrait #pension #pensionList{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  margin-top:clamp(18px,3.5vh,32px);
+  gap:18px;
+}
+body.freedom-pension-adaptive-portrait #pension #pensionList > .pension-card{width:100%;max-width:100%;margin-inline:0}
+body.freedom-pension-adaptive-portrait #pension #pensionList > .pension-card .card-body-wrap{display:block}
+body.freedom-pension-adaptive-portrait #pension #pensionList > .pension-card.is-collapsed .card-body-wrap{display:none}
+body.freedom-pension-adaptive-portrait #pension #pensionList > .pension-card .pension-title,
+body.freedom-pension-adaptive-portrait #pension #pensionList > .pension-card .pension-title-input{
+  font-size:clamp(17px,2vw,19px);font-weight:780;color:rgba(245,244,240,.9);line-height:1.2;
+}
+body.pension-active-v315.freedom-pension-adaptive-landscape.layout-wide .app{max-width:none;width:100%;margin:0}
+body.freedom-pension-adaptive-landscape #pension .freedom-adaptive-page{width:100%;max-width:none}
+body.freedom-pension-adaptive-landscape #pension{
+  width:100%;max-width:none;box-sizing:border-box;
+  padding-left:calc(env(safe-area-inset-left,0px) + clamp(8px,1.2vw,14px));
+  padding-right:calc(env(safe-area-inset-right,0px) + clamp(8px,1.2vw,14px));
+}
+body.freedom-pension-adaptive-landscape.freedom-pension-drawer-open #pension{padding-right:0}
+body.freedom-pension-adaptive-landscape #pension .freedom-adaptive-main > .eyebrow{display:none}
+body.freedom-pension-adaptive-landscape #pension .freedom-adaptive-main{
+  box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding-top:clamp(18px,3.2vh,32px);
+  transition:width .22s ease,margin .22s ease;
+}
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-hero{
+  --hero-text-top:auto;position:relative;width:100%;min-height:0;
+  padding:clamp(24px,5vh,40px) 0 clamp(14px,2.4vh,20px);text-align:center;
+}
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-hero h1{
+  position:static;margin:0 auto;max-width:11.5em;
+  font-size:clamp(34px,3.6vw,44px);font-weight:760;line-height:1.06;letter-spacing:-.04em;color:#E5E0D8;
+}
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-hero p{
+  position:static;margin:clamp(8px,1.2vh,12px) auto 0;max-width:22rem;
+  font-size:clamp(15px,1.45vw,17px);line-height:1.5;color:#B8B4AF;
+}
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-demo-intro{
+  width:var(--pension-landscape-pane-width,88%);max-width:100%;margin:clamp(8px,1.2vh,12px) 0;
+}
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-actions{
+  width:var(--pension-landscape-pane-width,88%);max-width:100%;justify-content:flex-end;margin:clamp(10px,1.4vh,14px) 0;
+}
+body.freedom-pension-adaptive-landscape:not(.freedom-pension-drawer-open) #pension .freedom-adaptive-main{
+  width:100%;margin-inline:0;--pension-landscape-pane-width:63.2%;
+}
+body.freedom-pension-adaptive-landscape.freedom-pension-drawer-open #pension .freedom-adaptive-main{
+  width:65vw;max-width:65vw;margin-left:0;margin-right:35vw;padding-top:clamp(22px,3.6vh,36px);
+  --pension-landscape-pane-width:79%;
+}
+body.freedom-pension-adaptive-landscape #pension #pensionList{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,22px);
+  align-content:start;
+  width:var(--pension-landscape-pane-width,88%);
+  max-width:100%;
+  margin-top:clamp(8px,1.2vh,14px);
+}
+body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card{margin:0;min-width:0}
+body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card .pension-title,
+body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card .pension-title-input{
+  font-size:clamp(17px,1.5vw,19px);
+  font-weight:780;
+  color:rgba(245,244,240,.9);
+  white-space:normal;
+  overflow:visible;
+  text-overflow:unset;
+  line-height:1.2;
+}
+body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card .card-body-wrap{display:none!important}
+body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card .pension-card-head{
+  position:relative;
+  padding-right:38px;
+  align-items:flex-start;
+}
+body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card .journey-chevron{
+  display:grid;
+  position:absolute;
+  top:0;right:0;
+  margin-top:0;
+  transform:none;
+  flex:0 0 30px;
+}
+body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card .journey-chevron{
+  transform:none;
+}
+body.freedom-pension-adaptive-landscape.freedom-pension-drawer-open .freedom-adaptive-drawer{z-index:48}
+body.demo-mode-active.freedom-pension-adaptive-landscape.freedom-pension-drawer-open .demo183-wrap{
+  top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
+  left:auto;right:calc(35vw + clamp(18px,2.8vw,28px));transform:none;z-index:22;max-width:min(38vw,280px);
+}
+body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-detail .pension-card-head{
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;cursor:default;gap:clamp(8px,1.2vh,11px);padding:0 0 clamp(6px,.9vh,8px);pointer-events:none;
+}
+body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-detail .pension-head-main{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:clamp(8px,1.2vh,12px);pointer-events:auto}
+body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-detail .pension-title,
+body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-detail .pension-title-input{
+  font-size:clamp(34px,3.3vw,44px);font-weight:900;text-align:left;width:100%;color:#f5f4f0;line-height:1.04;
+}
+body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-detail .pension-amount{
+  font-size:clamp(54px,5.5vw,72px);font-weight:820;line-height:.98;margin:0;color:#f5f4f0;
+}
+body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-footer .pension-action-row{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-footer .pension-action-row .save-btn{margin-left:auto}
+@media (prefers-reduced-motion:reduce){
+  body.freedom-goals-adaptive-landscape #goals .freedom-adaptive-main,
+  body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card,
+  body.freedom-pension-adaptive-landscape #pension .freedom-adaptive-main,
+  body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card{transition:none}
 }
 
 /* ===== Freedom mobile zoom + phone landscape fallback (Patricia) =====
@@ -6354,9 +6706,9 @@ body.pension-active-v315 #pension .pension-action-row .save-btn[data-save-pensio
 </section>
 <section class="page" id="journey"><div class="freedom-adaptive-page"><div class="freedom-adaptive-main"><div class="eyebrow">Freedom Journey</div><div class="journey-hero"><h1>Pieces of your future, being returned.</h1><p>Your financial commitments, one step closer to being cleared.</p></div><div class="freedom-companion-msg-host is-page-response" id="freedomJourneyCompanionMsgHost" aria-live="polite" hidden></div>
 <div class="journey-actions"><article class="card monthly-summary-card" id="journeyMonthlySummary" aria-live="polite"><div class="monthly-summary-amount" id="journeyMonthlyAmount">€0/month</div><div class="monthly-summary-label">in monthly commitments</div></article><button class="mini-btn gold" id="toggleAddJourney" type="button">＋ Add journey</button></div><article class="card add-journey-card" id="addJourneyCard" hidden><div class="add-journey-head"><h2>Add a new journey</h2><button class="add-journey-close" id="closeAddJourney" type="button" aria-label="Close">×</button></div><p class="empty-note">Add any debt or financial commitment you want Freedom to track.</p><label for="newJourneyName">Journey name</label><input id="newJourneyName" type="text" placeholder="e.g. Car Loan"><div class="editor-grid"><div><label for="newJourneyStarting">How much did you borrow?</label><input id="newJourneyStarting" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="newJourneyCurrent">How much is left to pay?</label><input id="newJourneyCurrent" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div></div><label for="newJourneyPayment">How much do you want to pay each month?</label><input id="newJourneyPayment" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"><button class="save-btn" id="addJourney">Add Journey</button></article><div class="stack" id="loanList"></div></div></div><aside class="freedom-adaptive-drawer" id="journeyAdaptiveDrawer" hidden aria-hidden="true"><div class="freedom-adaptive-drawer-head"><button class="freedom-adaptive-drawer-close" type="button" id="journeyAdaptiveDrawerClose" aria-label="Close journey details">×</button></div><div class="freedom-adaptive-drawer-scroll" id="journeyAdaptiveDrawerBody"></div><div class="freedom-adaptive-drawer-footer" id="journeyAdaptiveDrawerFooter" hidden></div></aside></section>
-<section class="page" id="goals"><div class="eyebrow">Goals</div><div class="goals-hero"><h1>Something worth<br>moving towards.</h1><p>Built a little at a time.</p></div><div class="freedom-companion-msg-host is-page-response" id="freedomGoalsCompanionMsgHost" aria-live="polite" hidden></div>
-<div class="goals-actions"><article class="card monthly-summary-card" id="goalsMonthlySummary" aria-live="polite"><div class="monthly-summary-amount" id="goalsMonthlyAmount">€0/month</div><div class="monthly-summary-label">needed to keep your goals on track</div></article><button class="mini-btn gold" id="toggleAddGoal" type="button">＋ Add goal</button></div><article class="card add-journey-card add-goal-card" id="addGoalCard" hidden><div class="add-goal-head"><h2>Add a new goal</h2><button class="add-goal-close" id="closeAddGoal" type="button" aria-label="Close">×</button></div><p class="empty-note">Use this for savings pots, purchases, trips or anything else you want to build towards.</p><label for="newGoalName">Goal name</label><input id="newGoalName" type="text" placeholder="e.g. New Kitchen"><label for="newGoalCurrent">Starting balance</label><input id="newGoalCurrent" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"><div class="goal-target-setting"><span>Set a target</span><label class="goal-toggle"><input type="checkbox" id="newGoalHasTarget" aria-label="Set a target"><span class="goal-toggle-track"></span><span class="goal-toggle-thumb"></span></label></div><div class="add-goal-target-wrap" id="newGoalTargetWrap" hidden><label for="newGoalTarget">Target amount</label><input id="newGoalTarget" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><button class="save-btn" id="addGoal">Add Goal</button></article><div class="stack" id="goalsList"></div></section>
-<section class="page" id="pension"><div class="eyebrow">Pension</div><div class="pension-hero"><h1>Future freedom,<br>growing quietly.</h1><p>A little today, more freedom tomorrow.</p></div><details class="card pension-demo-intro" id="pensionDemoIntro"><summary class="pension-demo-total"><span>Combined pension value</span><strong id="pensionDemoCombinedValue">€0</strong></summary><p>Keep track of your pensions in one place, including those from previous jobs. Freedom estimates balances from your last statement plus monthly contributions, not investment growth, fees or market changes. Update the statement balance when a new statement arrives.</p></details><div class="freedom-companion-msg-host is-page-response" id="freedomPensionCompanionMsgHost" aria-live="polite" hidden></div><div class="pension-actions"><button class="mini-btn gold" id="toggleAddPension" type="button">＋ Add pension</button></div><article class="card add-journey-card add-pension-card" id="addPensionCard" hidden><div class="add-pension-head"><h2>Add a new pension</h2><button class="add-pension-close" id="closeAddPension" type="button" aria-label="Close">×</button></div><p class="empty-note">Track any pension pot: workplace, personal or from a previous employer.</p><label for="newPensionName">Pension name</label><input id="newPensionName" type="text" placeholder="e.g. Irish Life"><label for="newPensionValue">Current pension value</label><p class="pension-field-hint" id="newPensionValueHint">You can find this on your latest pension statement.</p><input id="newPensionValue" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00" aria-describedby="newPensionValueHint"><div class="editor-grid"><div><label for="newPensionPersonal">Your monthly contribution</label><input id="newPensionPersonal" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="newPensionEmployer">Employer contribution</label><input id="newPensionEmployer" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div></div><div class="pension-auto-setting"><div class="pension-auto-copy"><strong>Calculate contributions automatically</strong><p class="pension-estimate-note" id="newPensionAutoNote">Balance reflects your last entered statement value. Automatic contributions are off.</p></div><label class="pension-toggle"><input type="checkbox" id="newPensionAuto" aria-label="Calculate contributions automatically"><span class="pension-toggle-track"></span><span class="pension-toggle-thumb"></span></label></div><button class="save-btn" id="addPension">Add Pension</button></article><div class="stack" id="pensionList"></div></section>
+<section class="page" id="goals"><div class="freedom-adaptive-page"><div class="freedom-adaptive-main"><div class="eyebrow">Goals</div><div class="goals-hero"><h1>Something worth<br>moving towards.</h1><p>Built a little at a time.</p></div><div class="freedom-companion-msg-host is-page-response" id="freedomGoalsCompanionMsgHost" aria-live="polite" hidden></div>
+<div class="goals-actions"><article class="card monthly-summary-card" id="goalsMonthlySummary" aria-live="polite"><div class="monthly-summary-amount" id="goalsMonthlyAmount">€0/month</div><div class="monthly-summary-label">needed to keep your goals on track</div></article><button class="mini-btn gold" id="toggleAddGoal" type="button">＋ Add goal</button></div><article class="card add-journey-card add-goal-card" id="addGoalCard" hidden><div class="add-goal-head"><h2>Add a new goal</h2><button class="add-goal-close" id="closeAddGoal" type="button" aria-label="Close">×</button></div><p class="empty-note">Use this for savings pots, purchases, trips or anything else you want to build towards.</p><label for="newGoalName">Goal name</label><input id="newGoalName" type="text" placeholder="e.g. New Kitchen"><label for="newGoalCurrent">Starting balance</label><input id="newGoalCurrent" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"><div class="goal-target-setting"><span>Set a target</span><label class="goal-toggle"><input type="checkbox" id="newGoalHasTarget" aria-label="Set a target"><span class="goal-toggle-track"></span><span class="goal-toggle-thumb"></span></label></div><div class="add-goal-target-wrap" id="newGoalTargetWrap" hidden><label for="newGoalTarget">Target amount</label><input id="newGoalTarget" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><button class="save-btn" id="addGoal">Add Goal</button></article><div class="stack" id="goalsList"></div></div></div><aside class="freedom-adaptive-drawer" id="goalsAdaptiveDrawer" hidden aria-hidden="true"><div class="freedom-adaptive-drawer-head"><button class="freedom-adaptive-drawer-close" type="button" id="goalsAdaptiveDrawerClose" aria-label="Close goal details">×</button></div><div class="freedom-adaptive-drawer-scroll" id="goalsAdaptiveDrawerBody"></div><div class="freedom-adaptive-drawer-footer" id="goalsAdaptiveDrawerFooter" hidden></div></aside></section>
+<section class="page" id="pension"><div class="freedom-adaptive-page"><div class="freedom-adaptive-main"><div class="eyebrow">Pension</div><div class="pension-hero"><h1>Future freedom,<br>growing quietly.</h1><p>A little today, more freedom tomorrow.</p></div><details class="card pension-demo-intro" id="pensionDemoIntro"><summary class="pension-demo-total"><span>Combined pension value</span><strong id="pensionDemoCombinedValue">€0</strong></summary><p>Keep track of your pensions in one place, including those from previous jobs. Freedom estimates balances from your last statement plus monthly contributions, not investment growth, fees or market changes. Update the statement balance when a new statement arrives.</p></details><div class="freedom-companion-msg-host is-page-response" id="freedomPensionCompanionMsgHost" aria-live="polite" hidden></div><div class="pension-actions"><button class="mini-btn gold" id="toggleAddPension" type="button">＋ Add pension</button></div><article class="card add-journey-card add-pension-card" id="addPensionCard" hidden><div class="add-pension-head"><h2>Add a new pension</h2><button class="add-pension-close" id="closeAddPension" type="button" aria-label="Close">×</button></div><p class="empty-note">Track any pension pot: workplace, personal or from a previous employer.</p><label for="newPensionName">Pension name</label><input id="newPensionName" type="text" placeholder="e.g. Irish Life"><label for="newPensionValue">Current pension value</label><p class="pension-field-hint" id="newPensionValueHint">You can find this on your latest pension statement.</p><input id="newPensionValue" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00" aria-describedby="newPensionValueHint"><div class="editor-grid"><div><label for="newPensionPersonal">Your monthly contribution</label><input id="newPensionPersonal" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="newPensionEmployer">Employer contribution</label><input id="newPensionEmployer" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div></div><div class="pension-auto-setting"><div class="pension-auto-copy"><strong>Calculate contributions automatically</strong><p class="pension-estimate-note" id="newPensionAutoNote">Balance reflects your last entered statement value. Automatic contributions are off.</p></div><label class="pension-toggle"><input type="checkbox" id="newPensionAuto" aria-label="Calculate contributions automatically"><span class="pension-toggle-track"></span><span class="pension-toggle-thumb"></span></label></div><button class="save-btn" id="addPension">Add Pension</button></article><div class="stack" id="pensionList"></div></div></div><aside class="freedom-adaptive-drawer" id="pensionAdaptiveDrawer" hidden aria-hidden="true"><div class="freedom-adaptive-drawer-head"><button class="freedom-adaptive-drawer-close" type="button" id="pensionAdaptiveDrawerClose" aria-label="Close pension details">×</button></div><div class="freedom-adaptive-drawer-scroll" id="pensionAdaptiveDrawerBody"></div><div class="freedom-adaptive-drawer-footer" id="pensionAdaptiveDrawerFooter" hidden></div></aside></section>
 <section class="page" id="notes"><div class="notes-hero"><p class="notes-hero-desc">Payments, plans, goals and<br>journeys you don't want to forget.</p></div><div class="notes-actions"><button class="mini-btn" id="toggleAddNote" type="button">＋ Add note</button></div><article class="card note-card add-note-card is-editing" id="addNoteCard" data-color="yellow" hidden></article><div class="stack" id="notesList"></div></section>
 <section class="page" id="archive"><div class="archive-page"><header class="archive-hero"><h1 class="archive-title">Archive</h1><p class="archive-subtitle">Things that were part of your journey.<br>Kept here, not forgotten.</p></header><div class="archive-sections" id="archiveSections"></div><p class="archive-footer-note">Restored items will return to their original section.<br>Deleted items are removed permanently.</p></div></section>
 <section class="page" id="victories"><div class="victories-page"><div class="victories-confetti" aria-hidden="true"><span class="is-sparkle" style="left:18%;top:10%;background:#ffb078"></span><span class="is-diamond" style="left:34%;top:8%;background:#ff3f9b"></span><span class="is-confetti" style="left:52%;top:12%;background:#a855d8;transform:rotate(-28deg)"></span><span class="is-sparkle" style="left:66%;top:9%;background:#ff8a45"></span><span class="is-diamond" style="left:78%;top:14%;background:#d060c8"></span><span class="is-confetti" style="left:24%;top:16%;background:#ff4c97;transform:rotate(22deg)"></span><span class="is-sparkle" style="left:42%;top:18%;background:#efcbaa"></span><span class="is-diamond" style="left:58%;top:17%;background:#ffb078"></span><span class="is-confetti" style="left:72%;top:20%;background:#e889b4;transform:rotate(-16deg)"></span><span class="is-sparkle" style="left:12%;top:22%;background:#a855d8"></span><span class="is-diamond" style="left:86%;top:22%;background:#ff8a45"></span><span class="is-confetti" style="left:30%;top:28%;background:#ff3f9b;transform:rotate(12deg)"></span><span class="is-sparkle" style="left:48%;top:30%;background:#d060c8"></span><span class="is-diamond" style="left:64%;top:27%;background:#ff4c97"></span><span class="is-confetti" style="left:16%;top:34%;background:#ffb078;transform:rotate(-20deg)"></span><span class="is-sparkle" style="left:38%;top:36%;background:#ff8a45"></span><span class="is-diamond" style="left:55%;top:38%;background:#e889b4"></span><span class="is-confetti" style="left:70%;top:35%;background:#a855d8;transform:rotate(18deg)"></span><span class="is-sparkle" style="left:82%;top:40%;background:#ff3f9b"></span><span class="is-diamond" style="left:22%;top:42%;background:#efcbaa"></span><span class="is-confetti" style="left:44%;top:44%;background:#ff8a45;transform:rotate(-10deg)"></span><span class="is-sparkle" style="left:60%;top:46%;background:#d060c8"></span><span class="is-diamond" style="left:76%;top:48%;background:#ffb078"></span><span class="is-confetti" style="left:10%;top:48%;background:#ff4c97;transform:rotate(26deg)"></span><span class="is-sparkle" style="left:33%;top:50%;background:#a855d8"></span><span class="is-diamond" style="left:50%;top:52%;background:#e889b4"></span><span class="is-confetti" style="left:68%;top:51%;background:#ff3f9b;transform:rotate(-14deg)"></span><span class="is-sparkle" style="left:88%;top:50%;background:#ff8a45"></span></div><header class="victories-hero"><h1 class="victories-title">Victories<span class="victories-title-trophy" aria-hidden="true">🏆</span></h1><p class="victories-subtitle">The things you finished along the way.</p></header><div class="victories-sections" id="victoriesSections"></div></div></section>
@@ -10689,9 +11041,9 @@ function journeyIsWideForAdaptive(){
 function journeyAdaptiveMode(){
   if(!journeyIsWideForAdaptive())return"phone";
   const L=window.FreedomViewportLayout;
-  const land=(L&&L.isLandscapeOrientation&&L.isLandscapeOrientation())
-    ||(typeof matchMedia==="function"&&matchMedia("(orientation:landscape)").matches)
-    ||((window.innerWidth||0)>(window.innerHeight||0));
+  const land=L&&typeof L.isAdaptiveLayoutLandscape==="function"
+    ?L.isAdaptiveLayoutLandscape()
+    :(window.innerWidth||0)>(window.innerHeight||0);
   return land?"landscape":"portrait";
 }
 function journeyCardRootFor(i){
@@ -10858,6 +11210,318 @@ window.FreedomJourneyAdaptive={
     e.stopPropagation();
     closeJourneyAdaptiveDrawer();
   };
+  drawerClose.addEventListener("click",onClose);
+  drawerClose.addEventListener("pointerup",onClose);
+})();
+
+/* Phase 04 Goals adaptive — mirrors Journey; drafts in-memory only. */
+const freedomGoalsAdaptive={selection:null,drafts:{},_lastMode:"phone"};
+function goalsIsWideForAdaptive(){
+  const L=window.FreedomViewportLayout;
+  if(L&&typeof L.isWideDevice==="function"&&L.isWideDevice())return true;
+  const short=Math.min(window.innerWidth||0,window.innerHeight||0);
+  return short>599;
+}
+function goalsAdaptiveMode(){
+  if(!goalsIsWideForAdaptive())return"phone";
+  const L=window.FreedomViewportLayout;
+  const land=L&&typeof L.isAdaptiveLayoutLandscape==="function"
+    ?L.isAdaptiveLayoutLandscape()
+    :(window.innerWidth||0)>(window.innerHeight||0);
+  return land?"landscape":"portrait";
+}
+function goalsCardRootFor(key){
+  const mode=goalsAdaptiveMode();
+  if(mode==="landscape"&&freedomGoalsAdaptive.selection===key){
+    const drawer=byId("goalsAdaptiveDrawerBody");
+    const inDrawer=drawer?.querySelector(`.goal-card[data-goal-key="${CSS.escape(key)}"]`);
+    if(inDrawer)return inDrawer;
+  }
+  return document.querySelector(`#goalsList .goal-card[data-goal-key="${CSS.escape(key)}"]`);
+}
+function captureGoalCardDraft(key,root){
+  if(root==null)root=goalsCardRootFor(key);
+  if(!root||key==null)return;
+  const draft={};
+  const nameBuilt=root.querySelector(`[data-goal-name-built="${CSS.escape(key)}"]`);
+  const nameCustom=root.querySelector("[data-goal-name]");
+  if(nameBuilt)draft.name=nameBuilt.value;
+  else if(nameCustom)draft.name=nameCustom.value;
+  const addEl=root.querySelector("[id^=\"goalAdd_\"]");
+  if(addEl)draft.addAmount=addEl.value;
+  const targetEl=root.querySelector("input[id^=\"goalTarget_\"]");
+  if(targetEl)draft.target=targetEl.value;
+  const hasTargetEl=root.querySelector("[data-goal-has-target]");
+  if(hasTargetEl)draft.hasTarget=!!hasTargetEl.checked;
+  const plannedEl=root.querySelector("[data-goal-planned]");
+  if(plannedEl)draft.planned=plannedEl.value;
+  const dateEl=root.querySelector("[data-goal-date]");
+  if(dateEl)draft.goalDate=dateEl.value;
+  const modeBtn=root.querySelector(`[data-goal-plan-mode="${CSS.escape(key)}"].active`);
+  if(modeBtn)draft.planMode=modeBtn.dataset.mode==="date"?"date":"monthly";
+  draft.planOpen=isGoalPlanSectionOpen(key);
+  draft.moneyOpen=isGoalMoneySectionOpen(key);
+  draft.correctOpen=!!goalCorrectBalanceOpen[key];
+  freedomGoalsAdaptive.drafts[key]=draft;
+}
+function applyGoalCardDraft(key,root){
+  const draft=freedomGoalsAdaptive.drafts[key];
+  if(!draft||!root)return;
+  const nameBuilt=root.querySelector(`[data-goal-name-built="${CSS.escape(key)}"]`);
+  const nameCustom=root.querySelector("[data-goal-name]");
+  if(nameBuilt&&draft.name!=null)nameBuilt.value=draft.name;
+  else if(nameCustom&&draft.name!=null)nameCustom.value=draft.name;
+  const addEl=root.querySelector("[id^=\"goalAdd_\"]");
+  if(addEl&&draft.addAmount!=null)addEl.value=draft.addAmount;
+  const targetEl=root.querySelector("input[id^=\"goalTarget_\"]");
+  if(targetEl&&draft.target!=null)targetEl.value=draft.target;
+  const hasTargetEl=root.querySelector("[data-goal-has-target]");
+  if(hasTargetEl&&draft.hasTarget!=null)hasTargetEl.checked=!!draft.hasTarget;
+  const plannedEl=root.querySelector("[data-goal-planned]");
+  if(plannedEl&&draft.planned!=null)plannedEl.value=draft.planned;
+  const dateEl=root.querySelector("[data-goal-date]");
+  if(dateEl&&draft.goalDate!=null)dateEl.value=draft.goalDate;
+  if(draft.planMode){
+    root.querySelectorAll(`[data-goal-plan-mode="${CSS.escape(key)}"]`).forEach(b=>{
+      b.classList.toggle("active",b.dataset.mode===(draft.planMode==="date"?"date":"monthly"));
+    });
+    root.querySelectorAll("[data-goal-plan-panel]").forEach(p=>{
+      p.hidden=p.dataset.goalPlanPanel!==draft.planMode;
+    });
+  }
+  if(draft.planOpen!==undefined)goalPlanSectionOpen[key]=!!draft.planOpen;
+  if(draft.moneyOpen!==undefined)goalMoneySectionOpen[key]=!!draft.moneyOpen;
+  if(draft.correctOpen!==undefined)goalCorrectBalanceOpen[key]=!!draft.correctOpen;
+}
+function setGoalsAdaptiveSelection(key){
+  if(freedomGoalsAdaptive.selection!=null&&freedomGoalsAdaptive.selection!==key){
+    captureGoalCardDraft(freedomGoalsAdaptive.selection,goalsCardRootFor(freedomGoalsAdaptive.selection));
+  }
+  freedomGoalsAdaptive.selection=key==null?null:String(key);
+  document.body.classList.toggle("freedom-goals-drawer-open",freedomGoalsAdaptive.selection!=null);
+  const drawer=byId("goalsAdaptiveDrawer");
+  if(drawer){
+    const open=freedomGoalsAdaptive.selection!=null;
+    drawer.hidden=!open;
+    drawer.setAttribute("aria-hidden",open?"false":"true");
+  }
+}
+function closeGoalsAdaptiveDrawer(){
+  if(freedomGoalsAdaptive.selection!=null){
+    captureGoalCardDraft(freedomGoalsAdaptive.selection,goalsCardRootFor(freedomGoalsAdaptive.selection));
+  }
+  setGoalsAdaptiveSelection(null);
+  renderGoals();
+}
+function onFreedomGoalsAdaptiveViewportChange(prevMode,nextMode){
+  if(prevMode===nextMode)return;
+  if(prevMode==="landscape"&&freedomGoalsAdaptive.selection!=null){
+    captureGoalCardDraft(freedomGoalsAdaptive.selection,goalsCardRootFor(freedomGoalsAdaptive.selection));
+    const key=freedomGoalsAdaptive.selection;
+    setGoalsAdaptiveSelection(null);
+    if(nextMode==="portrait"){
+      state.goalCollapsed[key]=false;
+      freedomGoalsAdaptive.drafts[key]=freedomGoalsAdaptive.drafts[key]||{};
+    }
+  }else if(prevMode==="portrait"&&nextMode==="landscape"){
+    resolvedGoalOrder().forEach(key=>{
+      if(!goalCollapsed(key)){
+        captureGoalCardDraft(key,document.querySelector(`#goalsList .goal-card[data-goal-key="${CSS.escape(key)}"]`));
+      }
+    });
+    setGoalsAdaptiveSelection(null);
+  }
+  if(nextMode==="phone")setGoalsAdaptiveSelection(null);
+  document.body.classList.toggle("freedom-goals-adaptive",nextMode!=="phone");
+  document.body.classList.toggle("freedom-goals-adaptive-portrait",nextMode==="portrait");
+  document.body.classList.toggle("freedom-goals-adaptive-landscape",nextMode==="landscape");
+}
+function syncFreedomGoalsAdaptiveLayout(){
+  const mode=goalsAdaptiveMode();
+  const prev=freedomGoalsAdaptive._lastMode;
+  onFreedomGoalsAdaptiveViewportChange(prev,mode);
+  freedomGoalsAdaptive._lastMode=mode;
+  document.body.classList.toggle("freedom-goals-adaptive",mode!=="phone");
+  document.body.classList.toggle("freedom-goals-adaptive-portrait",mode==="portrait");
+  document.body.classList.toggle("freedom-goals-adaptive-landscape",mode==="landscape");
+  if(mode!=="landscape"&&freedomGoalsAdaptive.selection!=null&&!document.body.classList.contains("goals-active-v314")){
+    setGoalsAdaptiveSelection(null);
+  }
+}
+function syncGoalsDrawerVerticalLayout(){
+  const scroll=byId("goalsAdaptiveDrawerBody");
+  if(!scroll||goalsAdaptiveMode()!=="landscape"||freedomGoalsAdaptive.selection==null){
+    scroll?.classList.remove("is-content-group-centered");
+    return;
+  }
+  const detail=scroll.querySelector(".freedom-adaptive-drawer-detail");
+  if(!detail){scroll.classList.remove("is-content-group-centered");return;}
+  const planCollapsed=detail.querySelector(".goal-section-plan")?.classList.contains("is-collapsed")!==false;
+  const moneyCollapsed=detail.querySelector(".goal-section-money")?.classList.contains("is-collapsed")!==false;
+  const correctCollapsed=detail.querySelector(".goal-correct-expand")?.classList.contains("is-collapsed")!==false;
+  const centerGroup=planCollapsed&&moneyCollapsed&&correctCollapsed;
+  scroll.classList.toggle("is-content-group-centered",centerGroup);
+}
+function remountGoalsAdaptiveDrawer(){
+  if(goalsAdaptiveMode()!=="landscape")return;
+  if(document.body.classList.contains("goals-active-v314")&&typeof renderGoals==="function")renderGoals();
+}
+window.FreedomGoalsAdaptive={
+  mode:goalsAdaptiveMode,
+  sync:syncFreedomGoalsAdaptiveLayout,
+  selection:()=>freedomGoalsAdaptive.selection,
+  setSelection:setGoalsAdaptiveSelection,
+  remountDrawer:remountGoalsAdaptiveDrawer,
+  captureDraft:captureGoalCardDraft,
+  closeDrawer:closeGoalsAdaptiveDrawer,
+  drafts:()=>JSON.parse(JSON.stringify(freedomGoalsAdaptive.drafts))
+};
+(function bindGoalsAdaptiveDrawerCloseOnce(){
+  const drawerClose=byId("goalsAdaptiveDrawerClose");
+  if(!drawerClose||drawerClose.dataset.bound)return;
+  drawerClose.dataset.bound="1";
+  const onClose=e=>{e.preventDefault();e.stopPropagation();closeGoalsAdaptiveDrawer();};
+  drawerClose.addEventListener("click",onClose);
+  drawerClose.addEventListener("pointerup",onClose);
+})();
+
+/* Phase 04 Pension adaptive — mirrors Journey; drafts in-memory only. */
+const freedomPensionAdaptive={selection:null,drafts:{},_lastMode:"phone"};
+function pensionIsWideForAdaptive(){
+  const L=window.FreedomViewportLayout;
+  if(L&&typeof L.isWideDevice==="function"&&L.isWideDevice())return true;
+  const short=Math.min(window.innerWidth||0,window.innerHeight||0);
+  return short>599;
+}
+function pensionAdaptiveMode(){
+  if(!pensionIsWideForAdaptive())return"phone";
+  const L=window.FreedomViewportLayout;
+  const land=L&&typeof L.isAdaptiveLayoutLandscape==="function"
+    ?L.isAdaptiveLayoutLandscape()
+    :(window.innerWidth||0)>(window.innerHeight||0);
+  return land?"landscape":"portrait";
+}
+function pensionCardRootFor(i){
+  const mode=pensionAdaptiveMode();
+  if(mode==="landscape"&&freedomPensionAdaptive.selection===i){
+    const drawer=byId("pensionAdaptiveDrawerBody");
+    const inDrawer=drawer?.querySelector(`.pension-card[data-pension-index="${i}"]`);
+    if(inDrawer)return inDrawer;
+  }
+  return document.querySelector(`#pensionList .pension-card[data-pension-index="${i}"]`);
+}
+function capturePensionCardDraft(i,root){
+  if(root==null)root=pensionCardRootFor(i);
+  if(!root||!state.pensions[i])return;
+  const nameEl=root.querySelector(`[data-pension-name="${i}"]`);
+  const valueEl=byId(`pensionValue_${i}`);
+  const personalEl=byId(`pensionPersonal_${i}`);
+  const employerEl=byId(`pensionEmployer_${i}`);
+  const overviewEl=byId(`pensionOverview_${i}`);
+  const autoEl=byId(`pensionAuto_${i}`);
+  const newStmtEl=byId(`pensionNewStatement_${i}`);
+  freedomPensionAdaptive.drafts[i]={
+    name:nameEl?nameEl.value:state.pensions[i].name,
+    statementValue:valueEl?valueEl.value:String(state.pensions[i].statementValue??""),
+    personal:personalEl?personalEl.value:String(state.pensions[i].personal??""),
+    employer:employerEl?employerEl.value:String(state.pensions[i].employer??""),
+    showInOverview:overviewEl?!!overviewEl.checked:state.pensions[i].showInOverview!==false,
+    autoContrib:autoEl?!!autoEl.checked:!!state.pensions[i].autoContrib,
+    newStatement:newStmtEl?!!newStmtEl.checked:false
+  };
+}
+function applyPensionCardDraft(i,root){
+  const draft=freedomPensionAdaptive.drafts[i];
+  if(!draft||!root)return;
+  const nameEl=root.querySelector(`[data-pension-name="${i}"]`);
+  if(nameEl&&draft.name!=null)nameEl.value=draft.name;
+  const valueEl=byId(`pensionValue_${i}`);
+  if(valueEl&&draft.statementValue!=null)valueEl.value=draft.statementValue;
+  const personalEl=byId(`pensionPersonal_${i}`);
+  if(personalEl&&draft.personal!=null)personalEl.value=draft.personal;
+  const employerEl=byId(`pensionEmployer_${i}`);
+  if(employerEl&&draft.employer!=null)employerEl.value=draft.employer;
+  const overviewEl=byId(`pensionOverview_${i}`);
+  if(overviewEl&&draft.showInOverview!=null)overviewEl.checked=!!draft.showInOverview;
+  const autoEl=byId(`pensionAuto_${i}`);
+  if(autoEl&&draft.autoContrib!=null)autoEl.checked=!!draft.autoContrib;
+  const newStmtEl=byId(`pensionNewStatement_${i}`);
+  if(newStmtEl&&draft.newStatement!=null)newStmtEl.checked=!!draft.newStatement;
+}
+function setPensionAdaptiveSelection(i){
+  if(freedomPensionAdaptive.selection!=null&&freedomPensionAdaptive.selection!==i){
+    capturePensionCardDraft(freedomPensionAdaptive.selection,pensionCardRootFor(freedomPensionAdaptive.selection));
+  }
+  freedomPensionAdaptive.selection=i==null?null:Number(i);
+  document.body.classList.toggle("freedom-pension-drawer-open",freedomPensionAdaptive.selection!=null);
+  const drawer=byId("pensionAdaptiveDrawer");
+  if(drawer){
+    const open=freedomPensionAdaptive.selection!=null;
+    drawer.hidden=!open;
+    drawer.setAttribute("aria-hidden",open?"false":"true");
+  }
+}
+function closePensionAdaptiveDrawer(){
+  if(freedomPensionAdaptive.selection!=null){
+    capturePensionCardDraft(freedomPensionAdaptive.selection,pensionCardRootFor(freedomPensionAdaptive.selection));
+  }
+  setPensionAdaptiveSelection(null);
+  renderPensions();
+}
+function onFreedomPensionAdaptiveViewportChange(prevMode,nextMode){
+  if(prevMode===nextMode)return;
+  if(prevMode==="landscape"&&freedomPensionAdaptive.selection!=null){
+    capturePensionCardDraft(freedomPensionAdaptive.selection,pensionCardRootFor(freedomPensionAdaptive.selection));
+    const i=freedomPensionAdaptive.selection;
+    setPensionAdaptiveSelection(null);
+    if(nextMode==="portrait"&&state.pensions[i]){
+      state.pensions[i].collapsed=false;
+      freedomPensionAdaptive.drafts[i]=freedomPensionAdaptive.drafts[i]||{};
+    }
+  }else if(prevMode==="portrait"&&nextMode==="landscape"){
+    state.pensions.forEach((p,idx)=>{
+      if(p&&!p.collapsed){
+        capturePensionCardDraft(idx,document.querySelector(`#pensionList .pension-card[data-pension-index="${idx}"]`));
+      }
+    });
+    setPensionAdaptiveSelection(null);
+  }
+  if(nextMode==="phone")setPensionAdaptiveSelection(null);
+  document.body.classList.toggle("freedom-pension-adaptive",nextMode!=="phone");
+  document.body.classList.toggle("freedom-pension-adaptive-portrait",nextMode==="portrait");
+  document.body.classList.toggle("freedom-pension-adaptive-landscape",nextMode==="landscape");
+}
+function syncFreedomPensionAdaptiveLayout(){
+  const mode=pensionAdaptiveMode();
+  const prev=freedomPensionAdaptive._lastMode;
+  onFreedomPensionAdaptiveViewportChange(prev,mode);
+  freedomPensionAdaptive._lastMode=mode;
+  document.body.classList.toggle("freedom-pension-adaptive",mode!=="phone");
+  document.body.classList.toggle("freedom-pension-adaptive-portrait",mode==="portrait");
+  document.body.classList.toggle("freedom-pension-adaptive-landscape",mode==="landscape");
+  if(mode!=="landscape"&&freedomPensionAdaptive.selection!=null&&!document.body.classList.contains("pension-active-v315")){
+    setPensionAdaptiveSelection(null);
+  }
+}
+function remountPensionAdaptiveDrawer(){
+  if(pensionAdaptiveMode()!=="landscape")return;
+  if(document.body.classList.contains("pension-active-v315")&&typeof renderPensions==="function")renderPensions();
+}
+window.FreedomPensionAdaptive={
+  mode:pensionAdaptiveMode,
+  sync:syncFreedomPensionAdaptiveLayout,
+  selection:()=>freedomPensionAdaptive.selection,
+  setSelection:setPensionAdaptiveSelection,
+  remountDrawer:remountPensionAdaptiveDrawer,
+  captureDraft:capturePensionCardDraft,
+  closeDrawer:closePensionAdaptiveDrawer,
+  drafts:()=>JSON.parse(JSON.stringify(freedomPensionAdaptive.drafts))
+};
+(function bindPensionAdaptiveDrawerCloseOnce(){
+  const drawerClose=byId("pensionAdaptiveDrawerClose");
+  if(!drawerClose||drawerClose.dataset.bound)return;
+  drawerClose.dataset.bound="1";
+  const onClose=e=>{e.preventDefault();e.stopPropagation();closePensionAdaptiveDrawer();};
   drawerClose.addEventListener("click",onClose);
   drawerClose.addEventListener("pointerup",onClose);
 })();
@@ -11635,6 +12299,14 @@ function page(id){
   if(id!=="journey"&&freedomJourneyAdaptive.selection!=null){
     captureJourneyCardDraft(freedomJourneyAdaptive.selection,journeyCardRootFor(freedomJourneyAdaptive.selection));
     setJourneyAdaptiveSelection(null);
+  }
+  if(id!=="goals"&&freedomGoalsAdaptive.selection!=null){
+    captureGoalCardDraft(freedomGoalsAdaptive.selection,goalsCardRootFor(freedomGoalsAdaptive.selection));
+    setGoalsAdaptiveSelection(null);
+  }
+  if(id!=="pension"&&freedomPensionAdaptive.selection!=null){
+    capturePensionCardDraft(freedomPensionAdaptive.selection,pensionCardRootFor(freedomPensionAdaptive.selection));
+    setPensionAdaptiveSelection(null);
   }
   if(window.FreedomCompanionJourneyRepayment&&typeof window.FreedomCompanionJourneyRepayment.onPageChange==="function"){
     window.FreedomCompanionJourneyRepayment.onPageChange(id);
@@ -12490,7 +13162,9 @@ function goalSavingsExpandedFieldsHtml(key,usesTarget,target,current,customIndex
   const planHtml=usesTarget?goalPlanSectionHtml(key,current,target,ids):"";
   return `<div class="goal-fields">${goalTargetRowHtml(usesTarget,target,ids)}${planHtml}${goalMoneySectionHtml(key,ids)}</div>`;
 }
-function renderSavingsGoalCard(key){
+function renderSavingsGoalCard(key,opts){
+  const landscapeGrid=!!opts?.landscapeGrid;
+  const drawerExpand=!!opts?.drawerExpand;
   let name,current,target,barId,isCustom=false,customIndex;
   if(key.startsWith("custom:")){
     customIndex=Number(key.slice(7));
@@ -12506,23 +13180,25 @@ function renderSavingsGoalCard(key){
     barId=key==="houseFund"?"houseFundBar":key==="personalSavings"?"savingsBar":"goalBar"+key;
   }
   const usesTarget=goalUsesTarget(key);
-  const collapsed=goalCollapsed(key);
+  const storageCollapsed=drawerExpand?false:goalCollapsed(key);
+  const displayCollapsed=landscapeGrid||storageCollapsed;
   const ids=goalSavingsFieldIds(key,isCustom?customIndex:null);
   const card=document.createElement("article");
   const goalProgressSlot=getGoalMeaningfulProgressSlot(key);
-  card.className="card goal-card"+(collapsed?" is-collapsed":"")+(isMeaningfulProgressDormant(goalProgressSlot&&goalProgressSlot.lastMeaningfulProgressAt)?" is-dormant":"");
+  card.className="card goal-card"+(displayCollapsed?" is-collapsed":"")+(isMeaningfulProgressDormant(goalProgressSlot&&goalProgressSlot.lastMeaningfulProgressAt)?" is-dormant":"")
+    +(landscapeGrid&&freedomGoalsAdaptive.selection===key?" freedom-adaptive-selected":"");
   card.dataset.goalKey=key;
   card.dataset.goalIndex=String(resolvedGoalOrder().indexOf(key));
   card.dataset.recordId=isCustom?ensureGoalRecordId(state.customGoals[customIndex]):String(key);
-  const titleHtml=!collapsed
+  const titleHtml=!displayCollapsed
     ? (isCustom
       ? `<input class="goal-title-input" data-goal-name="${customIndex}" type="text" value="${esc(name)}" aria-label="Goal name">`
       : `<input class="goal-title-input" data-goal-name-built="${key}" type="text" value="${esc(name)}" aria-label="Goal name">`)
     : `<div class="goal-title">${esc(name)}</div>`;
   const amountHtml=`<div class="goal-amount">${euro0(current)}</div>${goalCorrectBalanceFieldsHtml(key,ids.correctId,!!goalCorrectBalanceOpen[key])}`;
-  const collapsedTargetHtml=collapsed&&usesTarget&&target>0?`<div class="goal-target">Target ${euro0(target)}</div>`:"";
+  const collapsedTargetHtml=displayCollapsed&&usesTarget&&target>0?`<div class="goal-target">Target ${euro0(target)}</div>`:"";
   const head=goalCardHead(key,titleHtml,amountHtml,collapsedTargetHtml,name);
-  const progressHtml=collapsed&&usesTarget?goalProgressBlock(current,target,barId):"";
+  const progressHtml=displayCollapsed&&usesTarget?goalProgressBlock(current,target,barId):"";
   const hasTargetChecked=usesTarget?" checked":"";
   const fieldsHtml=goalSavingsExpandedFieldsHtml(key,usesTarget,target,current,isCustom?customIndex:null);
   const toggleHtml=`<div class="goal-target-setting"><span>Set a target</span><label class="goal-toggle"><input type="checkbox" id="${ids.hasTargetId}" data-goal-has-target="${esc(key)}"${hasTargetChecked} aria-label="Set a target"><span class="goal-toggle-track"></span><span class="goal-toggle-thumb"></span></label></div>`;
@@ -12533,17 +13209,27 @@ function renderSavingsGoalCard(key){
     ? `<button class="mini-btn danger" data-archive-goal="${customIndex}" type="button">${archiveLabel}</button><button class="mini-btn delete" data-delete-goal="${customIndex}" type="button">Delete</button>`
     : `<button class="mini-btn danger" data-archive-built-in="${key}" type="button">${archiveLabel}</button><button class="mini-btn delete" data-delete-built-in="${key}" type="button">Delete</button>`;
   const bodyInner=`${toggleHtml}${fieldsHtml}${progressBody}<div class="goal-action-row">${actions}<button class="save-btn" data-save-goal="${esc(key)}" type="button">Save</button></div>`;
-  const body=wrapCardBody(bodyInner,collapsed);
+  const bodyCollapsed=landscapeGrid?true:storageCollapsed;
+  const body=wrapCardBody(bodyInner,bodyCollapsed);
   card.innerHTML=head+progressHtml+body;
+  if(drawerExpand){
+    const chev=card.querySelector(".journey-chevron");
+    if(chev)chev.remove();
+    card.classList.add("freedom-adaptive-drawer-detail");
+  }
   return card;
 }
-function renderHousePocketCard(key){
+function renderHousePocketCard(key,opts){
+  const landscapeGrid=!!opts?.landscapeGrid;
+  const drawerExpand=!!opts?.drawerExpand;
   const hp=state.housePocket;
-  const collapsed=goalCollapsed(key);
+  const storageCollapsed=drawerExpand?false:goalCollapsed(key);
+  const displayCollapsed=landscapeGrid||storageCollapsed;
   const pct=Math.max(0,Math.min(100,(HOUSE_POCKET_START-hp)/HOUSE_POCKET_START*100));
   const isDone=key==="housePocketDone";
   const card=document.createElement("article");
-  card.className="card goal-card"+(collapsed?" is-collapsed":"")+(isDone?" completed":"");
+  card.className="card goal-card"+(displayCollapsed?" is-collapsed":"")+(isDone?" completed":"")
+    +(landscapeGrid&&freedomGoalsAdaptive.selection===key?" freedom-adaptive-selected":"");
   card.dataset.goalKey=key;
   card.dataset.goalIndex=String(resolvedGoalOrder().indexOf(key));
   const titleHtml=`<div class="goal-title">House Pocket</div>`;
@@ -12552,16 +13238,23 @@ function renderHousePocketCard(key){
     : `<div class="goal-amount medium">${euro0(hp)} remaining</div>`;
   const head=goalCardHead(key,titleHtml,amountHtml,"","House Pocket");
   const progressHtml=`<div class="goal-progress-block"><div class="goal-progress-row"><div class="progress"><span data-progress-key="housePocketBar" style="width:${isDone?100:pct}%"></span></div><span class="goal-progress-pct">${Math.round(isDone?100:pct)}%</span></div></div>`;
+  const bodyCollapsed=landscapeGrid?true:storageCollapsed;
   let body="";
   if(isDone){
-    body=wrapCardBody(`<div class="goal-action-row"><button class="mini-btn danger" id="archiveHousePocket" type="button">Archive from Goals</button></div>`,collapsed);
+    body=wrapCardBody(`<div class="goal-action-row"><button class="mini-btn danger" id="archiveHousePocket" type="button">Archive from Goals</button></div>`,bodyCollapsed);
   }else{
-    body=wrapCardBody(`<div class="goal-summary"><div class="goal-stat"><small>Amount still owed</small><input class="goal-stat-value" id="housePocketRemaining" type="number" readonly value="${hp}"></div><div class="goal-stat"><small>Payment made</small><input class="goal-stat-value" id="housePocketPayment" inputmode="decimal" type="number" min="0" step="10" placeholder="Enter payment"></div></div><div class="goal-action-row"><button class="save-btn" id="recordHousePocket">Record Payment</button></div>`,collapsed);
+    body=wrapCardBody(`<div class="goal-summary"><div class="goal-stat"><small>Amount still owed</small><input class="goal-stat-value" id="housePocketRemaining" type="number" readonly value="${hp}"></div><div class="goal-stat"><small>Payment made</small><input class="goal-stat-value" id="housePocketPayment" inputmode="decimal" type="number" min="0" step="10" placeholder="Enter payment"></div></div><div class="goal-action-row"><button class="save-btn" id="recordHousePocket">Record Payment</button></div>`,bodyCollapsed);
   }
   card.innerHTML=head+progressHtml+body;
+  if(drawerExpand){
+    const chev=card.querySelector(".journey-chevron");
+    if(chev)chev.remove();
+    card.classList.add("freedom-adaptive-drawer-detail");
+  }
   return card;
 }
 function renderGoals(){
+  const landscapeGrid=goalsAdaptiveMode()==="landscape";
   Object.entries(builtInGoalMeta).forEach(([key,m])=>{
     const hidden=!!state.hiddenBuiltInGoals[key]||!!state.deletedBuiltInGoals[key];
     const overview=byId(m.overviewId);
@@ -12574,21 +13267,45 @@ function renderGoals(){
   if(!order.length){
     list.innerHTML='<p class="freedom-list-empty">Your goals will appear here once you add one.</p>';
   }
+  const cardOpts={landscapeGrid};
   order.forEach(key=>{
     let card=null;
-    if(key==="housePocket"||key==="housePocketDone") card=renderHousePocketCard(key);
-    else if(builtInGoalMeta[key]||key.startsWith("custom:")) card=renderSavingsGoalCard(key);
-    if(card){freedomMotion.decorateNewCard(card,"goals",key);list.appendChild(card);}
+    if(key==="housePocket"||key==="housePocketDone") card=renderHousePocketCard(key,cardOpts);
+    else if(builtInGoalMeta[key]||key.startsWith("custom:")) card=renderSavingsGoalCard(key,cardOpts);
+    if(card){
+      if(!landscapeGrid&&freedomGoalsAdaptive.drafts[key]&&!goalCollapsed(key))applyGoalCardDraft(key,card);
+      freedomMotion.decorateNewCard(card,"goals",key);list.appendChild(card);
+    }
   });
   const skipToggle=el=>el.closest("input,textarea,select,a,.goal-toggle,.journey-chevron,.goal-section-head,button[data-archive-built-in],button[data-delete-built-in],button[data-archive-goal],button[data-delete-goal],button#recordHousePocket,button#archiveHousePocket,button[data-save-goal],button[data-life-happens-toggle],button[data-life-happens-take],button[data-correct-balance-toggle],button[data-correct-balance-save],button[data-goal-plan-section],button[data-goal-money-section],button[data-goal-plan-mode],[data-goal-planned],[data-goal-date],.save-btn");
   list.querySelectorAll("[data-goal-chevron]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     if(goalDragJustEnded) return;
-    toggleGoalCollapsed(btn.dataset.goalChevron);
+    const key=btn.dataset.goalChevron;
+    if(goalsAdaptiveMode()==="landscape"){
+      if(freedomGoalsAdaptive.selection===key){closeGoalsAdaptiveDrawer();return;}
+      if(freedomGoalsAdaptive.selection!=null){
+        captureGoalCardDraft(freedomGoalsAdaptive.selection,goalsCardRootFor(freedomGoalsAdaptive.selection));
+      }
+      setGoalsAdaptiveSelection(key);
+      renderGoals();
+      return;
+    }
+    toggleGoalCollapsed(key);
   }));
   list.querySelectorAll("[data-toggle-goal]").forEach(head=>head.addEventListener("click",e=>{
     if(goalDragJustEnded||skipToggle(e.target)) return;
-    toggleGoalCollapsed(head.dataset.toggleGoal);
+    const key=head.dataset.toggleGoal;
+    if(goalsAdaptiveMode()==="landscape"){
+      if(freedomGoalsAdaptive.selection===key){closeGoalsAdaptiveDrawer();return;}
+      if(freedomGoalsAdaptive.selection!=null){
+        captureGoalCardDraft(freedomGoalsAdaptive.selection,goalsCardRootFor(freedomGoalsAdaptive.selection));
+      }
+      setGoalsAdaptiveSelection(key);
+      renderGoals();
+      return;
+    }
+    toggleGoalCollapsed(key);
   }));
   list.querySelectorAll("[data-goal-has-target]").forEach(inp=>inp.addEventListener("change",e=>{
     e.stopPropagation();
@@ -12704,15 +13421,6 @@ function renderGoals(){
   });
   const arch=byId("archiveHousePocket");
   if(arch) arch.addEventListener("click",()=>{if(state.housePocket>0)return;state.housePocketArchived=true;persist();render();page("overview");});
-  list.querySelectorAll("[data-save-goal]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    const key=btn.dataset.saveGoal;
-    const saveKey=freedomSaveFeedback.key("goal",key);
-    if(freedomSaveFeedback.busy(saveKey)||!freedomSaveFeedback.begin(saveKey))return;
-    if(!saveGoal(key)){freedomSaveFeedback.cancel(saveKey);return;}
-    const freshBtn=document.querySelector(`#goalsList [data-save-goal="${CSS.escape(key)}"]`);
-    freedomSaveFeedback.afterSuccess(saveKey,freshBtn,()=>toggleGoalCollapsed(key));
-  }));
   function toggleGoalSection(key,kind){
     const isPlan=kind==="plan";
     const openMap=isPlan?goalPlanSectionOpen:goalMoneySectionOpen;
@@ -12720,7 +13428,8 @@ function renderGoals(){
     const next=!currently;
     openMap[key]=next;
     const sel=isPlan?`[data-goal-section-plan="${CSS.escape(key)}"]`:`[data-goal-section-money="${CSS.escape(key)}"]`;
-    const section=list.querySelector(sel);
+    const cardRoot=goalsCardRootFor(key)||list;
+    const section=cardRoot.querySelector(sel);
     if(!section){renderGoals();return}
     section.classList.toggle("is-collapsed",!next);
     const wrap=section.querySelector(".goal-section-body");
@@ -12735,7 +13444,9 @@ function renderGoals(){
       }
     }else if(isPlan){
       refreshGoalPlanSummary(key,section.closest(".goal-card"));
-    }else{
+    }
+    syncGoalsDrawerVerticalLayout();
+    if(!isPlan){
       goalLifeHappensOpen[key]=false;
       const lifeWrap=section.querySelector(".goal-life-happens-expand");
       if(lifeWrap)lifeWrap.classList.add("is-collapsed");
@@ -12745,14 +13456,30 @@ function renderGoals(){
       if(msgEl){msgEl.textContent="";msgEl.hidden=true;}
     }
   }
-  list.querySelectorAll("[data-goal-plan-section]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    toggleGoalSection(btn.dataset.goalPlanSection,"plan");
-  }));
-  list.querySelectorAll("[data-goal-money-section]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    toggleGoalSection(btn.dataset.goalMoneySection,"money");
-  }));
+  function wireGoalsAdaptiveInteractions(root){
+    if(!root)return;
+    root.querySelectorAll("[data-save-goal]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      const key=btn.dataset.saveGoal;
+      const saveKey=freedomSaveFeedback.key("goal",key);
+      if(freedomSaveFeedback.busy(saveKey)||!freedomSaveFeedback.begin(saveKey))return;
+      if(!saveGoal(key)){freedomSaveFeedback.cancel(saveKey);return;}
+      const freshBtn=(goalsCardRootFor(key)||root).querySelector(`[data-save-goal="${CSS.escape(key)}"]`);
+      freedomSaveFeedback.afterSuccess(saveKey,freshBtn,()=>{
+        if(goalsAdaptiveMode()==="landscape")closeGoalsAdaptiveDrawer();
+        else toggleGoalCollapsed(key);
+      });
+    }));
+    root.querySelectorAll("[data-goal-plan-section]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      toggleGoalSection(btn.dataset.goalPlanSection,"plan");
+    }));
+    root.querySelectorAll("[data-goal-money-section]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      toggleGoalSection(btn.dataset.goalMoneySection,"money");
+    }));
+  }
+  wireGoalsAdaptiveInteractions(list);
   list.querySelectorAll("[data-goal-plan-mode]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const key=btn.dataset.goalPlanMode,mode=btn.dataset.mode;
@@ -12858,6 +13585,38 @@ function renderGoals(){
     persist();render();
     checkGoalCompletionCelebration(key,prevReached);
   }));
+  const drawerBody=byId("goalsAdaptiveDrawerBody");
+  const drawerFoot=byId("goalsAdaptiveDrawerFooter");
+  const drawerEl=byId("goalsAdaptiveDrawer");
+  const selGoalKey=freedomGoalsAdaptive.selection;
+  if(landscapeGrid&&selGoalKey!=null&&drawerBody&&drawerEl&&resolvedGoalOrder().includes(selGoalKey)){
+    drawerBody.innerHTML="";
+    let dCard=null;
+    if(selGoalKey==="housePocket"||selGoalKey==="housePocketDone")dCard=renderHousePocketCard(selGoalKey,{drawerExpand:true});
+    else if(builtInGoalMeta[selGoalKey]||selGoalKey.startsWith("custom:"))dCard=renderSavingsGoalCard(selGoalKey,{drawerExpand:true});
+    if(dCard){
+      const actionRow=dCard.querySelector(".goal-action-row");
+      if(actionRow&&drawerFoot){
+        drawerFoot.innerHTML=`<article class="goal-card freedom-adaptive-drawer-footer-card" data-goal-key="${esc(selGoalKey)}">${actionRow.outerHTML}</article>`;
+        actionRow.remove();
+        drawerFoot.hidden=false;
+      }
+      drawerBody.appendChild(dCard);
+      applyGoalCardDraft(selGoalKey,dCard);
+      drawerEl.hidden=false;
+      drawerEl.setAttribute("aria-hidden","false");
+      document.body.classList.add("freedom-goals-drawer-open");
+      wireGoalsAdaptiveInteractions(drawerBody);
+      if(drawerFoot)wireGoalsAdaptiveInteractions(drawerFoot);
+      syncGoalsDrawerVerticalLayout();
+    }
+  }else if(drawerBody){
+    drawerBody.classList.remove("is-content-group-centered");
+    drawerBody.innerHTML="";
+    if(drawerFoot){drawerFoot.innerHTML="";drawerFoot.hidden=true;}
+    if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
+    document.body.classList.remove("freedom-goals-drawer-open");
+  }
   setupGoalReorder(list);
   const overview=byId("overviewCustomGoals");
   if(overview){
@@ -13878,7 +14637,11 @@ function pensionCardHead(i,p,collapsed){
     ? `<input class="pension-title-input" data-pension-name="${i}" type="text" value="${esc(name)}" aria-label="Pension name">`
     : `<div class="pension-title">${esc(name)}</div>`;
   const amountHtml=`<div class="pension-amount">${euro2(p.value)}</div>`;
-  return `<div class="pension-card-head" data-toggle-pension="${i}"><div class="pension-head-main">${titleHtml}${amountHtml}</div>${goalChevron(name)}</div>`;
+  const chevron=goalChevron(name).replace(
+    'class="journey-chevron"',
+    `class="journey-chevron" data-pension-chevron="${i}"`
+  );
+  return `<div class="pension-card-head" data-toggle-pension="${i}"><div class="pension-head-main">${titleHtml}${amountHtml}</div>${chevron}</div>`;
 }
 function pensionAutoStatusText(autoOn){
   return autoOn
@@ -13927,15 +14690,19 @@ function savePension(i){
     if(ordinary&&ordinary.changed)persist();
   }
 }
-function renderPensionCard(i){
+function renderPensionCard(i,opts){
+  const landscapeGrid=!!opts?.landscapeGrid;
+  const drawerExpand=!!opts?.drawerExpand;
   const p=state.pensions[i];
   if(!p) return null;
   syncPensionEstimate(p,new Date());
-  const collapsed=!!p.collapsed;
+  const storageCollapsed=drawerExpand?false:!!p.collapsed;
+  const displayCollapsed=landscapeGrid||storageCollapsed;
   const card=document.createElement("article");
-  card.className="card pension-card"+(collapsed?" is-collapsed":"");
+  card.className="card pension-card"+(displayCollapsed?" is-collapsed":"")
+    +(landscapeGrid&&freedomPensionAdaptive.selection===i?" freedom-adaptive-selected":"");
   card.dataset.pensionIndex=String(i);
-  const head=pensionCardHead(i,p,collapsed);
+  const head=pensionCardHead(i,p,displayCollapsed);
   const monthly=pensionMonthly(p);
   const annual=monthly*12;
   const statementValue=Number(p.statementValue)||0;
@@ -13945,8 +14712,14 @@ function renderPensionCard(i){
   const estimateNote=`<p class="pension-estimate-note" data-pension-auto-note="${i}">${esc(pensionAutoStatusText(autoOn))}</p>`;
   const newStatementHtml=`<div class="pension-new-statement-setting" data-pension-new-statement-wrap="${i}"><div class="pension-new-statement-copy"><strong>Received a new pension statement?</strong><p>Tick this if you've received a new statement showing the same balance as before.</p></div><label class="pension-toggle"><input type="checkbox" id="pensionNewStatement_${i}" data-pension-new-statement="${i}" aria-label="Received a new pension statement?"><span class="pension-toggle-track"></span><span class="pension-toggle-thumb"></span></label></div>`;
   const bodyInner=`<div class="pension-fields"><div class="pension-field"><label for="pensionValue_${i}">Current pension value</label><input class="pension-field-value" id="pensionValue_${i}" inputmode="decimal" type="number" min="0" step="0.01" value="${statementValue||""}" placeholder="0.00" data-pension-statement-saved="${statementValue}"></div>${newStatementHtml}<div class="pension-field"><label for="pensionPersonal_${i}">Your monthly contribution</label><input class="pension-field-value" id="pensionPersonal_${i}" inputmode="decimal" type="number" min="0" step="0.01" value="${p.personal||""}" placeholder="0.00"></div><div class="pension-field"><label for="pensionEmployer_${i}">Employer contribution</label><input class="pension-field-value" id="pensionEmployer_${i}" inputmode="decimal" type="number" min="0" step="0.01" value="${p.employer||""}" placeholder="0.00"></div></div><div class="pension-auto-setting"><div class="pension-auto-copy"><strong>Calculate contributions automatically</strong>${estimateNote}</div><label class="pension-toggle"><input type="checkbox" id="pensionAuto_${i}" data-pension-auto="${i}"${autoChecked} aria-label="Calculate contributions automatically"><span class="pension-toggle-track"></span><span class="pension-toggle-thumb"></span></label></div><div class="pension-summary"><div class="pension-stat"><small>Total added monthly</small><strong data-pension-monthly="${i}">${euro2(monthly)}</strong></div><div class="pension-stat"><small>Annual contributions</small><strong data-pension-annual="${i}">${euro2(annual)}</strong></div></div><div class="pension-overview-setting"><span>Show in Overview</span><label class="pension-toggle"><input type="checkbox" id="pensionOverview_${i}" data-pension-overview="${i}"${overviewChecked} aria-label="Show in Overview"><span class="pension-toggle-track"></span><span class="pension-toggle-thumb"></span></label></div><div class="pension-action-row"><button class="mini-btn danger" data-archive-pension="${i}" type="button">Archive</button><button class="mini-btn delete" data-delete-pension="${i}" type="button">Delete</button><button class="save-btn" data-save-pension="${i}" type="button">Save</button></div>`;
-  const body=wrapCardBody(bodyInner,collapsed);
+  const bodyCollapsed=landscapeGrid?true:storageCollapsed;
+  const body=wrapCardBody(bodyInner,bodyCollapsed);
   card.innerHTML=head+body;
+  if(drawerExpand){
+    const chev=card.querySelector(".journey-chevron");
+    if(chev)chev.remove();
+    card.classList.add("freedom-adaptive-drawer-detail");
+  }
   return card;
 }
 let pensionDragJustEnded=false;
@@ -14048,6 +14821,7 @@ function setupPensionReorder(list){
   });
 }
 function renderPensions(){
+  const landscapeGrid=pensionAdaptiveMode()==="landscape";
   const list=byId("pensionList");
   if(!list) return;
   if(syncAllPensionEstimates(new Date()))persist();
@@ -14057,17 +14831,46 @@ function renderPensions(){
   if(!state.pensions.length){
     list.innerHTML='<p class="freedom-list-empty">Your pensions will appear here once you add one.</p>';
   }
+  const cardOpts={landscapeGrid};
   state.pensions.forEach((_,i)=>{
-    const card=renderPensionCard(i);
-    if(card){freedomMotion.decorateNewCard(card,"pension",i);list.appendChild(card);}
+    const card=renderPensionCard(i,cardOpts);
+    if(card){
+      if(!landscapeGrid&&freedomPensionAdaptive.drafts[i]&&!state.pensions[i].collapsed)applyPensionCardDraft(i,card);
+      freedomMotion.decorateNewCard(card,"pension",i);list.appendChild(card);
+    }
   });
   updatePensionTotalsUi();
-  const skipToggle=el=>el.closest("input,button[data-archive-pension],button[data-delete-pension],button[data-save-pension],.save-btn,.pension-toggle");
+  const skipToggle=el=>el.closest("input,button[data-archive-pension],button[data-delete-pension],button[data-save-pension],.save-btn,.pension-toggle,.journey-chevron");
+  list.querySelectorAll("[data-pension-chevron]").forEach(btn=>btn.addEventListener("click",e=>{
+    e.stopPropagation();
+    if(pensionDragJustEnded) return;
+    const i=Number(btn.dataset.pensionChevron);
+    if(!Number.isFinite(i)) return;
+    if(pensionAdaptiveMode()==="landscape"){
+      if(freedomPensionAdaptive.selection===i){closePensionAdaptiveDrawer();return;}
+      if(freedomPensionAdaptive.selection!=null){
+        capturePensionCardDraft(freedomPensionAdaptive.selection,pensionCardRootFor(freedomPensionAdaptive.selection));
+      }
+      setPensionAdaptiveSelection(i);
+      renderPensions();
+      return;
+    }
+    btn.closest("[data-toggle-pension]")?.click();
+  }));
   list.querySelectorAll("[data-toggle-pension]").forEach(head=>head.addEventListener("click",e=>{
     if(pensionDragJustEnded||skipToggle(e.target)) return;
     const i=Number(head.dataset.togglePension);
     const p=state.pensions[i];
     if(!p) return;
+    if(pensionAdaptiveMode()==="landscape"){
+      if(freedomPensionAdaptive.selection===i){closePensionAdaptiveDrawer();return;}
+      if(freedomPensionAdaptive.selection!=null){
+        capturePensionCardDraft(freedomPensionAdaptive.selection,pensionCardRootFor(freedomPensionAdaptive.selection));
+      }
+      setPensionAdaptiveSelection(i);
+      renderPensions();
+      return;
+    }
     const wasCollapsed=!!p.collapsed;
     if(!wasCollapsed){
       const card=head.closest(".pension-card");
@@ -14083,30 +14886,35 @@ function renderPensions(){
     if(wasCollapsed)freedomMotion.setPendingReveal("pension",i);
     persist(); renderPensions();freedomMotion.runPendingReveal();
   }));
-  list.querySelectorAll("[data-save-pension]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    const i=Number(e.currentTarget.dataset.savePension);
-    const saveKey=freedomSaveFeedback.key("pension",i);
-    if(freedomSaveFeedback.busy(saveKey)||!freedomSaveFeedback.begin(saveKey))return;
-    if(!state.pensions[i]){freedomSaveFeedback.cancel(saveKey);return;}
-    savePension(i);
-    const freshBtn=document.querySelector(`#pensionList [data-save-pension="${i}"]`);
-    freedomSaveFeedback.afterSuccess(saveKey,freshBtn,()=>{
-      const p=state.pensions[i];
-      if(!p||p.collapsed)return;
-      const card=document.querySelector(`#pensionList > .pension-card[data-pension-index="${i}"]`);
-      const wrap=card&&card.querySelector(".card-body-wrap");
-      if(wrap&&!freedomMotion.reduced){
-        wrap.classList.add("is-collapsed");
-        card.classList.add("is-collapsing");
-        setTimeout(()=>{p.collapsed=true;persist();renderPensions();},freedomMotion.collapseSettleMs());
-        return;
-      }
-      p.collapsed=true;
-      persist();
-      renderPensions();
-    });
-  }));
+  function wirePensionAdaptiveInteractions(root){
+    if(!root)return;
+    root.querySelectorAll("[data-save-pension]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      const i=Number(e.currentTarget.dataset.savePension);
+      const saveKey=freedomSaveFeedback.key("pension",i);
+      if(freedomSaveFeedback.busy(saveKey)||!freedomSaveFeedback.begin(saveKey))return;
+      if(!state.pensions[i]){freedomSaveFeedback.cancel(saveKey);return;}
+      savePension(i);
+      const freshBtn=(pensionCardRootFor(i)||root).querySelector(`[data-save-pension="${i}"]`);
+      freedomSaveFeedback.afterSuccess(saveKey,freshBtn,()=>{
+        if(pensionAdaptiveMode()==="landscape"){closePensionAdaptiveDrawer();return;}
+        const p=state.pensions[i];
+        if(!p||p.collapsed)return;
+        const card=document.querySelector(`#pensionList > .pension-card[data-pension-index="${i}"]`);
+        const wrap=card&&card.querySelector(".card-body-wrap");
+        if(wrap&&!freedomMotion.reduced){
+          wrap.classList.add("is-collapsed");
+          card.classList.add("is-collapsing");
+          setTimeout(()=>{p.collapsed=true;persist();renderPensions();},freedomMotion.collapseSettleMs());
+          return;
+        }
+        p.collapsed=true;
+        persist();
+        renderPensions();
+      });
+    }));
+  }
+  wirePensionAdaptiveInteractions(list);
   list.querySelectorAll("[data-pension-overview]").forEach(input=>{
     input.addEventListener("change",e=>{
       const i=Number(e.currentTarget.dataset.pensionOverview);
@@ -14163,6 +14971,34 @@ function renderPensions(){
     });
   });
   state.pensions.forEach((_,i)=>syncPensionNewStatementVisibility(i));
+  const drawerBody=byId("pensionAdaptiveDrawerBody");
+  const drawerFoot=byId("pensionAdaptiveDrawerFooter");
+  const drawerEl=byId("pensionAdaptiveDrawer");
+  const selPensionIdx=freedomPensionAdaptive.selection;
+  if(landscapeGrid&&selPensionIdx!=null&&drawerBody&&drawerEl&&state.pensions[selPensionIdx]){
+    drawerBody.innerHTML="";
+    const dCard=renderPensionCard(selPensionIdx,{drawerExpand:true});
+    if(dCard){
+      const actionRow=dCard.querySelector(".pension-action-row");
+      if(actionRow&&drawerFoot){
+        drawerFoot.innerHTML=`<article class="pension-card freedom-adaptive-drawer-footer-card" data-pension-index="${selPensionIdx}">${actionRow.outerHTML}</article>`;
+        actionRow.remove();
+        drawerFoot.hidden=false;
+      }
+      drawerBody.appendChild(dCard);
+      applyPensionCardDraft(selPensionIdx,dCard);
+      drawerEl.hidden=false;
+      drawerEl.setAttribute("aria-hidden","false");
+      document.body.classList.add("freedom-pension-drawer-open");
+      wirePensionAdaptiveInteractions(drawerBody);
+      if(drawerFoot)wirePensionAdaptiveInteractions(drawerFoot);
+    }
+  }else if(drawerBody){
+    drawerBody.innerHTML="";
+    if(drawerFoot){drawerFoot.innerHTML="";drawerFoot.hidden=true;}
+    if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
+    document.body.classList.remove("freedom-pension-drawer-open");
+  }
   setupPensionReorder(list);
 }
 function formatArchiveDate(iso){
@@ -16013,6 +16849,16 @@ function freedomBootNavPreview(open){
        so the on-screen keyboard does not flip orientation. */
     return (screen.width||0)>(screen.height||0);
   }
+  /* iPad / wide adaptive portrait vs landscape: use layout viewport, not screen.*.
+     WKWebView often keeps screen.width > screen.height in portrait; that must not
+     enable landscape grids or drawer-only expansion on a portrait UI. */
+  function isAdaptiveLayoutLandscape(){
+    if(isPhoneSizedScreen())return isLandscapeOrientation();
+    if(typeof matchMedia==="function"&&matchMedia("(orientation: landscape)").matches)return true;
+    const w=window.innerWidth||0;
+    const h=window.innerHeight||0;
+    return w>0&&h>0&&w>h;
+  }
   function isCoarseTouch(){
     return coarseMq.matches;
   }
@@ -16041,6 +16887,7 @@ function freedomBootNavPreview(open){
     shouldRestrictPhoneLandscape,
     screenShortSidePx,
     isLandscapeOrientation,
+    isAdaptiveLayoutLandscape,
     isPhoneSizedScreen
   };
 
@@ -16077,6 +16924,46 @@ function freedomBootNavPreview(open){
       };
       document.addEventListener("click",onJourneyDrawerCloseEvent,true);
       document.addEventListener("touchend",onJourneyDrawerCloseEvent,{capture:true,passive:false});
+    }
+  }
+  if(window.FreedomGoalsAdaptive&&typeof window.FreedomGoalsAdaptive.sync==="function"){
+    const runGoalsAdaptiveSync=()=>{
+      window.FreedomGoalsAdaptive.sync();
+      if(document.body.classList.contains("goals-active-v314")&&typeof renderGoals==="function")renderGoals();
+    };
+    runGoalsAdaptiveSync();
+    wideMq.addEventListener("change",runGoalsAdaptiveSync);
+    window.addEventListener("orientationchange",runGoalsAdaptiveSync);
+    window.addEventListener("resize",runGoalsAdaptiveSync);
+    if(!document.body.dataset.goalsDrawerCloseBound){
+      document.body.dataset.goalsDrawerCloseBound="1";
+      const onGoalsDrawerCloseEvent=e=>{
+        if(!e.target.closest("#goalsAdaptiveDrawerClose"))return;
+        e.preventDefault();e.stopPropagation();
+        window.FreedomGoalsAdaptive?.closeDrawer?.();
+      };
+      document.addEventListener("click",onGoalsDrawerCloseEvent,true);
+      document.addEventListener("touchend",onGoalsDrawerCloseEvent,{capture:true,passive:false});
+    }
+  }
+  if(window.FreedomPensionAdaptive&&typeof window.FreedomPensionAdaptive.sync==="function"){
+    const runPensionAdaptiveSync=()=>{
+      window.FreedomPensionAdaptive.sync();
+      if(document.body.classList.contains("pension-active-v315")&&typeof renderPensions==="function")renderPensions();
+    };
+    runPensionAdaptiveSync();
+    wideMq.addEventListener("change",runPensionAdaptiveSync);
+    window.addEventListener("orientationchange",runPensionAdaptiveSync);
+    window.addEventListener("resize",runPensionAdaptiveSync);
+    if(!document.body.dataset.pensionDrawerCloseBound){
+      document.body.dataset.pensionDrawerCloseBound="1";
+      const onPensionDrawerCloseEvent=e=>{
+        if(!e.target.closest("#pensionAdaptiveDrawerClose"))return;
+        e.preventDefault();e.stopPropagation();
+        window.FreedomPensionAdaptive?.closeDrawer?.();
+      };
+      document.addEventListener("click",onPensionDrawerCloseEvent,true);
+      document.addEventListener("touchend",onPensionDrawerCloseEvent,{capture:true,passive:false});
     }
   }
 })();

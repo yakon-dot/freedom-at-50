@@ -1,5 +1,5 @@
 /**
- * Phase 04 Journey adaptive layout — contracts (Journey master only).
+ * Phase 04 adaptive layout — Journey (master), Goals, and Pension iPad wide.
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -25,7 +25,22 @@ assert.match(index, /freedomJourneyAdaptive\.drafts/);
 assert.match(index, /drafts:\(\)=>JSON\.parse\(JSON\.stringify\(freedomJourneyAdaptive\.drafts\)\)/);
 assert.match(index, /captureJourneyCardDraft/);
 assert.match(index, /wireJourneyLoanRoot/);
-console.log("PASS: Phase 04 Journey adaptive source contracts");
+assert.match(index, /FreedomGoalsAdaptive/);
+assert.match(index, /FreedomPensionAdaptive/);
+assert.match(index, /freedom-goals-adaptive-portrait/);
+assert.match(index, /freedom-pension-adaptive-portrait/);
+assert.match(index, /freedom-goals-adaptive-landscape/);
+assert.match(index, /freedom-pension-adaptive-landscape/);
+assert.match(index, /goalsAdaptiveDrawer/);
+assert.match(index, /pensionAdaptiveDrawer/);
+assert.match(index, /freedomGoalsAdaptive\.drafts/);
+assert.match(index, /freedomPensionAdaptive\.drafts/);
+assert.match(index, /drafts:\(\)=>JSON\.parse\(JSON\.stringify\(freedomGoalsAdaptive\.drafts\)\)/);
+assert.match(index, /drafts:\(\)=>JSON\.parse\(JSON\.stringify\(freedomPensionAdaptive\.drafts\)\)/);
+assert.match(index, /captureGoalCardDraft/);
+assert.match(index, /capturePensionCardDraft/);
+assert.match(index, /isAdaptiveLayoutLandscape/);
+console.log("PASS: Phase 04 Journey/Goals/Pension adaptive source contracts");
 
 assert.match(
   index,
@@ -36,6 +51,22 @@ assert.match(
   /body\.freedom-journey-adaptive-landscape #journey #loanList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/
 );
 assert.match(index, /\.freedom-adaptive-drawer[\s\S]*?width:35vw/);
+assert.match(
+  index,
+  /body\.freedom-goals-adaptive-portrait #goals \.freedom-adaptive-main[\s\S]*?width:65vw/
+);
+assert.match(
+  index,
+  /body\.freedom-pension-adaptive-portrait #pension \.freedom-adaptive-main[\s\S]*?width:65vw/
+);
+assert.match(
+  index,
+  /body\.freedom-goals-adaptive-landscape #goals #goalsList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/
+);
+assert.match(
+  index,
+  /body\.freedom-pension-adaptive-landscape #pension #pensionList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/
+);
 console.log("PASS: portrait 65% column, landscape 2-col grid, ~35% drawer");
 
 assert.match(
@@ -50,7 +81,48 @@ assert.match(
   index,
   /body\.journey-active-v313\.freedom-journey-adaptive-portrait #journey \.journey-actions[\s\S]*?margin-top:\s*clamp\(11vh,11\.5vh,12\.5vh\)/
 );
-console.log("PASS: portrait eyebrow hidden, control row right-aligned, stack offset ~11.5vh");
+assert.match(
+  index,
+  /body\.goals-active-v314\.freedom-goals-adaptive-portrait #goals \.goals-actions[\s\S]*?margin-top:\s*clamp\(12\.5vh,13\.5vh,14\.5vh\)/
+);
+assert.match(
+  index,
+  /body\.freedom-goals-adaptive-portrait #goals \.monthly-summary-card[\s\S]*?background:rgba\(18,20,24,\.50\)/
+);
+assert.match(
+  index,
+  /body\.goals-active-v314\.freedom-goals-adaptive-landscape #goals \.goals-actions[\s\S]*?margin-top:\s*clamp\(7vh,8vh,9vh\)/
+);
+assert.match(
+  index,
+  /body\.freedom-goals-adaptive-landscape #goals #goalsList > \.goal-card \.journey-chevron[\s\S]*?display:grid/
+);
+assert.doesNotMatch(
+  index,
+  /body\.freedom-goals-adaptive-landscape #goals #goalsList > \.goal-card \.journey-chevron\{display:none\}/
+);
+assert.match(
+  index,
+  /body\.freedom-goals-adaptive-landscape #goals #goalsList > \.goal-card \.goal-title[\s\S]*?font-weight:780/
+);
+assert.match(
+  index,
+  /body\.freedom-pension-adaptive-landscape #pension #pensionList > \.pension-card \.journey-chevron[\s\S]*?display:grid/
+);
+assert.doesNotMatch(
+  index,
+  /body\.freedom-pension-adaptive-landscape #pension #pensionList > \.pension-card \.journey-chevron\{display:none\}/
+);
+assert.match(
+  index,
+  /body\.freedom-pension-adaptive-landscape #pension #pensionList > \.pension-card \.pension-title[\s\S]*?font-weight:780/
+);
+assert.match(index, /data-pension-chevron/);
+assert.match(
+  index,
+  /body\.pension-active-v315\.freedom-pension-adaptive-portrait #pension \.pension-actions[\s\S]*?margin-top:\s*clamp\(10vh,10\.5vh,11vh\)/
+);
+console.log("PASS: portrait offsets, Goals charcoal controls, landscape chevrons + title weight");
 
 assert.doesNotMatch(index, /freedom-glass-card|glass redesign/i);
 console.log("PASS: no glass card redesign in index");
@@ -91,6 +163,12 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox"]
 });
 
+const seedOnboarding = `() => {
+    localStorage.setItem("freedom50-welcome-complete-v1", "1");
+    localStorage.setItem("freedom50-look-around-complete-v1", "1");
+    localStorage.setItem("freedom50-first-time-complete-v1", "1");
+  }`;
+
 try {
   const iphone = await browser.newPage();
   await iphone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
@@ -102,29 +180,188 @@ try {
   assert.equal(iphoneAdaptive.adaptive, false);
   console.log("PASS: iPhone Journey — no adaptive layout classes");
 
+  await iphone.goto(`http://127.0.0.1:${port}/index.html#goals`, { waitUntil: "networkidle0" });
+  const iphoneGoals = await iphone.evaluate(() => ({
+    adaptive: document.body.classList.contains("freedom-goals-adaptive"),
+    portrait: document.body.classList.contains("freedom-goals-adaptive-portrait"),
+    drawer: !!document.getElementById("goalsAdaptiveDrawer") && !document.getElementById("goalsAdaptiveDrawer").hidden
+  }));
+  assert.equal(iphoneGoals.adaptive, false);
+  assert.equal(iphoneGoals.portrait, false);
+  console.log("PASS: iPhone Goals — no adaptive layout classes");
+
+  await iphone.goto(`http://127.0.0.1:${port}/index.html#pension`, { waitUntil: "networkidle0" });
+  const iphonePension = await iphone.evaluate(() => ({
+    adaptive: document.body.classList.contains("freedom-pension-adaptive"),
+    landscape: document.body.classList.contains("freedom-pension-adaptive-landscape")
+  }));
+  assert.equal(iphonePension.adaptive, false);
+  assert.equal(iphonePension.landscape, false);
+  console.log("PASS: iPhone Pension — no adaptive layout classes");
+
+  const simulateIosPortraitScreenMismatch = () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    try {
+      Object.defineProperty(window.screen, "width", { configurable: true, get: () => Math.max(w, h) });
+      Object.defineProperty(window.screen, "height", { configurable: true, get: () => Math.min(w, h) });
+      if (window.screen.orientation) {
+        Object.defineProperty(window.screen.orientation, "type", {
+          configurable: true,
+          get: () => "portrait-primary"
+        });
+      }
+    } catch (_) {}
+    if (window.FreedomViewportLayout) window.FreedomViewportLayout.sync();
+  };
   const ipadP = await browser.newPage();
   await ipadP.setViewport({ width: 1032, height: 1376, isMobile: true, hasTouch: true });
   await ipadP.goto(`http://127.0.0.1:${port}/index.html#journey`, { waitUntil: "networkidle0" });
+  await ipadP.evaluate(seedOnboarding);
+  await ipadP.evaluate(simulateIosPortraitScreenMismatch);
   await ipadP.evaluate(() => {
     if (window.FreedomJourneyAdaptive) window.FreedomJourneyAdaptive.sync();
     if (typeof page === "function") page("journey");
+    if (typeof enterDemo === "function") enterDemo();
+    if (typeof page === "function") page("journey");
+    if (typeof renderLoans === "function") renderLoans();
   });
   const portrait = await ipadP.evaluate(() => ({
     wide: document.body.classList.contains("freedom-journey-adaptive-portrait"),
+    landscapeClass: document.body.classList.contains("freedom-journey-adaptive-landscape"),
+    journeyMode: window.FreedomJourneyAdaptive?.mode?.(),
     main: document.querySelector("#journey .freedom-adaptive-main")?.getBoundingClientRect().width,
-    vw: window.innerWidth
+    vw: window.innerWidth,
+    screenLand: (screen.width || 0) > (screen.height || 0)
   }));
   assert.equal(portrait.wide, true);
+  assert.equal(portrait.landscapeClass, false);
+  assert.equal(portrait.journeyMode, "portrait");
+  assert.equal(portrait.screenLand, true);
   assert.ok(portrait.main > portrait.vw * 0.62 && portrait.main < portrait.vw * 0.68);
-  console.log("PASS: iPad portrait — adaptive column ~65%");
+  const journeyCols = await ipadP.evaluate(() => {
+    const cards = [...document.querySelectorAll("#loanList > .loan-card")];
+    if (cards.length < 2) return { ok: cards.length >= 1, twoCol: false };
+    const [a, b] = cards.slice(0, 2).map((c) => c.getBoundingClientRect());
+    const sameRow = Math.abs(a.top - b.top) < 28;
+    const twoCol = sameRow && b.left > a.left + a.width * 0.35;
+    return { ok: !twoCol, twoCol };
+  });
+  assert.equal(journeyCols.ok, true);
+  console.log("PASS: iPad portrait — iOS screen mismatch still single-column Journey ~65%");
+
+  const journeyTap = await ipadP.evaluate(() => {
+    const chev = document.querySelector("#loanList .loan-card .journey-chevron");
+    if (!chev) return { tapped: false };
+    chev.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    return { tapped: true };
+  });
+  assert.equal(journeyTap.tapped, true);
+  const journeyExpand = await ipadP.evaluate(() => {
+    const cards = [...document.querySelectorAll("#loanList > .loan-card")];
+    const card = cards[0];
+    const wrap = card?.querySelector(":scope > .card-body-wrap");
+    const secondTop = cards[1]?.getBoundingClientRect().top ?? 0;
+    const firstBottom = card?.getBoundingClientRect().bottom ?? 0;
+    const wrapOpen = wrap && !wrap.classList.contains("is-collapsed");
+    return {
+      collapsed: card?.classList.contains("is-collapsed"),
+      bodyOpen: wrapOpen,
+      save: !!card?.querySelector("[data-save-loan]"),
+      pushesDown: cards.length < 2 || secondTop >= firstBottom - 4,
+      drawerOpen: document.body.classList.contains("freedom-journey-drawer-open")
+    };
+  });
+  assert.equal(journeyExpand.drawerOpen, false);
+  assert.equal(journeyExpand.collapsed, false);
+  assert.equal(journeyExpand.bodyOpen, true);
+  assert.equal(journeyExpand.save, true);
+  assert.equal(journeyExpand.pushesDown, true);
+  await ipadP.evaluate(() => {
+    document.querySelector("#loanList .loan-card .journey-chevron")?.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true })
+    );
+  });
+  await new Promise((r) => setTimeout(r, 700));
+  const journeyCollapse = await ipadP.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card");
+    const wrap = card?.querySelector(":scope > .card-body-wrap");
+    return {
+      collapsed: !!card?.classList.contains("is-collapsed"),
+      wrapCollapsed: !!wrap?.classList.contains("is-collapsed"),
+      loanCollapsed: window.state?.loans?.[0]?.collapsed
+    };
+  });
+  assert.ok(journeyCollapse.collapsed || journeyCollapse.wrapCollapsed || journeyCollapse.loanCollapsed === true);
+  console.log("PASS: iPad portrait Journey — chevron expand/collapse inline (no drawer)");
+
+  await ipadP.evaluate(simulateIosPortraitScreenMismatch);
+  await ipadP.evaluate(() => {
+    if (window.FreedomGoalsAdaptive) window.FreedomGoalsAdaptive.sync();
+    if (typeof page === "function") page("goals");
+    if (typeof renderGoals === "function") renderGoals();
+  });
+  const goalsPortraitMode = await ipadP.evaluate(() => ({
+    mode: window.FreedomGoalsAdaptive?.mode?.(),
+    landscape: document.body.classList.contains("freedom-goals-adaptive-landscape")
+  }));
+  assert.equal(goalsPortraitMode.mode, "portrait");
+  assert.equal(goalsPortraitMode.landscape, false);
+  const goalsCols = await ipadP.evaluate(() => {
+    const cards = [...document.querySelectorAll("#goalsList > .goal-card")];
+    if (cards.length < 2) return { ok: cards.length >= 1, twoCol: false };
+    const [a, b] = cards.slice(0, 2).map((c) => c.getBoundingClientRect());
+    const sameRow = Math.abs(a.top - b.top) < 28;
+    const twoCol = sameRow && b.left > a.left + a.width * 0.35;
+    return { ok: !twoCol, twoCol };
+  });
+  assert.equal(goalsCols.ok, true);
+  await ipadP.evaluate(() => {
+    document.querySelector("#goalsList .goal-card [data-goal-chevron]")?.click();
+  });
+  const goalsExpand = await ipadP.evaluate(() => {
+    const cards = [...document.querySelectorAll("#goalsList > .goal-card")];
+    const card = cards[0];
+    const wrap = card?.querySelector(":scope > .card-body-wrap");
+    return {
+      bodyOpen: wrap && !wrap.classList.contains("is-collapsed"),
+      drawerOpen: document.body.classList.contains("freedom-goals-drawer-open"),
+      collapsed: card?.classList.contains("is-collapsed")
+    };
+  });
+  assert.equal(goalsExpand.drawerOpen, false);
+  assert.equal(goalsExpand.bodyOpen, true);
+  console.log("PASS: iPad portrait Goals — single column + inline expand");
+
+  await ipadP.evaluate(simulateIosPortraitScreenMismatch);
+  await ipadP.evaluate(() => {
+    if (window.FreedomPensionAdaptive) window.FreedomPensionAdaptive.sync();
+    if (typeof page === "function") page("pension");
+    if (typeof renderPensions === "function") renderPensions();
+  });
+  const pensionPortraitMode = await ipadP.evaluate(() => ({
+    mode: window.FreedomPensionAdaptive?.mode?.(),
+    landscape: document.body.classList.contains("freedom-pension-adaptive-landscape")
+  }));
+  assert.equal(pensionPortraitMode.mode, "portrait");
+  assert.equal(pensionPortraitMode.landscape, false);
+  await ipadP.evaluate(() => {
+    document.querySelector("#pensionList .pension-card .journey-chevron")?.click();
+  });
+  const pensionExpand = await ipadP.evaluate(() => {
+    const card = document.querySelector("#pensionList .pension-card");
+    const wrap = card?.querySelector(":scope > .card-body-wrap");
+    return {
+      bodyOpen: wrap && !wrap.classList.contains("is-collapsed"),
+      drawerOpen: document.body.classList.contains("freedom-pension-drawer-open")
+    };
+  });
+  assert.equal(pensionExpand.drawerOpen, false);
+  assert.equal(pensionExpand.bodyOpen, true);
+  console.log("PASS: iPad portrait Pension — inline expand");
 
   const ipadL = await browser.newPage();
   await ipadL.setViewport({ width: 1376, height: 1032, isMobile: true, hasTouch: true });
-  const seedOnboarding = `() => {
-    localStorage.setItem("freedom50-welcome-complete-v1", "1");
-    localStorage.setItem("freedom50-look-around-complete-v1", "1");
-    localStorage.setItem("freedom50-first-time-complete-v1", "1");
-  }`;
   await ipadL.goto(`http://127.0.0.1:${port}/index.html#journey`, { waitUntil: "networkidle0" });
   await ipadL.evaluate(seedOnboarding);
   const alignScreenToViewport = () => {
@@ -218,30 +455,24 @@ try {
   assert.equal(afterClose.drawerOpenClass, false);
   console.log("PASS: landscape drawer closes (ref 02 restored)");
 
-  await ipadP.evaluate(seedOnboarding);
+  await ipadP.evaluate(simulateIosPortraitScreenMismatch);
   await ipadP.evaluate(() => {
-    if (typeof enterDemo === "function") enterDemo();
-    if (typeof hideDemoWelcomeOverlay === "function") hideDemoWelcomeOverlay();
-    const o = document.getElementById("demoWelcomeOverlay");
-    if (o) o.hidden = true;
-    if (typeof hideHome === "function") hideHome();
+    if (window.FreedomJourneyAdaptive) window.FreedomJourneyAdaptive.sync();
     if (typeof page === "function") page("journey");
     if (typeof renderLoans === "function") renderLoans();
   });
-  const portraitInlineHidden = await ipadP.evaluate(() => {
+  const portraitStartsCollapsed = await ipadP.evaluate(() => {
     const card = document.querySelector("#loanList .loan-card");
-    if (!card) return { ok: false };
-    const bodyWrap = card.querySelector(".card-body-wrap");
-    const bodyStyle = bodyWrap ? getComputedStyle(bodyWrap).display : "missing";
-    return { ok: bodyStyle !== "none", bodyStyle };
+    const wrap = card?.querySelector(":scope > .card-body-wrap");
+    return {
+      ok: !!card?.classList.contains("is-collapsed") && !!wrap?.classList.contains("is-collapsed")
+    };
   });
-  assert.equal(portraitInlineHidden.ok, true);
+  assert.equal(portraitStartsCollapsed.ok, true);
   await ipadP.evaluate(() => {
-    const head = document.querySelector("#loanList .loan-card .journey-card-head");
-    head?.click();
-  });
-  await ipadP.evaluate(() => {
-    if (typeof renderLoans === "function") renderLoans();
+    document.querySelector("#loanList .loan-card .journey-chevron")?.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true })
+    );
   });
   const portraitExpanded = await ipadP.evaluate(() => ({
     collapsed: document.querySelector("#loanList .loan-card")?.classList.contains("is-collapsed"),
@@ -273,9 +504,119 @@ try {
   assert.equal(afterRotate.landscapeClass, true);
   assert.equal(afterRotate.draftName, "Rotation draft probe");
   console.log("PASS: portrait→landscape rotation preserves in-memory journey drafts");
+
+  const ipadGoalsP = await browser.newPage();
+  await ipadGoalsP.setViewport({ width: 1032, height: 1376, isMobile: true, hasTouch: true });
+  await ipadGoalsP.goto(`http://127.0.0.1:${port}/index.html#goals`, { waitUntil: "networkidle0" });
+  await ipadGoalsP.evaluate(() => {
+    if (window.FreedomGoalsAdaptive) window.FreedomGoalsAdaptive.sync();
+    if (typeof page === "function") page("goals");
+  });
+  const goalsPortrait = await ipadGoalsP.evaluate(() => ({
+    wide: document.body.classList.contains("freedom-goals-adaptive-portrait"),
+    main: document.querySelector("#goals .freedom-adaptive-main")?.getBoundingClientRect().width,
+    vw: window.innerWidth
+  }));
+  assert.equal(goalsPortrait.wide, true);
+  assert.ok(goalsPortrait.main > goalsPortrait.vw * 0.62 && goalsPortrait.main < goalsPortrait.vw * 0.68);
+  console.log("PASS: iPad portrait — Goals adaptive column ~65%");
+
+  const ipadGoalsL = await browser.newPage();
+  await ipadGoalsL.setViewport({ width: 1376, height: 1032, isMobile: true, hasTouch: true });
+  await ipadGoalsL.goto(`http://127.0.0.1:${port}/index.html#goals`, { waitUntil: "networkidle0" });
+  await ipadGoalsL.evaluate(seedOnboarding);
+  await ipadGoalsL.evaluate(alignScreenToViewport);
+  await ipadGoalsL.evaluate(() => {
+    if (typeof enterDemo === "function") enterDemo();
+    if (typeof page === "function") page("goals");
+    if (typeof renderGoals === "function") renderGoals();
+  });
+  await ipadGoalsL.evaluate(alignScreenToViewport);
+  const goalsLandscape = await ipadGoalsL.evaluate(() => ({
+    landscape: document.body.classList.contains("freedom-goals-adaptive-landscape"),
+    gridCols: getComputedStyle(document.getElementById("goalsList")).gridTemplateColumns,
+    cards: document.querySelectorAll("#goalsList .goal-card").length
+  }));
+  assert.equal(goalsLandscape.landscape, true);
+  assert.ok(goalsLandscape.cards >= 1);
+  assert.match(goalsLandscape.gridCols, / /);
+  console.log("PASS: iPad landscape — demo Goals grid");
+
+  const goalsChevrons = await ipadGoalsL.evaluate(() => {
+    const cards = [...document.querySelectorAll("#goalsList > .goal-card")];
+    if (!cards.length) return { ok: false, reason: "no cards" };
+    const chevronStates = cards.map((card) => {
+      const chev = card.querySelector(".journey-chevron");
+      const style = chev ? getComputedStyle(chev).display : "missing";
+      return style !== "none" && style !== "";
+    });
+    return { ok: chevronStates.every(Boolean), count: cards.length };
+  });
+  assert.equal(goalsChevrons.ok, true);
+  console.log("PASS: Goals landscape grid — chevron on every card");
+
+  await ipadGoalsL.evaluate(() => {
+    document.querySelector("#goalsList [data-goal-chevron]")?.click();
+  });
+  await ipadGoalsL.evaluate(() => {
+    if (typeof renderGoals === "function") renderGoals();
+  });
+  const goalsDrawerOpen = await ipadGoalsL.evaluate(() => ({
+    sel: window.FreedomGoalsAdaptive?.selection?.() ?? null,
+    drawerClass: document.body.classList.contains("freedom-goals-drawer-open"),
+    archive: !!document.querySelector("#goalsAdaptiveDrawerFooter [data-archive-goal]")
+  }));
+  assert.notEqual(goalsDrawerOpen.sel, null);
+  assert.equal(goalsDrawerOpen.drawerClass, true);
+  assert.equal(goalsDrawerOpen.archive, true);
+  console.log("PASS: Goals landscape chevron opens drawer with Archive in footer");
+
+  await ipadGoalsL.evaluate(() => {
+    document.getElementById("goalsAdaptiveDrawerClose")?.click();
+  });
+  const goalsAfterClose = await ipadGoalsL.evaluate(() => ({
+    sel: window.FreedomGoalsAdaptive?.selection?.() ?? null,
+    drawerHidden: document.getElementById("goalsAdaptiveDrawer")?.hidden !== false,
+    drawerOpenClass: document.body.classList.contains("freedom-goals-drawer-open")
+  }));
+  assert.equal(goalsAfterClose.sel, null);
+  assert.equal(goalsAfterClose.drawerHidden, true);
+  assert.equal(goalsAfterClose.drawerOpenClass, false);
+  console.log("PASS: Goals landscape drawer closes via header control");
+
+  const ipadPensionL = await browser.newPage();
+  await ipadPensionL.setViewport({ width: 1376, height: 1032, isMobile: true, hasTouch: true });
+  await ipadPensionL.goto(`http://127.0.0.1:${port}/index.html#pension`, { waitUntil: "networkidle0" });
+  await ipadPensionL.evaluate(seedOnboarding);
+  await ipadPensionL.evaluate(alignScreenToViewport);
+  await ipadPensionL.evaluate(() => {
+    if (typeof enterDemo === "function") enterDemo();
+    if (typeof page === "function") page("pension");
+    if (typeof renderPensions === "function") renderPensions();
+  });
+  await ipadPensionL.evaluate(alignScreenToViewport);
+  const pensionLandscape = await ipadPensionL.evaluate(() => ({
+    landscape: document.body.classList.contains("freedom-pension-adaptive-landscape"),
+    gridCols: getComputedStyle(document.getElementById("pensionList")).gridTemplateColumns,
+    drawerHidden: document.getElementById("pensionAdaptiveDrawer")?.hidden !== false
+  }));
+  assert.equal(pensionLandscape.landscape, true);
+  assert.match(pensionLandscape.gridCols, / /);
+  assert.equal(pensionLandscape.drawerHidden, true);
+  await ipadPensionL.evaluate(() => {
+    window.FreedomPensionAdaptive?.setSelection?.(0);
+    window.FreedomPensionAdaptive?.remountDrawer?.();
+  });
+  const pensionDrawer = await ipadPensionL.evaluate(() => ({
+    sel: window.FreedomPensionAdaptive?.selection?.(),
+    save: !!document.querySelector("#pensionAdaptiveDrawerFooter [data-save-pension]")
+  }));
+  assert.equal(pensionDrawer.sel, 0);
+  assert.equal(pensionDrawer.save, true);
+  console.log("PASS: iPad landscape — Pension grid + drawer Save");
 } finally {
   await browser.close();
   server.close();
 }
 
-console.log("PASS: Phase 04 Journey adaptive layout");
+console.log("PASS: Phase 04 Journey/Goals/Pension adaptive layout");
