@@ -13,3 +13,6 @@ vapid-public-key.txt
 
 # Capacitor: staged web copy for native sync (regenerate with npm run cap:prepare)
 www/
+
+# Local Xcode DerivedData (simulator builds; never commit)
+ios/DerivedData*/

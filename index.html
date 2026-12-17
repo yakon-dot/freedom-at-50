@@ -1758,13 +1758,13 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
   body.journey-active-v313 #journey .journey-hero h1{
     position:absolute;left:18px;right:18px;top:var(--hero-text-top);
     font-size:25px;line-height:1.1;letter-spacing:-.035em;margin:0;
-    color:rgba(236,232,224,.78);
+    color:#E5E0D8;
   }
   body.journey-active-v313 #journey .journey-hero p{
     position:absolute;left:18px;right:18px;
     top:calc(var(--hero-text-top) + 66px);max-width:18rem;margin:0 auto;
     font-size:14px;line-height:1.55;
-    color:rgba(200,198,192,.55);
+    color:#B8B4AF;
   }
   body.journey-active-v313 #journey .journey-actions{
     flex-wrap:nowrap;align-items:stretch;justify-content:space-between;gap:10px;
@@ -1796,8 +1796,8 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     color:rgba(231,177,137,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
   }
   body.journey-active-v313 #journey .monthly-summary-card{
-    flex:1 1 auto;width:auto;max-width:220px;height:36px;
-    margin:0;padding:3px 12px;
+    flex:1 1 auto;width:auto;max-width:min(100%,260px);min-height:36px;height:auto;
+    margin:0;padding:clamp(6px,0.85vh,8px) clamp(13px,1.8vw,16px);
     border:1px solid rgba(220,190,150,.18);
     border-radius:999px;
     background:rgba(18,20,24,.08);
@@ -1809,11 +1809,11 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
   body.journey-active-v313 #journey .monthly-summary-card[hidden]{display:none!important}
   body.journey-active-v313 #journey .monthly-summary-card::before{display:none}
   body.journey-active-v313 #journey .monthly-summary-amount{
-    margin:0;font-size:13px;line-height:1;font-weight:720;
+    margin:0;font-size:17px;line-height:1;font-weight:600;
     letter-spacing:-.03em;color:#efcbaa;
   }
   body.journey-active-v313 #journey .monthly-summary-label{
-    margin:2px 0 0;font-size:7.5px;line-height:1;font-weight:500;
+    margin:3px 0 0;font-size:12px;line-height:1.25;font-weight:500;
     color:rgba(236,232,224,.78);
   }
   body.journey-active-v313 #journey .stack{gap:18px}
@@ -3955,6 +3955,533 @@ body.layout-wide .freedom-landscape{
   padding-right:calc(28px + env(safe-area-inset-right,0px));
 }
 
+/* ===== Phase 04 Journey adaptive layout (iPad wide only) ===== */
+body.freedom-journey-adaptive-portrait #journey .freedom-adaptive-main{
+  width:65vw;
+  max-width:65vw;
+  margin-inline:auto;
+  box-sizing:border-box;
+}
+body.freedom-journey-adaptive-portrait #journey .freedom-adaptive-main > .eyebrow{display:none}
+body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-hero{
+  --hero-text-top:auto;
+  position:relative;
+  width:100%;
+  min-height:0;
+  padding:clamp(28px,5.5vh,44px) 0 clamp(12px,1.8vh,18px);
+  text-align:center;
+}
+body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-hero h1{
+  position:static;
+  left:auto;right:auto;top:auto;
+  margin:0 auto;
+  max-width:11.5em;
+  font-size:clamp(34px,4.6vw,44px);
+  font-weight:760;
+  line-height:1.06;
+  letter-spacing:-.04em;
+  color:#E5E0D8;
+}
+body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-hero p{
+  position:static;
+  top:auto;
+  margin:clamp(6px,1vh,10px) auto 0;
+  max-width:22rem;
+  font-size:clamp(15px,1.85vw,17px);
+  line-height:1.45;
+  color:#B8B4AF;
+}
+body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-actions{
+  width:100%;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:clamp(10px,1.4vw,14px);
+  margin-top:clamp(11vh,11.5vh,12.5vh);
+  margin-bottom:clamp(10px,1.5vh,16px);
+}
+body.freedom-journey-adaptive-portrait #journey .monthly-summary-card{
+  flex:0 0 auto;
+  width:auto;
+  max-width:min(42%,198px);
+  margin:0;
+  height:calc(9px + 9px + 13px + 2px);
+  padding:0 11px;
+  border-radius:999px;
+  box-sizing:border-box;
+  justify-content:center;
+  line-height:1;
+}
+body.freedom-journey-adaptive-portrait #journey .monthly-summary-amount{
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  color:rgba(239,203,170,.88);
+}
+body.freedom-journey-adaptive-portrait #journey .monthly-summary-label{
+  margin:1px 0 0;
+  font-size:9px;
+  font-weight:500;
+  line-height:1;
+  letter-spacing:-.01em;
+  color:rgba(236,232,224,.64);
+}
+body.freedom-journey-adaptive-portrait #journey #toggleAddJourney{
+  margin-left:0;
+  flex:0 0 auto;
+  align-self:center;
+}
+body.freedom-journey-adaptive-portrait #journey #loanList{
+  margin-top:clamp(18px,3.5vh,32px);
+  gap:18px;
+}
+body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .loan-title,
+body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .loan-title-input{
+  font-size:clamp(17px,2vw,19px);
+  font-weight:780;
+  color:rgba(245,244,240,.9);
+  white-space:normal;
+  overflow:visible;
+  text-overflow:unset;
+  line-height:1.2;
+}
+body.demo-mode-active.freedom-journey-adaptive-portrait #journey .journey-hero{
+  padding-top:clamp(36px,6vh,52px);
+}
+/* Reusable adaptive selected summary card (Journey peach; other tabs can set --freedom-selected-accent). */
+.freedom-adaptive-selected{
+  --freedom-selected-accent:#EFCBAA;
+  border-width:1px!important;
+  border-color:rgba(239,203,170,.78)!important;
+  box-shadow:0 0 0 1px rgba(239,203,170,.42),0 0 20px rgba(239,203,170,.1)!important;
+  background:rgba(20,22,26,.46)!important;
+}
+body.journey-active-v313.freedom-journey-adaptive-landscape.layout-wide .app{
+  max-width:none;
+  width:100%;
+  margin:0;
+}
+body.freedom-journey-adaptive-landscape #journey .freedom-adaptive-page{
+  width:100%;
+  max-width:none;
+}
+body.freedom-journey-adaptive-landscape #journey{
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+  padding-left:calc(env(safe-area-inset-left,0px) + clamp(8px,1.2vw,14px));
+  padding-right:calc(env(safe-area-inset-right,0px) + clamp(8px,1.2vw,14px));
+}
+body.freedom-journey-adaptive-landscape.freedom-journey-drawer-open #journey{
+  padding-right:0;
+}
+body.freedom-journey-adaptive-landscape #journey .freedom-adaptive-main > .eyebrow{display:none}
+body.freedom-journey-adaptive-landscape #journey .freedom-adaptive-main{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:clamp(18px,3.2vh,32px);
+  transition:width .22s ease,margin .22s ease;
+}
+body.journey-active-v313.freedom-journey-adaptive-landscape #journey .journey-hero{
+  --hero-text-top:auto;
+  position:relative;
+  width:100%;
+  min-height:0;
+  padding:clamp(24px,5vh,40px) 0 clamp(14px,2.4vh,20px);
+  text-align:center;
+}
+body.journey-active-v313.freedom-journey-adaptive-landscape #journey .journey-hero h1{
+  position:static;
+  left:auto;right:auto;top:auto;
+  margin:0 auto;
+  max-width:11.5em;
+  font-size:clamp(34px,3.6vw,44px);
+  font-weight:760;
+  line-height:1.06;
+  letter-spacing:-.04em;
+  color:#E5E0D8;
+}
+body.journey-active-v313.freedom-journey-adaptive-landscape #journey .journey-hero p{
+  position:static;
+  top:auto;
+  margin:clamp(8px,1.2vh,12px) auto 0;
+  max-width:22rem;
+  font-size:clamp(15px,1.45vw,17px);
+  line-height:1.5;
+  color:#B8B4AF;
+}
+body.journey-active-v313.freedom-journey-adaptive-landscape #journey .journey-actions{
+  width:var(--journey-landscape-pane-width,88%);
+  max-width:100%;
+  margin:clamp(10px,1.6vh,16px) 0 clamp(10px,1.4vh,14px);
+}
+body.freedom-journey-adaptive-landscape:not(.freedom-journey-drawer-open) #journey .freedom-adaptive-main{
+  width:100%;
+  margin-inline:0;
+  --journey-landscape-pane-width:63.2%;
+}
+body.freedom-journey-adaptive-landscape.freedom-journey-drawer-open #journey .freedom-adaptive-main{
+  width:65vw;
+  max-width:65vw;
+  margin-left:0;
+  margin-right:35vw;
+  padding-top:clamp(22px,3.6vh,36px);
+  --journey-landscape-pane-width:79%;
+}
+body.freedom-journey-adaptive-landscape #journey #loanList{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,22px);
+  align-content:start;
+  width:var(--journey-landscape-pane-width,88%);
+  max-width:100%;
+  margin-top:clamp(8px,1.2vh,14px);
+}
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card{
+  margin:0;
+  min-width:0;
+  padding:clamp(18px,2.2vw,22px) clamp(18px,2vw,20px) clamp(17px,2vw,21px);
+  transition:border-color .22s ease,border-width .22s ease,box-shadow .22s ease,background-color .22s ease;
+}
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card .loan-title{
+  font-size:clamp(17px,1.5vw,19px);
+  font-weight:780;
+  color:rgba(245,244,240,.9);
+  white-space:normal;
+  overflow:visible;
+  text-overflow:unset;
+  line-height:1.2;
+}
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card .goal-correct-btn{
+  white-space:nowrap;
+}
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card .loan-amount{
+  font-size:clamp(26px,2.4vw,30px);
+  margin-top:10px;
+  color:rgba(245,244,240,.92);
+}
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card .journey-card-head .pill{
+  font-size:11px;
+  margin-top:4px;
+}
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card .card-body-wrap{
+  display:none!important;
+}
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card.is-collapsed .loan-summary{
+  display:none;
+}
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card .progress{
+  margin-top:clamp(12px,1.6vh,16px);
+  height:6px;
+}
+body.demo-mode-active.freedom-journey-adaptive-landscape #journey .journey-hero{
+  padding-top:clamp(40px,7vh,56px);
+}
+body.demo-mode-active.freedom-journey-adaptive-landscape.freedom-journey-drawer-open .demo183-wrap{
+  top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
+  left:auto;
+  right:calc(35vw + clamp(18px,2.8vw,28px));
+  transform:none;
+  z-index:22;
+  max-width:min(38vw,280px);
+}
+body.freedom-journey-adaptive-landscape #journey .monthly-summary-amount{
+  color:#efcbaa;
+}
+body.freedom-journey-adaptive-landscape #journey .monthly-summary-label{
+  color:rgba(236,232,224,.9);
+  letter-spacing:.02em;
+}
+body.freedom-journey-adaptive-landscape.freedom-journey-drawer-open .freedom-adaptive-drawer{
+  z-index:48;
+}
+.freedom-adaptive-drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  z-index:24;
+  width:35vw;
+  max-width:35vw;
+  min-width:min(35vw,320px);
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  background:linear-gradient(180deg,rgba(14,15,17,.85) 0%,rgba(12,13,15,.85) 100%);
+  backdrop-filter:blur(28px) saturate(.78);
+  -webkit-backdrop-filter:blur(28px) saturate(.78);
+  border-left:1px solid rgba(236,232,224,.1);
+  border-radius:0;
+  box-sizing:border-box;
+  pointer-events:auto;
+}
+.freedom-adaptive-drawer[hidden]{display:none!important}
+.freedom-adaptive-drawer-head{
+  grid-row:1;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  padding:calc(env(safe-area-inset-top,0px) + clamp(16px,3vh,28px)) clamp(16px,2.5vw,22px) clamp(8px,1vh,12px);
+}
+.freedom-adaptive-drawer-close{
+  border:1px solid rgba(239,203,170,.34);
+  background:rgba(18,20,24,.82);
+  color:rgba(236,232,224,.88);
+  border-radius:999px;
+  width:38px;
+  height:38px;
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+  flex-shrink:0;
+  position:relative;
+  z-index:4;
+  pointer-events:auto;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.freedom-adaptive-drawer-scroll{
+  grid-row:2;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:0 clamp(20px,3.2vw,28px) clamp(12px,2vh,18px);
+  min-height:0;
+  scroll-padding-bottom:24px;
+}
+.freedom-adaptive-drawer-scroll.is-content-group-centered{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.freedom-adaptive-drawer-scroll.is-content-group-centered .freedom-adaptive-drawer-detail{
+  flex:0 0 auto;
+  width:100%;
+}
+.freedom-adaptive-drawer-footer{
+  grid-row:3;
+  flex:0 0 auto;
+  padding:clamp(12px,1.8vh,16px) clamp(20px,3.2vw,28px) calc(clamp(30px,3.6vh,40px) + 58px + 16px + var(--safe-bottom,env(safe-area-inset-bottom,0px)));
+  border-top:none;
+  background:linear-gradient(180deg,rgba(12,13,15,.9),rgba(12,13,15,.92));
+  backdrop-filter:blur(20px) saturate(.85);
+  -webkit-backdrop-filter:blur(20px) saturate(.85);
+}
+.freedom-adaptive-drawer-footer[hidden]{display:none!important}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail{
+  border:none;
+  border-radius:0;
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  box-shadow:none;
+  padding:0;
+  margin:0;
+  width:100%;
+  max-width:none;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .journey-card-head{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  text-align:left;
+  cursor:default;
+  gap:clamp(8px,1.2vh,11px);
+  padding:0 0 clamp(6px,0.9vh,8px);
+  pointer-events:none;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .journey-head-main{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:100%;
+  gap:clamp(8px,1.2vh,12px);
+  pointer-events:auto;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-title,
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-title-input{
+  font-size:clamp(34px,3.3vw,44px);
+  font-weight:900;
+  text-align:left;
+  width:100%;
+  color:#f5f4f0;
+  line-height:1.04;
+  opacity:1;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .freedom-adaptive-drawer-balance-row{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-amount{
+  font-size:clamp(54px,5.5vw,72px);
+  font-weight:820;
+  line-height:0.98;
+  margin:0;
+  flex:1 1 auto;
+  min-width:0;
+  color:#f5f4f0;
+  opacity:1;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .freedom-adaptive-drawer-balance-row .pill{
+  margin:0 0 0 auto;
+  flex:0 0 auto;
+  align-self:center;
+  font-size:13px;
+  padding:6px 11px;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-correct-btn{
+  font-size:13px;
+  font-weight:650;
+  color:rgba(239,203,170,.88);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat{
+  background:rgb(32,34,38);
+  border:1px solid rgba(72,76,84,.92);
+  border-radius:15px;
+  opacity:1;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat small{
+  color:rgba(214,212,206,.86);
+  font-size:11px;
+  font-weight:550;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat strong{
+  color:rgba(245,244,240,.94);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan{
+  border:1px solid rgba(132,189,145,.28);
+  background:rgb(22,26,24);
+  padding:12px 14px 10px;
+  border-radius:16px;
+  opacity:1;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money{
+  border:1px solid rgba(239,203,170,.26);
+  background:rgb(26,24,22);
+  padding:12px 14px 10px;
+  border-radius:16px;
+  opacity:1;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan:not(.is-collapsed) .goal-section-body{
+  margin-top:10px;
+  padding:10px 6px 4px;
+  border-top:1px solid rgba(132,189,145,.16);
+  background:rgb(24,28,26);
+  border-radius:0 0 12px 12px;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money:not(.is-collapsed) .goal-section-body{
+  margin-top:10px;
+  padding:10px 6px 4px;
+  border-top:1px solid rgba(239,203,170,.14);
+  background:rgb(28,26,24);
+  border-radius:0 0 12px 12px;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-correct-expand:not(.is-collapsed) .goal-correct-panel{
+  background:rgb(28,26,24);
+  border:1px solid rgba(72,76,84,.85);
+  border-radius:12px;
+  padding:10px 12px;
+  margin-top:8px;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan .journey-mode-btn.active{
+  border-color:rgba(132,189,145,.42);
+  background:rgba(132,189,145,.14);
+  color:rgba(228,240,232,.94);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money .journey-add-repayment{
+  border-color:rgba(239,203,170,.32);
+  background:rgba(239,203,170,.12);
+  color:rgba(244,234,220,.94);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-body .journey-card-body,
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-correct-panel{
+  color:rgba(236,232,224,.9);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail input,
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat-value,
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .journey-field-value,
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-field-value{
+  background:rgb(36,38,42);
+  border:1px solid rgba(76,80,88,.95);
+  border-radius:12px;
+  padding:10px 12px;
+  color:#f5f4f0;
+  opacity:1;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat input.loan-stat-value{
+  padding:8px 10px;
+  margin-top:4px;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan .goal-section-title{
+  color:rgba(142,196,156,.98);
+  font-size:13px;
+  font-weight:780;
+  letter-spacing:.08em;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money .goal-section-title{
+  color:rgba(239,203,170,.96);
+  font-size:13px;
+  font-weight:780;
+  letter-spacing:.08em;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan .goal-section-summary-line{
+  color:rgba(158,210,168,.86);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money .goal-section-summary-line{
+  color:rgba(225,198,170,.84);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .journey-chevron{display:none}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail > .progress{
+  width:100%;
+  margin:2px 0 clamp(10px,1.4vh,14px);
+  height:9px;
+  opacity:1;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .journey-status,
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section{
+  width:100%;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-summary-returned-pair{
+  gap:clamp(12px,1.8vh,18px);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section + .goal-section{
+  margin-top:clamp(12px,1.8vh,16px);
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-footer .journey-card-footer{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:0;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-footer .journey-card-footer .save-btn[data-save-loan]{
+  margin-left:auto;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-footer .journey-card-footer .mini-btn,
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-footer .journey-card-footer .save-btn{
+  opacity:1;
+}
+body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-footer .freedom-adaptive-drawer-footer-card{
+  border:none;
+  border-radius:0;
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  box-shadow:none;
+  padding:0;
+  margin:0;
+}
+@media (prefers-reduced-motion:reduce){
+  body.freedom-journey-adaptive-landscape #journey .freedom-adaptive-main,
+  body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card{transition:none}
+}
+
 /* ===== Freedom mobile zoom + phone landscape fallback (Patricia) =====
    Phone landscape must cover in the same style pass as rotation.
    On rotate, CSS width often exceeds 820px before JS runs, which would
@@ -5825,8 +6352,8 @@ body.pension-active-v315 #pension .pension-action-row .save-btn[data-save-pensio
     </div>
   </div>
 </section>
-<section class="page" id="journey"><div class="eyebrow">Freedom Journey</div><div class="journey-hero"><h1>Pieces of your future, being returned.</h1><p>Your financial commitments, one step closer to being cleared.</p></div><div class="freedom-companion-msg-host is-page-response" id="freedomJourneyCompanionMsgHost" aria-live="polite" hidden></div>
-<div class="journey-actions"><article class="card monthly-summary-card" id="journeyMonthlySummary" aria-live="polite"><div class="monthly-summary-amount" id="journeyMonthlyAmount">€0/month</div><div class="monthly-summary-label">in monthly commitments</div></article><button class="mini-btn gold" id="toggleAddJourney" type="button">＋ Add journey</button></div><article class="card add-journey-card" id="addJourneyCard" hidden><div class="add-journey-head"><h2>Add a new journey</h2><button class="add-journey-close" id="closeAddJourney" type="button" aria-label="Close">×</button></div><p class="empty-note">Add any debt or financial commitment you want Freedom to track.</p><label for="newJourneyName">Journey name</label><input id="newJourneyName" type="text" placeholder="e.g. Car Loan"><div class="editor-grid"><div><label for="newJourneyStarting">How much did you borrow?</label><input id="newJourneyStarting" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="newJourneyCurrent">How much is left to pay?</label><input id="newJourneyCurrent" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div></div><label for="newJourneyPayment">How much do you want to pay each month?</label><input id="newJourneyPayment" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"><button class="save-btn" id="addJourney">Add Journey</button></article><div class="stack" id="loanList"></div></section>
+<section class="page" id="journey"><div class="freedom-adaptive-page"><div class="freedom-adaptive-main"><div class="eyebrow">Freedom Journey</div><div class="journey-hero"><h1>Pieces of your future, being returned.</h1><p>Your financial commitments, one step closer to being cleared.</p></div><div class="freedom-companion-msg-host is-page-response" id="freedomJourneyCompanionMsgHost" aria-live="polite" hidden></div>
+<div class="journey-actions"><article class="card monthly-summary-card" id="journeyMonthlySummary" aria-live="polite"><div class="monthly-summary-amount" id="journeyMonthlyAmount">€0/month</div><div class="monthly-summary-label">in monthly commitments</div></article><button class="mini-btn gold" id="toggleAddJourney" type="button">＋ Add journey</button></div><article class="card add-journey-card" id="addJourneyCard" hidden><div class="add-journey-head"><h2>Add a new journey</h2><button class="add-journey-close" id="closeAddJourney" type="button" aria-label="Close">×</button></div><p class="empty-note">Add any debt or financial commitment you want Freedom to track.</p><label for="newJourneyName">Journey name</label><input id="newJourneyName" type="text" placeholder="e.g. Car Loan"><div class="editor-grid"><div><label for="newJourneyStarting">How much did you borrow?</label><input id="newJourneyStarting" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="newJourneyCurrent">How much is left to pay?</label><input id="newJourneyCurrent" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div></div><label for="newJourneyPayment">How much do you want to pay each month?</label><input id="newJourneyPayment" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"><button class="save-btn" id="addJourney">Add Journey</button></article><div class="stack" id="loanList"></div></div></div><aside class="freedom-adaptive-drawer" id="journeyAdaptiveDrawer" hidden aria-hidden="true"><div class="freedom-adaptive-drawer-head"><button class="freedom-adaptive-drawer-close" type="button" id="journeyAdaptiveDrawerClose" aria-label="Close journey details">×</button></div><div class="freedom-adaptive-drawer-scroll" id="journeyAdaptiveDrawerBody"></div><div class="freedom-adaptive-drawer-footer" id="journeyAdaptiveDrawerFooter" hidden></div></aside></section>
 <section class="page" id="goals"><div class="eyebrow">Goals</div><div class="goals-hero"><h1>Something worth<br>moving towards.</h1><p>Built a little at a time.</p></div><div class="freedom-companion-msg-host is-page-response" id="freedomGoalsCompanionMsgHost" aria-live="polite" hidden></div>
 <div class="goals-actions"><article class="card monthly-summary-card" id="goalsMonthlySummary" aria-live="polite"><div class="monthly-summary-amount" id="goalsMonthlyAmount">€0/month</div><div class="monthly-summary-label">needed to keep your goals on track</div></article><button class="mini-btn gold" id="toggleAddGoal" type="button">＋ Add goal</button></div><article class="card add-journey-card add-goal-card" id="addGoalCard" hidden><div class="add-goal-head"><h2>Add a new goal</h2><button class="add-goal-close" id="closeAddGoal" type="button" aria-label="Close">×</button></div><p class="empty-note">Use this for savings pots, purchases, trips or anything else you want to build towards.</p><label for="newGoalName">Goal name</label><input id="newGoalName" type="text" placeholder="e.g. New Kitchen"><label for="newGoalCurrent">Starting balance</label><input id="newGoalCurrent" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"><div class="goal-target-setting"><span>Set a target</span><label class="goal-toggle"><input type="checkbox" id="newGoalHasTarget" aria-label="Set a target"><span class="goal-toggle-track"></span><span class="goal-toggle-thumb"></span></label></div><div class="add-goal-target-wrap" id="newGoalTargetWrap" hidden><label for="newGoalTarget">Target amount</label><input id="newGoalTarget" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><button class="save-btn" id="addGoal">Add Goal</button></article><div class="stack" id="goalsList"></div></section>
 <section class="page" id="pension"><div class="eyebrow">Pension</div><div class="pension-hero"><h1>Future freedom,<br>growing quietly.</h1><p>A little today, more freedom tomorrow.</p></div><details class="card pension-demo-intro" id="pensionDemoIntro"><summary class="pension-demo-total"><span>Combined pension value</span><strong id="pensionDemoCombinedValue">€0</strong></summary><p>Keep track of your pensions in one place, including those from previous jobs. Freedom estimates balances from your last statement plus monthly contributions, not investment growth, fees or market changes. Update the statement balance when a new statement arrives.</p></details><div class="freedom-companion-msg-host is-page-response" id="freedomPensionCompanionMsgHost" aria-live="polite" hidden></div><div class="pension-actions"><button class="mini-btn gold" id="toggleAddPension" type="button">＋ Add pension</button></div><article class="card add-journey-card add-pension-card" id="addPensionCard" hidden><div class="add-pension-head"><h2>Add a new pension</h2><button class="add-pension-close" id="closeAddPension" type="button" aria-label="Close">×</button></div><p class="empty-note">Track any pension pot: workplace, personal or from a previous employer.</p><label for="newPensionName">Pension name</label><input id="newPensionName" type="text" placeholder="e.g. Irish Life"><label for="newPensionValue">Current pension value</label><p class="pension-field-hint" id="newPensionValueHint">You can find this on your latest pension statement.</p><input id="newPensionValue" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00" aria-describedby="newPensionValueHint"><div class="editor-grid"><div><label for="newPensionPersonal">Your monthly contribution</label><input id="newPensionPersonal" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="newPensionEmployer">Employer contribution</label><input id="newPensionEmployer" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div></div><div class="pension-auto-setting"><div class="pension-auto-copy"><strong>Calculate contributions automatically</strong><p class="pension-estimate-note" id="newPensionAutoNote">Balance reflects your last entered statement value. Automatic contributions are off.</p></div><label class="pension-toggle"><input type="checkbox" id="newPensionAuto" aria-label="Calculate contributions automatically"><span class="pension-toggle-track"></span><span class="pension-toggle-thumb"></span></label></div><button class="save-btn" id="addPension">Add Pension</button></article><div class="stack" id="pensionList"></div></section>
@@ -10150,6 +10677,191 @@ function formatRepaymentDate(iso){
   if(isNaN(d.getTime()))return"";
   return d.toLocaleDateString("en-IE",{day:"numeric",month:"short",year:"numeric"});
 }
+/* Phase 04 Journey adaptive — layout mode, drawer selection, rotation drafts (not persisted). */
+const freedomJourneyAdaptive={selection:null,drafts:{},_lastMode:"phone"};
+function journeyIsWideForAdaptive(){
+  const L=window.FreedomViewportLayout;
+  if(L&&typeof L.isWideDevice==="function"&&L.isWideDevice())return true;
+  /* Split View / automation: physical screen short-side can lag visual viewport. */
+  const short=Math.min(window.innerWidth||0,window.innerHeight||0);
+  return short>599;
+}
+function journeyAdaptiveMode(){
+  if(!journeyIsWideForAdaptive())return"phone";
+  const L=window.FreedomViewportLayout;
+  const land=(L&&L.isLandscapeOrientation&&L.isLandscapeOrientation())
+    ||(typeof matchMedia==="function"&&matchMedia("(orientation:landscape)").matches)
+    ||((window.innerWidth||0)>(window.innerHeight||0));
+  return land?"landscape":"portrait";
+}
+function journeyCardRootFor(i){
+  const mode=journeyAdaptiveMode();
+  if(mode==="landscape"&&freedomJourneyAdaptive.selection===i){
+    const drawer=byId("journeyAdaptiveDrawerBody");
+    const inDrawer=drawer?.querySelector(`.loan-card[data-loan-index="${i}"]`);
+    if(inDrawer)return inDrawer;
+  }
+  return document.querySelector(`#loanList .loan-card[data-loan-index="${i}"]`);
+}
+function captureJourneyCardDraft(i,root){
+  if(root==null)root=journeyCardRootFor(i);
+  if(!root||!state.loans[i])return;
+  const nameEl=root.querySelector(`input[data-loan="${i}"][data-field="name"]`);
+  const paymentEl=root.querySelector(`input[data-loan="${i}"][data-field="payment"]`);
+  const dateEl=root.querySelector(`input[data-loan="${i}"][data-field="freedomDate"]`);
+  const repayEl=root.querySelector(`[data-loan-repayment="${i}"]`);
+  const modeBtn=root.querySelector(`[data-loan-mode="${i}"].active`);
+  freedomJourneyAdaptive.drafts[i]={
+    name:nameEl?nameEl.value:state.loans[i].name,
+    payment:paymentEl?paymentEl.value:String(state.loans[i].payment??""),
+    freedomDate:dateEl?dateEl.value:(state.loans[i].freedomDate?String(state.loans[i].freedomDate).slice(0,7):""),
+    payoffMode:modeBtn?(modeBtn.dataset.mode==="date"?"date":"monthly"):state.loans[i].payoffMode,
+    repayment:repayEl?repayEl.value:"",
+    planOpen:isLoanPlanSectionOpen(i),
+    moneyOpen:isLoanMoneySectionOpen(i),
+    correctOpen:!!loanCorrectBalanceOpen[i]
+  };
+}
+function applyJourneyCardDraft(i,root){
+  const draft=freedomJourneyAdaptive.drafts[i];
+  if(!draft||!root)return;
+  const nameEl=root.querySelector(`input[data-loan="${i}"][data-field="name"]`);
+  const paymentEl=root.querySelector(`input[data-loan="${i}"][data-field="payment"]`);
+  const dateEl=root.querySelector(`input[data-loan="${i}"][data-field="freedomDate"]`);
+  const repayEl=root.querySelector(`[data-loan-repayment="${i}"]`);
+  if(nameEl&&draft.name!=null)nameEl.value=draft.name;
+  if(paymentEl&&draft.payment!=null)paymentEl.value=draft.payment;
+  if(dateEl&&draft.freedomDate!=null)dateEl.value=draft.freedomDate;
+  if(repayEl&&draft.repayment!=null)repayEl.value=draft.repayment;
+  if(draft.payoffMode){
+    root.querySelectorAll(`[data-loan-mode="${i}"]`).forEach(b=>{
+      b.classList.toggle("active",b.dataset.mode===(draft.payoffMode==="date"?"date":"monthly"));
+    });
+    const loan=state.loans[i];
+    if(loan){
+      const monthly=root.querySelector(`[data-mode-panel="monthly"]`);
+      const datePanel=root.querySelector(`[data-mode-panel="date"]`);
+      if(monthly)monthly.hidden=draft.payoffMode!=="monthly";
+      if(datePanel)datePanel.hidden=draft.payoffMode!=="date";
+    }
+  }
+  if(draft.planOpen!==undefined)loanPlanSectionOpen[i]=!!draft.planOpen;
+  if(draft.moneyOpen!==undefined)loanMoneySectionOpen[i]=!!draft.moneyOpen;
+  if(draft.correctOpen!==undefined)loanCorrectBalanceOpen[i]=!!draft.correctOpen;
+}
+function clearJourneyCardDraft(i){
+  delete freedomJourneyAdaptive.drafts[i];
+}
+function setJourneyAdaptiveSelection(i){
+  if(freedomJourneyAdaptive.selection!=null&&freedomJourneyAdaptive.selection!==i){
+    captureJourneyCardDraft(freedomJourneyAdaptive.selection,journeyCardRootFor(freedomJourneyAdaptive.selection));
+  }
+  freedomJourneyAdaptive.selection=i==null?null:Number(i);
+  document.body.classList.toggle("freedom-journey-drawer-open",freedomJourneyAdaptive.selection!=null);
+  const drawer=byId("journeyAdaptiveDrawer");
+  if(drawer){
+    const open=freedomJourneyAdaptive.selection!=null;
+    drawer.hidden=!open;
+    drawer.setAttribute("aria-hidden",open?"false":"true");
+  }
+}
+function closeJourneyAdaptiveDrawer(){
+  if(freedomJourneyAdaptive.selection!=null){
+    captureJourneyCardDraft(freedomJourneyAdaptive.selection,journeyCardRootFor(freedomJourneyAdaptive.selection));
+  }
+  setJourneyAdaptiveSelection(null);
+  renderLoans();
+}
+function onFreedomJourneyAdaptiveViewportChange(prevMode,nextMode){
+  if(prevMode===nextMode)return;
+  if(prevMode==="landscape"&&freedomJourneyAdaptive.selection!=null){
+    captureJourneyCardDraft(freedomJourneyAdaptive.selection,journeyCardRootFor(freedomJourneyAdaptive.selection));
+    const i=freedomJourneyAdaptive.selection;
+    setJourneyAdaptiveSelection(null);
+    if(nextMode==="portrait"&&state.loans[i]){
+      state.loans[i].collapsed=false;
+      freedomJourneyAdaptive.drafts[i]=freedomJourneyAdaptive.drafts[i]||{};
+    }
+  }else if(prevMode==="portrait"&&nextMode==="landscape"){
+    state.loans.forEach((loan,idx)=>{
+      if(loan&&!loan.collapsed){
+        captureJourneyCardDraft(idx,document.querySelector(`#loanList .loan-card[data-loan-index="${idx}"]`));
+      }
+    });
+    setJourneyAdaptiveSelection(null);
+  }
+  if(nextMode==="phone"){
+    setJourneyAdaptiveSelection(null);
+    Object.keys(freedomJourneyAdaptive.drafts).forEach(k=>{
+      const idx=Number(k);
+      if(state.loans[idx]&&freedomJourneyAdaptive.drafts[idx]&&!state.loans[idx].collapsed){
+        /* drafts applied on next render */
+      }
+    });
+  }
+  document.body.classList.toggle("freedom-journey-adaptive",nextMode!=="phone");
+  document.body.classList.toggle("freedom-journey-adaptive-portrait",nextMode==="portrait");
+  document.body.classList.toggle("freedom-journey-adaptive-landscape",nextMode==="landscape");
+}
+function syncFreedomJourneyAdaptiveLayout(){
+  const mode=journeyAdaptiveMode();
+  const prev=freedomJourneyAdaptive._lastMode;
+  onFreedomJourneyAdaptiveViewportChange(prev,mode);
+  freedomJourneyAdaptive._lastMode=mode;
+  document.body.classList.toggle("freedom-journey-adaptive",mode!=="phone");
+  document.body.classList.toggle("freedom-journey-adaptive-portrait",mode==="portrait");
+  document.body.classList.toggle("freedom-journey-adaptive-landscape",mode==="landscape");
+  if(mode!=="landscape"&&freedomJourneyAdaptive.selection!=null&&!document.body.classList.contains("journey-active-v313")){
+    setJourneyAdaptiveSelection(null);
+  }
+}
+function syncJourneyDrawerVerticalLayout(){
+  const scroll=byId("journeyAdaptiveDrawerBody");
+  if(!scroll||journeyAdaptiveMode()!=="landscape"||freedomJourneyAdaptive.selection==null){
+    scroll?.classList.remove("is-content-group-centered");
+    return;
+  }
+  const detail=scroll.querySelector(".freedom-adaptive-drawer-detail");
+  if(!detail){
+    scroll.classList.remove("is-content-group-centered");
+    return;
+  }
+  const planCollapsed=detail.querySelector(".goal-section-plan")?.classList.contains("is-collapsed")!==false;
+  const moneyCollapsed=detail.querySelector(".goal-section-money")?.classList.contains("is-collapsed")!==false;
+  const correctCollapsed=detail.querySelector(".goal-correct-expand")?.classList.contains("is-collapsed")!==false;
+  const centerGroup=planCollapsed&&moneyCollapsed&&correctCollapsed;
+  scroll.classList.toggle("is-content-group-centered",centerGroup);
+  if(!centerGroup)scroll.scrollTop=Math.max(0,scroll.scrollTop);
+}
+function remountJourneyAdaptiveDrawer(){
+  if(journeyAdaptiveMode()!=="landscape")return;
+  if(document.body.classList.contains("journey-active-v313")&&typeof renderLoans==="function"){
+    renderLoans();
+  }
+}
+window.FreedomJourneyAdaptive={
+  mode:journeyAdaptiveMode,
+  sync:syncFreedomJourneyAdaptiveLayout,
+  selection:()=>freedomJourneyAdaptive.selection,
+  setSelection:setJourneyAdaptiveSelection,
+  remountDrawer:remountJourneyAdaptiveDrawer,
+  captureDraft:captureJourneyCardDraft,
+  closeDrawer:closeJourneyAdaptiveDrawer,
+  drafts:()=>JSON.parse(JSON.stringify(freedomJourneyAdaptive.drafts))
+};
+(function bindJourneyAdaptiveDrawerCloseOnce(){
+  const drawerClose=byId("journeyAdaptiveDrawerClose");
+  if(!drawerClose||drawerClose.dataset.bound)return;
+  drawerClose.dataset.bound="1";
+  const onClose=e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    closeJourneyAdaptiveDrawer();
+  };
+  drawerClose.addEventListener("click",onClose);
+  drawerClose.addEventListener("pointerup",onClose);
+})();
+
 const loanPlanSectionOpen={};
 const loanMoneySectionOpen={};
 function journeyHasPlanningConfigured(loan){
@@ -10175,7 +10887,7 @@ function getLoanLivePlanningValues(i){
   let payment=Math.max(0,Number(loan.payment)||0);
   let freedomDate=loan.freedomDate||null;
   let payoffMode=loan.payoffMode==="date"?"date":"monthly";
-  const card=document.querySelector(`#loanList .loan-card[data-loan-index="${i}"]`);
+  const card=journeyCardRootFor(i)||document.querySelector(`#loanList .loan-card[data-loan-index="${i}"]`);
   if(card){
     const paymentEl=card.querySelector(`input[data-loan="${i}"][data-field="payment"]`);
     if(paymentEl)payment=Math.max(0,Number(paymentEl.value)||0);
@@ -10209,7 +10921,7 @@ function journeyPlanSummaryHtml(loan,live){
   return`<div class="goal-section-summary-line">${esc(`${euro0(payment)}/month · ${freedomLabel}`)}</div>`;
 }
 function refreshLoanPlanSummary(i,card){
-  card=card||document.querySelector(`#loanList .loan-card[data-loan-index="${i}"]`);
+  card=card||journeyCardRootFor(i)||document.querySelector(`#loanList .loan-card[data-loan-index="${i}"]`);
   if(!card)return;
   const sum=card.querySelector(`[data-loan-plan-summary="${i}"]`);
   if(!sum)return;
@@ -10237,15 +10949,18 @@ function journeyMoneySectionHtml(i,loan){
   const open=isLoanMoneySectionOpen(i);
   return`<div class="goal-section goal-section-money${open?"":" is-collapsed"}" data-loan-section-money="${i}"><button class="goal-section-head" type="button" data-loan-money-section="${i}" aria-expanded="${open?"true":"false"}"><div class="goal-section-head-main"><div class="goal-section-title">Money movements</div><div class="goal-section-summary"><div class="goal-section-summary-line">Add repayment</div></div></div>${goalSectionChevronHtml()}</button><div class="goal-section-body card-body-wrap${open?"":" is-collapsed"}"><div class="journey-card-body">${journeyMoneyFieldsHtml(i,loan)}</div></div></div>`;
 }
-function buildLoanExpandedBody(i,loan){
+function journeyCardFooterHtml(i,loan){
+  const completedCelebrated=(Number(loan.current)||0)<=0&&!!loan.completionExperienced;
+  const archiveLabel=completedCelebrated?"Archive":"Archive journey";
+  return`<div class="journey-card-footer"><button class="mini-btn danger" data-archive-loan="${i}" type="button">${archiveLabel}</button><button class="mini-btn delete" data-delete-loan="${i}" type="button">Delete</button><button class="save-btn" data-save-loan="${i}" type="button">Save</button></div>`;
+}
+function buildLoanExpandedBody(i,loan,{includeFooter=true}={}){
   const returned=loanReturned(loan);
   const pct=loanReturnedPct(loan);
   const starting=Math.max(0,Number(loan.starting)||0);
   const statusHtml=`<div class="journey-status"><div class="loan-summary loan-summary-returned-pair"><div class="loan-stat"><small>Money returned</small><strong class="journey-returned-value" data-returned-for="${i}">${euro2(returned)} · ${pct.toFixed(1)}%</strong></div><div class="loan-stat"><small>Original loan amount</small><strong class="journey-starting-value" data-starting-for="${i}">${euro2(starting)}</strong></div></div></div>`;
-  const completedCelebrated=(Number(loan.current)||0)<=0&&!!loan.completionExperienced;
-  const archiveLabel=completedCelebrated?"Archive":"Archive journey";
-  const footerHtml=`<div class="journey-card-footer"><button class="mini-btn danger" data-archive-loan="${i}" type="button">${archiveLabel}</button><button class="mini-btn delete" data-delete-loan="${i}" type="button">Delete</button><button class="save-btn" data-save-loan="${i}" type="button">Save</button></div>`;
-  return`${statusHtml}${journeyPlanSectionHtml(i,loan)}${journeyMoneySectionHtml(i,loan)}${footerHtml}`;
+  const footerHtml=journeyCardFooterHtml(i,loan);
+  return`${statusHtml}${journeyPlanSectionHtml(i,loan)}${journeyMoneySectionHtml(i,loan)}${includeFooter?footerHtml:""}`;
 }
 
 function wrapCardBody(html,collapsed){return `<div class="card-body-wrap${collapsed?" is-collapsed":""}"><div class="journey-card-body">${html}</div></div>`;}
@@ -10917,6 +11632,10 @@ function markGoalMeaningfulProgress(key){
 }
 
 function page(id){
+  if(id!=="journey"&&freedomJourneyAdaptive.selection!=null){
+    captureJourneyCardDraft(freedomJourneyAdaptive.selection,journeyCardRootFor(freedomJourneyAdaptive.selection));
+    setJourneyAdaptiveSelection(null);
+  }
   if(window.FreedomCompanionJourneyRepayment&&typeof window.FreedomCompanionJourneyRepayment.onPageChange==="function"){
     window.FreedomCompanionJourneyRepayment.onPageChange(id);
   }
@@ -12379,23 +13098,34 @@ function presentJourneyRepaymentEffects(result){
 }
 function renderLoans(){
   const list=byId("loanList");
+  const adaptiveMode=journeyAdaptiveMode();
+  const landscapeGrid=adaptiveMode==="landscape";
   list.innerHTML="";
   if(!state.loans.length){
     list.innerHTML='<p class="freedom-list-empty">Your journeys will appear here once you add one.</p>';
   }
   state.loans.forEach((loan,i)=>{
     if(loan.collapsed===undefined)loan.collapsed=true;
+    const displayCollapsed=landscapeGrid||loan.collapsed;
     const returned=loanReturned(loan);
     const pct=loanReturnedPct(loan);
-    const titleHtml=loan.collapsed
+    const titleHtml=displayCollapsed
       ? `<div class="loan-title">${esc(loan.name)}</div>`
       : `<input class="loan-title-input" data-loan="${i}" data-field="name" type="text" value="${esc(loan.name)}" aria-label="Journey name">`;
     const card=document.createElement("article");
-    card.className="card loan-card"+(loan.collapsed?" is-collapsed":"")+(loan.current<=0?" completed":"")+(isMeaningfulProgressDormant(loan.lastMeaningfulProgressAt)?" is-dormant":"");
+    card.className="card loan-card"
+      +(displayCollapsed?" is-collapsed":"")
+      +(loan.current<=0?" completed":"")
+      +(isMeaningfulProgressDormant(loan.lastMeaningfulProgressAt)?" is-dormant":"")
+      +(landscapeGrid&&freedomJourneyAdaptive.selection===i?" freedom-adaptive-selected":"");
     card.dataset.loanIndex=String(i);
     card.dataset.recordId=ensureLoanRecordId(loan);
-    card.innerHTML=`<div class="journey-card-head" data-toggle-loan="${i}"><div class="journey-head-main">${titleHtml}<div class="loan-amount" data-loan-amount-for="${i}">${euro2(loan.current)}</div>${loanCorrectBalanceFieldsHtml(i,loanCorrectBalanceInputId(i),!!loanCorrectBalanceOpen[i])}</div><div class="pill ${loan.current<=0?"complete":""}">${loan.current<=0?"Complete ✓":pct.toFixed(1)+"% returned"}</div><button class="journey-chevron" type="button" aria-label="Toggle ${esc(loan.name)}"><svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg></button></div><div class="progress"><span data-progress-key="loan-${i}" style="width:${pct}%"></span></div>${wrapCardBody(buildLoanExpandedBody(i,loan),loan.collapsed)}`;
+    const bodyCollapsed=landscapeGrid?true:loan.collapsed;
+    card.innerHTML=`<div class="journey-card-head" data-toggle-loan="${i}"><div class="journey-head-main">${titleHtml}<div class="loan-amount" data-loan-amount-for="${i}">${euro2(loan.current)}</div>${loanCorrectBalanceFieldsHtml(i,loanCorrectBalanceInputId(i),!!loanCorrectBalanceOpen[i])}</div><div class="pill ${loan.current<=0?"complete":""}">${loan.current<=0?"Complete ✓":pct.toFixed(1)+"% returned"}</div><button class="journey-chevron" type="button" aria-label="Toggle ${esc(loan.name)}"><svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg></button></div><div class="progress"><span data-progress-key="loan-${i}" style="width:${pct}%"></span></div>${wrapCardBody(buildLoanExpandedBody(i,loan),bodyCollapsed)}`;
     freedomMotion.decorateNewCard(card,"journey",i);list.appendChild(card);
+    if(!landscapeGrid&&freedomJourneyAdaptive.drafts[i]&&!loan.collapsed){
+      applyJourneyCardDraft(i,card);
+    }
   });
   const skipToggle=el=>el.closest("input,button[data-archive-loan],button[data-delete-loan],button[data-save-loan],button[data-add-repayment],button[data-loan-mode],button[data-loan-correct-balance-toggle],button[data-loan-correct-balance-save],button[data-loan-plan-section],button[data-loan-money-section],.save-btn,.journey-mode-btn,.goal-correct-btn,.goal-correct-save,.goal-section-head");
   function toggleLoanSection(i,kind){
@@ -12405,7 +13135,8 @@ function renderLoans(){
     const next=!currently;
     openMap[i]=next;
     const sel=isPlan?`[data-loan-section-plan="${i}"]`:`[data-loan-section-money="${i}"]`;
-    const section=list.querySelector(sel);
+    const cardRoot=journeyCardRootFor(i)||list;
+    const section=cardRoot.querySelector(sel);
     if(!section){renderLoans();return}
     section.classList.toggle("is-collapsed",!next);
     const wrap=section.querySelector(".goal-section-body");
@@ -12421,8 +13152,19 @@ function renderLoans(){
     }else if(isPlan){
       refreshLoanPlanSummary(i,section.closest(".loan-card"));
     }
+    syncJourneyDrawerVerticalLayout();
   }
   function toggleLoanCollapsed(i,head){
+    if(journeyAdaptiveMode()==="landscape"){
+      if(freedomJourneyAdaptive.selection===i){
+        closeJourneyAdaptiveDrawer();
+        return;
+      }
+      captureJourneyCardDraft(i,journeyCardRootFor(i));
+      setJourneyAdaptiveSelection(i);
+      renderLoans();
+      return;
+    }
     head=head||list.querySelector(`[data-toggle-loan="${i}"]`);
     if(!head||!state.loans[i])return;
     const wasCollapsed=state.loans[i].collapsed;
@@ -12445,7 +13187,18 @@ function renderLoans(){
   }
   list.querySelectorAll("[data-toggle-loan]").forEach(head=>head.addEventListener("click",e=>{
     if(journeyDragJustEnded||skipToggle(e.target))return;
-    toggleLoanCollapsed(Number(head.dataset.toggleLoan),head);
+    const i=Number(head.dataset.toggleLoan);
+    if(journeyAdaptiveMode()==="landscape"){
+      if(freedomJourneyAdaptive.selection===i){
+        closeJourneyAdaptiveDrawer();
+        return;
+      }
+      captureJourneyCardDraft(freedomJourneyAdaptive.selection,journeyCardRootFor(freedomJourneyAdaptive.selection));
+      setJourneyAdaptiveSelection(i);
+      renderLoans();
+      return;
+    }
+    toggleLoanCollapsed(i,head);
   }));
   function applyLoanField(i,field,value){
     const loan=state.loans[i];
@@ -12464,11 +13217,8 @@ function renderLoans(){
     }
     return true;
   }
-  function refreshLoanDerived(i){
-    const loan=state.loans[i];
-    if(!loan)return;
-    const card=list.querySelector(`.loan-card[data-loan-index="${i}"]`);
-    if(!card)return;
+  function paintLoanCardSummary(i,loan,card){
+    if(!card||!loan)return;
     const returned=loanReturned(loan);
     const pct=loanReturnedPct(loan);
     const returnedEl=card.querySelector(`[data-returned-for="${i}"]`);
@@ -12483,6 +13233,18 @@ function renderLoans(){
       else{pill.textContent=pct.toFixed(1)+"% returned";pill.classList.remove("complete");}
     }
     refreshLoanForecast(i,loan,card);
+  }
+  function refreshLoanDerived(i){
+    const loan=state.loans[i];
+    if(!loan)return;
+    const gridCard=list.querySelector(`.loan-card[data-loan-index="${i}"]`);
+    const drawerCard=byId("journeyAdaptiveDrawerBody")?.querySelector(`.loan-card[data-loan-index="${i}"]`);
+    if(gridCard)paintLoanCardSummary(i,loan,gridCard);
+    if(drawerCard&&drawerCard!==gridCard)paintLoanCardSummary(i,loan,drawerCard);
+    if(!gridCard&&!drawerCard){
+      const card=journeyCardRootFor(i);
+      if(card)paintLoanCardSummary(i,loan,card);
+    }
   }
   function refreshLoanForecast(i,loan,card){
     loan=loan||state.loans[i];
@@ -12502,15 +13264,17 @@ function renderLoans(){
     refreshLoanPlanSummary(i,card);
     updateMonthlySummaryCards();
   }
-  list.querySelectorAll("[data-loan-plan-section]").forEach(btn=>btn.addEventListener("click",e=>{
+  function wireJourneyLoanRoot(root){
+    if(!root)return;
+    root.querySelectorAll("[data-loan-plan-section]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     toggleLoanSection(Number(btn.dataset.loanPlanSection),"plan");
   }));
-  list.querySelectorAll("[data-loan-money-section]").forEach(btn=>btn.addEventListener("click",e=>{
+    root.querySelectorAll("[data-loan-money-section]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     toggleLoanSection(Number(btn.dataset.loanMoneySection),"money");
   }));
-  list.querySelectorAll("input[data-loan]").forEach(input=>{
+    root.querySelectorAll("input[data-loan]").forEach(input=>{
     input.addEventListener("input",e=>{
       const i=Number(e.target.dataset.loan),field=e.target.dataset.field;
       /* Name / plan fields commit on Save only — live previews use DOM values. */
@@ -12518,7 +13282,7 @@ function renderLoans(){
       refreshLoanDerived(i);
     });
   });
-  list.querySelectorAll("[data-loan-mode]").forEach(btn=>btn.addEventListener("click",e=>{
+    root.querySelectorAll("[data-loan-mode]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const i=Number(btn.dataset.loanMode),mode=btn.dataset.mode;
     const loan=state.loans[i];
@@ -12529,7 +13293,7 @@ function renderLoans(){
     card.querySelectorAll("[data-mode-panel]").forEach(p=>{p.hidden=p.dataset.modePanel!==mode;});
     refreshLoanForecast(i,loan,card);
   }));
-  list.querySelectorAll("[data-loan-correct-balance-toggle]").forEach(btn=>btn.addEventListener("click",e=>{
+    root.querySelectorAll("[data-loan-correct-balance-toggle]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const i=Number(btn.dataset.loanCorrectBalanceToggle);
     const wrap=btn.closest(".goal-correct-wrap")?.querySelector(".goal-correct-expand");
@@ -12546,11 +13310,12 @@ function renderLoans(){
       }else if(inp){
         inp.value="";
       }
+      syncJourneyDrawerVerticalLayout();
       return;
     }
     renderLoans();
   }));
-  list.querySelectorAll("[data-loan-correct-balance-save]").forEach(btn=>btn.addEventListener("click",e=>{
+    root.querySelectorAll("[data-loan-correct-balance-save]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const i=Number(btn.dataset.loanCorrectBalanceSave);
     const loan=state.loans[i];
@@ -12567,14 +13332,14 @@ function renderLoans(){
     if(inp)inp.value="";
     persist();render();
   }));
-  list.querySelectorAll("[data-loan-repayment]").forEach(input=>{
+    root.querySelectorAll("[data-loan-repayment]").forEach(input=>{
     input.addEventListener("input",()=>{
       const i=Number(input.dataset.loanRepayment);
-      const msgEl=list.querySelector(`[data-loan-repayment-msg="${i}"]`);
+      const msgEl=root.querySelector(`[data-loan-repayment-msg="${i}"]`);
       if(msgEl){msgEl.textContent="";msgEl.hidden=true;}
     });
   });
-  list.querySelectorAll("[data-add-repayment]").forEach(btn=>btn.addEventListener("click",e=>{
+    root.querySelectorAll("[data-add-repayment]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const i=Number(btn.dataset.addRepayment);
     if(!state.loans[i])return;
@@ -12593,7 +13358,7 @@ function renderLoans(){
       journeyRepaymentBusy[i]=false;
     }
   }));
-  list.querySelectorAll("[data-save-loan]").forEach(btn=>btn.addEventListener("click",e=>{
+    root.querySelectorAll("[data-save-loan]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const i=Number(btn.dataset.saveLoan);
     const saveKey=freedomSaveFeedback.key("journey",i);
@@ -12601,7 +13366,7 @@ function renderLoans(){
     const loan=state.loans[i];
     if(!loan){freedomSaveFeedback.cancel(saveKey);return;}
     if(journeyRepaymentBusy[i]){freedomSaveFeedback.cancel(saveKey);return;}
-    const card=btn.closest(".loan-card");
+    const card=btn.closest(".loan-card")||journeyCardRootFor(i);
     const nameEl=card?.querySelector(`input[data-loan="${i}"][data-field="name"]`);
     const paymentEl=card?.querySelector(`input[data-loan="${i}"][data-field="payment"]`);
     const dateEl=card?.querySelector(`input[data-loan="${i}"][data-field="freedomDate"]`);
@@ -12660,16 +13425,20 @@ function renderLoans(){
       }else if(genuineRename&&window.FreedomRenameAck&&typeof window.FreedomRenameAck.tryPresent==="function"){
         window.FreedomRenameAck.tryPresent({kind:"journey",newName:renameNewName});
       }
-      const freshBtn=document.querySelector(`#loanList [data-save-loan="${i}"]`);
+      const freshRoot=journeyCardRootFor(i);
+      const freshBtn=freshRoot?.querySelector(`[data-save-loan="${i}"]`);
       freedomSaveFeedback.afterSuccess(saveKey,freshBtn,()=>{
         const live=state.loans[i];
-        if(live&&!live.collapsed)toggleLoanCollapsed(i);
+        if(!live)return;
+        clearJourneyCardDraft(i);
+        if(journeyAdaptiveMode()==="landscape")closeJourneyAdaptiveDrawer();
+        else if(!live.collapsed)toggleLoanCollapsed(i);
       });
     }finally{
       journeyRepaymentBusy[i]=false;
     }
   }));
-  list.querySelectorAll("[data-archive-loan]").forEach(btn=>btn.addEventListener("click",e=>{
+    root.querySelectorAll("[data-archive-loan]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const i=Number(e.currentTarget.dataset.archiveLoan),loan=state.loans[i];
     if(!loan)return;
@@ -12689,7 +13458,7 @@ function renderLoans(){
     const card=e.currentTarget.closest(".loan-card");
     freedomMotion.exitCard(card,()=>{state.archivedJourneys.unshift({...loan,archivedAt:new Date().toISOString()});state.loans.splice(i,1);persist();render();});
   }));
-  list.querySelectorAll("[data-delete-loan]").forEach(btn=>btn.addEventListener("click",e=>{
+    root.querySelectorAll("[data-delete-loan]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const i=Number(e.currentTarget.dataset.deleteLoan);
     const loan=state.loans[i];
@@ -12723,10 +13492,45 @@ function renderLoans(){
     if(!confirm(completed?"Delete this completed victory permanently?":"Delete this journey?"))return;
     doRemove();
   }));
+  }
+  wireJourneyLoanRoot(list);
+  const drawerBody=byId("journeyAdaptiveDrawerBody");
+  const drawerFoot=byId("journeyAdaptiveDrawerFooter");
+  const drawerEl=byId("journeyAdaptiveDrawer");
+  if(landscapeGrid&&freedomJourneyAdaptive.selection!=null&&drawerBody&&drawerEl&&state.loans[freedomJourneyAdaptive.selection]){
+    const i=freedomJourneyAdaptive.selection;
+    const loan=state.loans[i];
+    const pct=loanReturnedPct(loan);
+    drawerBody.innerHTML="";
+    const dCard=document.createElement("article");
+    dCard.className="loan-card freedom-adaptive-drawer-detail";
+    dCard.dataset.loanIndex=String(i);
+    dCard.innerHTML=`<div class="journey-card-head"><div class="journey-head-main"><input class="loan-title-input" data-loan="${i}" data-field="name" type="text" value="${esc(loan.name)}" aria-label="Journey name"><div class="freedom-adaptive-drawer-balance-row"><div class="loan-amount" data-loan-amount-for="${i}">${euro2(loan.current)}</div><div class="pill ${loan.current<=0?"complete":""}">${loan.current<=0?"Complete ✓":pct.toFixed(1)+"% returned"}</div></div>${loanCorrectBalanceFieldsHtml(i,loanCorrectBalanceInputId(i),!!loanCorrectBalanceOpen[i])}</div></div><div class="progress"><span data-progress-key="loan-${i}" style="width:${pct}%"></span></div>${wrapCardBody(buildLoanExpandedBody(i,loan,{includeFooter:false}),false)}`;
+    drawerBody.appendChild(dCard);
+    if(drawerFoot){
+      drawerFoot.innerHTML=`<article class="loan-card freedom-adaptive-drawer-footer-card" data-loan-index="${i}">${journeyCardFooterHtml(i,loan)}</article>`;
+      drawerFoot.hidden=false;
+    }
+    applyJourneyCardDraft(i,dCard);
+    drawerEl.hidden=false;
+    drawerEl.setAttribute("aria-hidden","false");
+    document.body.classList.add("freedom-journey-drawer-open");
+    wireJourneyLoanRoot(drawerBody);
+    if(drawerFoot)wireJourneyLoanRoot(drawerFoot);
+    syncJourneyDrawerVerticalLayout();
+  }else if(drawerBody){
+    byId("journeyAdaptiveDrawerBody")?.classList.remove("is-content-group-centered");
+    drawerBody.innerHTML="";
+    if(drawerFoot){drawerFoot.innerHTML="";drawerFoot.hidden=true;}
+    if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
+    document.body.classList.remove("freedom-journey-drawer-open");
+  }
   setupLoanReorder(list);
 }
 function setupLoanReorder(list){
-  if(!list||window.matchMedia("(min-width:821px)").matches)return;
+  if(!list)return;
+  const wide=window.FreedomViewportLayout?.isWideDevice?.();
+  if(!wide&&window.matchMedia("(min-width:821px)").matches)return;
   const HOLD_MS=500;
   const MOVE_CANCEL=12;
   let drag=null,timer=null;
@@ -15251,6 +16055,29 @@ function freedomBootNavPreview(open){
   /* Intentionally no visualViewport listener — keyboard height must not drive layout or Patricia. */
   if(window.freedomWallpapers&&typeof window.freedomWallpapers.boot==="function"){
     window.freedomWallpapers.boot();
+  }
+  if(window.FreedomJourneyAdaptive&&typeof window.FreedomJourneyAdaptive.sync==="function"){
+    const runJourneyAdaptiveSync=()=>{
+      window.FreedomJourneyAdaptive.sync();
+      if(document.body.classList.contains("journey-active-v313")&&typeof renderLoans==="function"){
+        renderLoans();
+      }
+    };
+    runJourneyAdaptiveSync();
+    wideMq.addEventListener("change",runJourneyAdaptiveSync);
+    window.addEventListener("orientationchange",runJourneyAdaptiveSync);
+    window.addEventListener("resize",runJourneyAdaptiveSync);
+    if(!document.body.dataset.journeyDrawerCloseBound){
+      document.body.dataset.journeyDrawerCloseBound="1";
+      const onJourneyDrawerCloseEvent=e=>{
+        if(!e.target.closest("#journeyAdaptiveDrawerClose"))return;
+        e.preventDefault();
+        e.stopPropagation();
+        window.FreedomJourneyAdaptive?.closeDrawer?.();
+      };
+      document.addEventListener("click",onJourneyDrawerCloseEvent,true);
+      document.addEventListener("touchend",onJourneyDrawerCloseEvent,{capture:true,passive:false});
+    }
   }
 })();
 

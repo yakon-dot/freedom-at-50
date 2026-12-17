@@ -60,8 +60,10 @@ function readIdentities(source) {
     false
   );
   assert.equal(/detail-sidebar|layout-sidebar/.test(index), false);
-  assert.equal(/grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/.test(index), false);
-  console.log("PASS: adaptive shell present; Home ungated; no grid/sidebar");
+  const phase04JourneyGrid=/body\.freedom-journey-adaptive-landscape #journey #loanList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/.test(index);
+  assert.equal(phase04JourneyGrid, true);
+  assert.equal(/freedom-goals-adaptive|goals-active-v314 #goals #goalsList[\s\S]{0,400}grid-template-columns:repeat\(2/.test(index), false);
+  console.log("PASS: adaptive shell present; Home ungated; Journey Phase 04 grid scoped");
 }
 
 /* Patricia multitasking guard. */

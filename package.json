@@ -22,7 +22,8 @@
     "test:adaptive-shell-phase1": "node scripts/test-adaptive-shell-phase1.mjs",
     "test:phase1-ipad-regressions": "node scripts/test-phase1-ipad-regressions.mjs",
     "test:demo-contextual-onboarding": "node scripts/test-demo-contextual-onboarding-priority.mjs",
-    "test:wallpapers-phase03": "node scripts/test-wallpapers-phase03.mjs"
+    "test:wallpapers-phase03": "node scripts/test-wallpapers-phase03.mjs",
+    "test:adaptive-layout-phase04": "node scripts/test-adaptive-layout-phase04.mjs"
   },
   "dependencies": {
     "@capacitor/browser": "^8.0.5",
