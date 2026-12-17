@@ -64,10 +64,13 @@ function readIdentities(source) {
   assert.equal(phase04JourneyGrid, true);
   const phase04GoalsGrid=/body\.freedom-goals-adaptive-landscape #goals #goalsList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/.test(index);
   const phase04PensionGrid=/body\.freedom-pension-adaptive-landscape #pension #pensionList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/.test(index);
+  const phase04OverviewGrid=/body\.freedom-overview-adaptive-landscape #overview \.overview-cards[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/.test(index);
   assert.equal(phase04GoalsGrid, true);
   assert.equal(phase04PensionGrid, true);
+  assert.equal(phase04OverviewGrid, true);
   assert.equal(/goals-active-v314 #goals #goalsList[\s\S]{0,400}grid-template-columns:repeat\(2/.test(index), false);
-  console.log("PASS: adaptive shell present; Home ungated; Journey/Goals/Pension Phase 04 grids scoped");
+  assert.equal(/overview-active-v300 #overview \.overview-cards[\s\S]{0,400}grid-template-columns:repeat\(2/.test(index), false);
+  console.log("PASS: adaptive shell present; Home ungated; Journey/Goals/Pension/Overview Phase 04 grids scoped");
 }
 
 /* Patricia multitasking guard. */

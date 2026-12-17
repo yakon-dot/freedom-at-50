@@ -27,6 +27,9 @@ assert.match(index, /captureJourneyCardDraft/);
 assert.match(index, /wireJourneyLoanRoot/);
 assert.match(index, /FreedomGoalsAdaptive/);
 assert.match(index, /FreedomPensionAdaptive/);
+assert.match(index, /FreedomOverviewAdaptive/);
+assert.match(index, /freedom-overview-adaptive-portrait/);
+assert.match(index, /freedom-overview-adaptive-landscape/);
 assert.match(index, /freedom-goals-adaptive-portrait/);
 assert.match(index, /freedom-pension-adaptive-portrait/);
 assert.match(index, /freedom-goals-adaptive-landscape/);
@@ -59,6 +62,15 @@ assert.match(
   index,
   /body\.freedom-pension-adaptive-portrait #pension \.freedom-adaptive-main[\s\S]*?width:65vw/
 );
+assert.match(
+  index,
+  /body\.freedom-overview-adaptive-portrait #overview \.freedom-adaptive-main[\s\S]*?width:65vw/
+);
+assert.match(
+  index,
+  /body\.freedom-overview-adaptive-landscape #overview \.overview-cards[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/
+);
+assert.equal(/overviewAdaptiveDrawer/.test(index), false);
 assert.match(
   index,
   /body\.freedom-goals-adaptive-landscape #goals #goalsList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/
@@ -172,6 +184,15 @@ const seedOnboarding = `() => {
 try {
   const iphone = await browser.newPage();
   await iphone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await iphone.goto(`http://127.0.0.1:${port}/index.html#overview`, { waitUntil: "networkidle0" });
+  const iphoneOverview = await iphone.evaluate(() => ({
+    adaptive: document.body.classList.contains("freedom-overview-adaptive"),
+    portrait: document.body.classList.contains("freedom-overview-adaptive-portrait")
+  }));
+  assert.equal(iphoneOverview.adaptive, false);
+  assert.equal(iphoneOverview.portrait, false);
+  console.log("PASS: iPhone Overview — no adaptive layout classes");
+
   await iphone.goto(`http://127.0.0.1:${port}/index.html#journey`, { waitUntil: "networkidle0" });
   const iphoneAdaptive = await iphone.evaluate(() => ({
     adaptive: document.body.classList.contains("freedom-journey-adaptive"),
@@ -614,6 +635,87 @@ try {
   assert.equal(pensionDrawer.sel, 0);
   assert.equal(pensionDrawer.save, true);
   console.log("PASS: iPad landscape — Pension grid + drawer Save");
+
+  const ipadOverviewP = await browser.newPage();
+  await ipadOverviewP.setViewport({ width: 1032, height: 1376, isMobile: true, hasTouch: true });
+  await ipadOverviewP.goto(`http://127.0.0.1:${port}/index.html#overview`, { waitUntil: "networkidle0" });
+  await ipadOverviewP.evaluate(seedOnboarding);
+  await ipadOverviewP.evaluate(simulateIosPortraitScreenMismatch);
+  await ipadOverviewP.evaluate(() => {
+    if (window.FreedomOverviewAdaptive) window.FreedomOverviewAdaptive.sync();
+    if (typeof page === "function") page("overview");
+  });
+  const overviewPortrait = await ipadOverviewP.evaluate(() => ({
+    mode: window.FreedomOverviewAdaptive?.mode?.(),
+    main: document.querySelector("#overview .freedom-adaptive-main")?.getBoundingClientRect().width,
+    vw: window.innerWidth,
+    gridCols: getComputedStyle(document.querySelector("#overview .overview-cards")).gridTemplateColumns
+  }));
+  assert.equal(overviewPortrait.mode, "portrait");
+  assert.ok(overviewPortrait.main > overviewPortrait.vw * 0.62 && overviewPortrait.main < overviewPortrait.vw * 0.68);
+  const overviewColsP = await ipadOverviewP.evaluate(() => {
+    const cards = [...document.querySelectorAll("#overview .overview-cards > .overview-card:not([hidden])")];
+    if (cards.length < 2) return { ok: cards.length >= 1, twoCol: false };
+    const [a, b] = cards.slice(0, 2).map((c) => c.getBoundingClientRect());
+    const sameRow = Math.abs(a.top - b.top) < 28;
+    const twoCol = sameRow && b.left > a.left + a.width * 0.35;
+    return { ok: !twoCol, twoCol };
+  });
+  assert.equal(overviewColsP.ok, true);
+  console.log("PASS: iPad portrait Overview — iOS mismatch single column ~65%");
+
+  const ipadOverviewL = await browser.newPage();
+  await ipadOverviewL.setViewport({ width: 1376, height: 1032, isMobile: true, hasTouch: true });
+  await ipadOverviewL.goto(`http://127.0.0.1:${port}/index.html#overview`, { waitUntil: "networkidle0" });
+  await ipadOverviewL.evaluate(seedOnboarding);
+  await ipadOverviewL.evaluate(alignScreenToViewport);
+  await ipadOverviewL.evaluate(() => {
+    if (typeof enterDemo === "function") enterDemo();
+    if (typeof page === "function") page("overview");
+    if (window.FreedomOverviewAdaptive) window.FreedomOverviewAdaptive.sync();
+  });
+  const overviewLandscape = await ipadOverviewL.evaluate(() => ({
+    mode: window.FreedomOverviewAdaptive?.mode?.(),
+    gridCols: getComputedStyle(document.querySelector("#overview .overview-cards")).gridTemplateColumns,
+    cards: document.querySelectorAll("#overview .overview-cards > .overview-card:not([hidden])").length,
+    drawer: !!document.querySelector("#overview .freedom-adaptive-drawer")
+  }));
+  assert.equal(overviewLandscape.mode, "landscape");
+  assert.match(overviewLandscape.gridCols, / /);
+  assert.ok(overviewLandscape.cards >= 2);
+  assert.equal(overviewLandscape.drawer, false);
+  const overviewColsL = await ipadOverviewL.evaluate(() => {
+    const cards = [...document.querySelectorAll("#overview .overview-cards > .overview-card:not([hidden])")];
+    if (cards.length < 2) return { twoCol: false };
+    const [a, b] = cards.slice(0, 2).map((c) => c.getBoundingClientRect());
+    const sameRow = Math.abs(a.top - b.top) < 28;
+    return { twoCol: sameRow && b.left > a.left + a.width * 0.35 };
+  });
+  assert.equal(overviewColsL.twoCol, true);
+  const overviewGridCenter = await ipadOverviewL.evaluate(() => {
+    const grid = document.querySelector("#overview .overview-cards");
+    const section = document.querySelector("#overview");
+    const rect = grid?.getBoundingClientRect();
+    const inner = section?.getBoundingClientRect();
+    const vw = window.innerWidth;
+    if (!rect || !inner || !vw) return { ok: false };
+    const leftOuter = rect.left;
+    const rightOuter = vw - rect.right;
+    const balancedViewport = Math.abs(leftOuter - rightOuter) <= 14;
+    const widthInSection = rect.width / inner.width;
+    const nearJourneyPane = Math.abs(widthInSection - 0.632) < 0.055;
+    return { ok: balancedViewport && nearJourneyPane, left: leftOuter, right: rightOuter, widthInSection };
+  });
+  assert.equal(overviewGridCenter.ok, true, `grid margins L=${overviewGridCenter.left} R=${overviewGridCenter.right}`);
+  await ipadOverviewL.evaluate(() => {
+    document.querySelector("#victoryCard[data-page-link]")?.click();
+  });
+  const afterVictoryTap = await ipadOverviewL.evaluate(() => ({
+    goalsActive: document.body.classList.contains("goals-active-v314"),
+    hash: location.hash
+  }));
+  assert.equal(afterVictoryTap.goalsActive, true);
+  console.log("PASS: iPad landscape Overview — 2-col grid, no drawer, card links preserved");
 } finally {
   await browser.close();
   server.close();
