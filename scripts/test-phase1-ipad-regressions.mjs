@@ -194,8 +194,8 @@ async function browserChecks() {
       assert.equal(notesLayout.headerHidden, true, "designed Notes must hide legacy header");
       assert.equal(notesLayout.actionsPointer, "auto");
       assert.match(notesLayout.btnTouch, /manipulation/);
-      /* Custom props may remain as min() text; geometry is the contract that matters. */
-      assert.match(notesLayout.paperBottom, /34dvh|px/);
+      /* Wide Notes: paper bottom follows approved WebP box (100vw × art) or legacy min(dvh). */
+      assert.match(notesLayout.paperBottom, /34dvh|px|100vw \*/);
       assert.ok(notesLayout.btnBottom != null && notesLayout.navTop != null, "missing Add/nav geometry");
       assert.ok(
         notesLayout.btnBottom < notesLayout.navTop - 4,

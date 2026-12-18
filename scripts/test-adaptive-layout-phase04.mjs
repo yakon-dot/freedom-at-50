@@ -28,6 +28,14 @@ assert.match(index, /wireJourneyLoanRoot/);
 assert.match(index, /FreedomGoalsAdaptive/);
 assert.match(index, /FreedomPensionAdaptive/);
 assert.match(index, /FreedomOverviewAdaptive/);
+assert.match(index, /FreedomNotesAdaptive/);
+assert.match(index, /freedom-notes-adaptive-portrait/);
+assert.match(index, /freedom-notes-adaptive-landscape/);
+assert.match(index, /notesAdaptiveDrawer/);
+assert.match(index, /freedomNotesAdaptive\.drafts/);
+assert.match(index, /captureNoteCardDraft/);
+assert.doesNotMatch(index, /notes-lettering-portrait\.svg/);
+assert.match(index, /notes-portrait\.webp/);
 assert.match(index, /freedom-overview-adaptive-portrait/);
 assert.match(index, /freedom-overview-adaptive-landscape/);
 assert.match(index, /freedom-goals-adaptive-portrait/);
@@ -78,6 +86,14 @@ assert.match(
 assert.match(
   index,
   /body\.freedom-pension-adaptive-landscape #pension #pensionList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/
+);
+assert.match(
+  index,
+  /body\.freedom-notes-adaptive-portrait #notes \.freedom-adaptive-main[\s\S]*?width:65vw/
+);
+assert.match(
+  index,
+  /body\.freedom-notes-adaptive-landscape #notes #notesList[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/
 );
 console.log("PASS: portrait 65% column, landscape 2-col grid, ~35% drawer");
 
@@ -716,9 +732,192 @@ try {
   }));
   assert.equal(afterVictoryTap.goalsActive, true);
   console.log("PASS: iPad landscape Overview — 2-col grid, no drawer, card links preserved");
+
+  const ipadNotesP = await browser.newPage();
+  await ipadNotesP.setViewport({ width: 1032, height: 1376, isMobile: true, hasTouch: true });
+  await ipadNotesP.goto(`http://127.0.0.1:${port}/index.html#notes`, { waitUntil: "networkidle0" });
+  await ipadNotesP.evaluate(seedOnboarding);
+  await ipadNotesP.evaluate(() => {
+    if (typeof enterDemo === "function") enterDemo();
+    if (typeof page === "function") page("notes");
+  });
+  await ipadNotesP.evaluate(simulateIosPortraitScreenMismatch);
+  await ipadNotesP.evaluate(() => {
+    if (window.FreedomNotesAdaptive) window.FreedomNotesAdaptive.sync();
+    if (typeof renderNotes === "function") renderNotes();
+  });
+  const notesPortrait = await ipadNotesP.evaluate(() => ({
+    mode: window.FreedomNotesAdaptive?.mode?.(),
+    main: document.querySelector("#notes .freedom-adaptive-main")?.getBoundingClientRect().width,
+    vw: window.innerWidth,
+    drawerHidden: document.getElementById("notesAdaptiveDrawer")?.hidden !== false,
+    wideWallpaper: /notes-portrait\.webp/.test(
+      getComputedStyle(document.body, "::before").backgroundImage
+    )
+  }));
+  assert.equal(notesPortrait.mode, "portrait");
+  assert.ok(notesPortrait.main > notesPortrait.vw * 0.62 && notesPortrait.main < notesPortrait.vw * 0.68);
+  assert.equal(notesPortrait.drawerHidden, true);
+  assert.equal(notesPortrait.wideWallpaper, true);
+  await ipadNotesP.evaluate(() => {
+    document.querySelector("#notesList .note-card [data-toggle-note]")?.click();
+  });
+  const notesInline = await ipadNotesP.evaluate(() => ({
+    collapsed: document.querySelector("#notesList .note-card")?.classList.contains("is-collapsed"),
+    bodyHidden: getComputedStyle(document.querySelector("#notesList .note-card .card-body-wrap")).display === "none"
+  }));
+  assert.equal(notesInline.collapsed, false);
+  assert.equal(notesInline.bodyHidden, false);
+  console.log("PASS: iPad portrait Notes — mismatch, ~65% column, inline expand, no drawer");
+
+  const ipadNotesL = await browser.newPage();
+  await ipadNotesL.setViewport({ width: 1376, height: 1032, isMobile: true, hasTouch: true });
+  await ipadNotesL.goto(`http://127.0.0.1:${port}/index.html#notes`, { waitUntil: "networkidle0" });
+  await ipadNotesL.evaluate(seedOnboarding);
+  await ipadNotesL.evaluate(alignScreenToViewport);
+  await ipadNotesL.evaluate(() => {
+    if (typeof enterDemo === "function") enterDemo();
+    if (typeof page === "function") page("notes");
+    if (typeof renderNotes === "function") renderNotes();
+  });
+  await ipadNotesL.evaluate(alignScreenToViewport);
+  const notesLandscape = await ipadNotesL.evaluate(() => ({
+    landscape: document.body.classList.contains("freedom-notes-adaptive-landscape"),
+    gridCols: getComputedStyle(document.getElementById("notesList")).gridTemplateColumns,
+    cards: document.querySelectorAll("#notesList .note-card").length
+  }));
+  assert.equal(notesLandscape.landscape, true);
+  assert.ok(notesLandscape.cards >= 1);
+  assert.match(notesLandscape.gridCols, / /);
+  const notesGridCenterClosed = await ipadNotesL.evaluate(() => {
+    const grid = document.getElementById("notesList");
+    const rect = grid?.getBoundingClientRect();
+    const vw = window.innerWidth;
+    if (!rect || !vw) return { ok: false };
+    const balanced = Math.abs(rect.left - (vw - rect.right)) <= 16;
+    const widthRatio = rect.width / vw;
+    return { ok: balanced && Math.abs(widthRatio - 0.632) < 0.06, left: rect.left, right: vw - rect.right };
+  });
+  assert.equal(notesGridCenterClosed.ok, true);
+  await ipadNotesL.evaluate(() => {
+    document.querySelector("#notesList [data-note-chevron]")?.click();
+  });
+  const notesDrawer = await ipadNotesL.evaluate(() => ({
+    sel: window.FreedomNotesAdaptive?.selection?.() ?? null,
+    drawerClass: document.body.classList.contains("freedom-notes-drawer-open"),
+    bodyWrap: getComputedStyle(document.querySelector("#notesList .note-card .card-body-wrap")).display
+  }));
+  assert.notEqual(notesDrawer.sel, null);
+  assert.equal(notesDrawer.drawerClass, true);
+  assert.equal(notesDrawer.bodyWrap, "none");
+  await ipadNotesL.evaluate(() => {
+    document.getElementById("notesAdaptiveDrawerClose")?.click();
+  });
+  console.log("PASS: iPad landscape Notes — 2-col grid + detail drawer");
+
+  const ipadNotesRotate = await browser.newPage();
+  await ipadNotesRotate.setViewport({ width: 1032, height: 1376, isMobile: true, hasTouch: true });
+  await ipadNotesRotate.goto(`http://127.0.0.1:${port}/index.html#notes`, { waitUntil: "networkidle0" });
+  await ipadNotesRotate.evaluate(seedOnboarding);
+  await ipadNotesRotate.evaluate(() => {
+    if (typeof enterDemo === "function") enterDemo();
+    if (typeof page === "function") page("notes");
+  });
+  await ipadNotesRotate.evaluate(simulateIosPortraitScreenMismatch);
+  await ipadNotesRotate.evaluate(() => {
+    if (window.FreedomNotesAdaptive) window.FreedomNotesAdaptive.sync();
+    if (typeof renderNotes === "function") renderNotes();
+  });
+  await ipadNotesRotate.evaluate(() => {
+    document.querySelector("#notesList .note-card [data-toggle-note]")?.click();
+  });
+  await ipadNotesRotate.evaluate(() => {
+    document.querySelector("#notesList .note-card [data-note-edit]")?.click();
+  });
+  await ipadNotesRotate.waitForSelector('#notesList .note-card [data-note-title]');
+  await ipadNotesRotate.evaluate(() => {
+    const root = document.querySelector("#notesList .note-card");
+    const title = root?.querySelector("[data-note-title]");
+    const id = title?.getAttribute("data-note-title");
+    if (title && id) {
+      title.value = "Rotation draft probe";
+      window.FreedomNotesAdaptive?.captureDraft?.(id, root);
+    }
+  });
+  await ipadNotesRotate.setViewport({ width: 1376, height: 1032, isMobile: true, hasTouch: true });
+  await ipadNotesRotate.evaluate(alignScreenToViewport);
+  await ipadNotesRotate.evaluate(() => {
+    if (window.FreedomNotesAdaptive) window.FreedomNotesAdaptive.sync();
+    if (typeof renderNotes === "function") renderNotes();
+  });
+  const notesAfterRotate = await ipadNotesRotate.evaluate(() => {
+    const drafts = window.FreedomNotesAdaptive?.drafts?.() ?? {};
+    const hit = Object.values(drafts).find((d) => d?.title === "Rotation draft probe");
+    return { mode: window.FreedomNotesAdaptive?.mode?.(), hasDraft: !!hit };
+  });
+  assert.equal(notesAfterRotate.mode, "landscape");
+  assert.equal(notesAfterRotate.hasDraft, true);
+  console.log("PASS: iPad Notes portrait→landscape rotation preserves in-memory drafts");
+
+  const ipadNotesLP = await browser.newPage();
+  await ipadNotesLP.setViewport({ width: 1376, height: 1032, isMobile: true, hasTouch: true });
+  await ipadNotesLP.goto(`http://127.0.0.1:${port}/index.html#notes`, { waitUntil: "networkidle0" });
+  await ipadNotesLP.evaluate(seedOnboarding);
+  await ipadNotesLP.evaluate(alignScreenToViewport);
+  await ipadNotesLP.evaluate(() => {
+    if (typeof enterDemo === "function") enterDemo();
+    if (typeof page === "function") page("notes");
+    if (window.FreedomNotesAdaptive) window.FreedomNotesAdaptive.sync();
+    if (typeof renderNotes === "function") renderNotes();
+  });
+  await ipadNotesLP.evaluate(() => {
+    document.querySelector("#notesList [data-note-chevron]")?.click();
+  });
+  await ipadNotesLP.waitForSelector("#notesAdaptiveDrawerBody [data-note-edit]");
+  await ipadNotesLP.evaluate(() => {
+    document.querySelector("#notesAdaptiveDrawerBody [data-note-edit]")?.click();
+  });
+  await ipadNotesLP.waitForSelector("#notesAdaptiveDrawerBody [data-note-title]");
+  const notesDraftBeforePortrait = await ipadNotesLP.evaluate(() => {
+    const root = document.querySelector("#notesAdaptiveDrawerBody .note-card");
+    const title = root?.querySelector("[data-note-title]");
+    const id = title?.getAttribute("data-note-title");
+    if (title && id) {
+      title.value = "Landscape portrait probe";
+      window.FreedomNotesAdaptive?.captureDraft?.(id, root);
+    }
+    const drafts = window.FreedomNotesAdaptive?.drafts?.() ?? {};
+    return Object.values(drafts).some((d) => d?.title === "Landscape portrait probe");
+  });
+  assert.equal(notesDraftBeforePortrait, true);
+  await ipadNotesLP.setViewport({ width: 1032, height: 1376, isMobile: true, hasTouch: true });
+  await ipadNotesLP.evaluate(simulateIosPortraitScreenMismatch);
+  await ipadNotesLP.evaluate(() => {
+    if (window.FreedomNotesAdaptive) window.FreedomNotesAdaptive.sync();
+    if (typeof renderNotes === "function") renderNotes();
+  });
+  const notesLandscapeToPortrait = await ipadNotesLP.evaluate(() => {
+    const drafts = window.FreedomNotesAdaptive?.drafts?.() ?? {};
+    const entry = Object.entries(drafts).find(([, d]) => d?.title === "Landscape portrait probe");
+    const draftId = entry?.[0] ?? null;
+    const card = draftId
+      ? document.querySelector(`#notesList .note-card[data-note-id="${draftId}"]`)
+      : null;
+    const titleVal = card?.querySelector("[data-note-title]")?.value ?? null;
+    return {
+      mode: window.FreedomNotesAdaptive?.mode?.(),
+      hasDraft: !!entry,
+      expanded: card ? !card.classList.contains("is-collapsed") : false,
+      editing: card ? card.classList.contains("is-editing") : false,
+      titleVal
+    };
+  });
+  assert.equal(notesLandscapeToPortrait.mode, "portrait");
+  assert.equal(notesLandscapeToPortrait.hasDraft, true);
+  console.log("PASS: iPad Notes landscape→portrait rotation preserves in-memory drafts");
 } finally {
   await browser.close();
   server.close();
 }
 
-console.log("PASS: Phase 04 Journey/Goals/Pension adaptive layout");
+console.log("PASS: Phase 04 Journey/Goals/Pension/Notes adaptive layout");

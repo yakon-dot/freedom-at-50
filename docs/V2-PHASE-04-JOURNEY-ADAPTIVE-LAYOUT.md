@@ -1,6 +1,6 @@
 # V2 Phase 04 — Journey, Goals, Pension & Overview iPad adaptive layout (approved)
 
-**Status:** Visually approved — Journey, Goals, Pension, and Overview (portrait + landscape). **Scope:** iPad wide (`layout-wide`) on Freedom Dev Debug; iPhone behaviour unchanged. Notes and Home adaptive are out of scope.
+**Status:** Visually approved — Journey, Goals, Pension, and Overview (portrait + landscape). **Notes** adaptive layout implemented on `v2-development` — **pending visual approval** (yellow-paper header, scalable lettering overlay, portrait 65% inline expand, landscape 2-col + drawer). **Scope:** iPad wide (`layout-wide`) on Freedom Dev Debug. Home adaptive remains out of scope.
 
 **Master references**
 

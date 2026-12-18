@@ -2818,6 +2818,50 @@ body.freedom-wide-device.home183 .mobile183{
   body.freedom-wide-device.notes-active-v318::before{background-image:url("./assets/wallpapers/notes-landscape.webp")}
   body.freedom-wide-device.home183 .mobile183{background-image:url("./assets/wallpapers/home-landscape.webp")}
 }
+/* iPad Notes stack: paper-bottom for Add/list only. Wallpaper ::before above is locked. */
+body.freedom-wide-device.notes-active-v318{
+  --notes-art-w:2400;
+  --notes-paper-bottom:calc(100vw * (149 + 695) / var(--notes-art-w));
+  --notes-desc-top:calc(100vw * (149 + 262) / var(--notes-art-w));
+}
+@media (orientation:landscape){
+  body.freedom-wide-device.notes-active-v318{
+    --notes-art-w:3200;
+    --notes-paper-bottom:calc(100vw * (102 + 554) / var(--notes-art-w));
+  }
+}
+/* iPad supporting text — fixed bounding box; .notes-hero is an inert shell (desc positions itself). */
+body.freedom-wide-device.notes-active-v318 #notes .notes-hero{
+  left:0;right:auto;top:auto;width:0;height:0;margin:0;padding:0;
+  max-width:none;transform:none;overflow:visible;
+}
+body.freedom-wide-device.notes-active-v318 #notes .notes-hero-desc{
+  position:fixed;z-index:2;pointer-events:none;box-sizing:border-box;
+  left:29.95vw;width:38.09vw;top:calc(env(safe-area-inset-top,0px) + 15.14dvh - 3.83dvh);
+  margin:0;padding:0;max-width:none;transform:none;
+  overflow:visible;text-align:center;line-height:1.25;
+  font-size:clamp(22.8px,6.06vw,25.8px);
+  color:#272045;
+  font-family:"Caveat","Segoe Print","Bradley Hand",cursive;
+  font-weight:500;letter-spacing:.01em;
+}
+body.freedom-wide-device.notes-active-v318 #notes .notes-hero-desc br{display:none}
+body.freedom-wide-device.notes-active-v318 #notes .notes-hero-desc .notes-desc-line{
+  display:block;width:100%;white-space:nowrap;text-align:center;
+}
+@media (orientation:landscape){
+  body.freedom-wide-device.notes-active-v318 #notes .notes-hero-desc{
+    left:10.74vw;width:26.37vw;top:calc(env(safe-area-inset-top,0px) + 20.83dvh - 4.9dvh);
+  }
+}
+body.freedom-wide-device.notes-active-v318 #notes{
+  padding-top:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 72px);
+  min-height:calc(100dvh + 26vw);
+  padding-bottom:calc(210px + var(--safe-bottom));
+}
+body.freedom-wide-device.freedom-notes-adaptive-landscape #notes{
+  padding-top:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 54px);
+}
 
 .mobile183{display:none}
 @media screen{/* adaptive shell: designed UI at all widths */
@@ -4828,6 +4872,80 @@ body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-detail .pension
 body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-footer .pension-action-row{display:flex;gap:8px;flex-wrap:wrap;margin:0}
 body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-footer .pension-action-row .save-btn{margin-left:auto}
 
+
+
+/* ===== Phase 04 Notes adaptive layout (iPad wide; portrait inline, landscape drawer) ===== */
+body.freedom-notes-adaptive-portrait #notes .freedom-adaptive-main{
+  width:65vw;max-width:65vw;margin-inline:auto;box-sizing:border-box;
+}
+body.freedom-notes-adaptive-portrait #notes{
+  padding-left:0;padding-right:0;
+}
+body.freedom-notes-adaptive-portrait #notes .notes-actions{
+  position:fixed;left:auto;right:17.5vw;transform:none;width:auto;
+}
+body.freedom-notes-adaptive-portrait #notes #notesList{
+  width:100%;max-width:100%;margin-inline:0;display:grid;gap:12px;
+}
+body.freedom-notes-adaptive-portrait #notes #notesList > .note-card{
+  width:100%;max-width:100%;margin-inline:0;
+}
+body.freedom-notes-adaptive-portrait #notes #notesList > .note-card .card-body-wrap{display:block}
+body.freedom-notes-adaptive-portrait #notes #notesList > .note-card.is-collapsed .card-body-wrap{display:none}
+body.notes-active-v318.freedom-notes-adaptive-landscape.layout-wide .app{max-width:none;width:100%;margin:0}
+body.freedom-notes-adaptive-landscape #notes .freedom-adaptive-page{width:100%;max-width:none}
+body.freedom-notes-adaptive-landscape #notes{
+  width:100%;max-width:none;box-sizing:border-box;
+  padding-left:calc(env(safe-area-inset-left,0px) + clamp(8px,1.2vw,14px));
+  padding-right:calc(env(safe-area-inset-right,0px) + clamp(8px,1.2vw,14px));
+}
+body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open #notes{padding-right:0}
+body.freedom-notes-adaptive-landscape #notes .freedom-adaptive-main > .eyebrow{display:none}
+body.freedom-notes-adaptive-landscape #notes .freedom-adaptive-main{
+  box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+  width:100%;max-width:100%;margin-inline:0;
+  transition:width .22s ease,margin .22s ease;
+}
+body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open) #notes .freedom-adaptive-main{
+  width:100%;margin-inline:0;--notes-landscape-pane-width:63.2%;
+}
+body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open #notes .freedom-adaptive-main{
+  width:65vw;max-width:65vw;margin-left:0;margin-right:35vw;--notes-landscape-pane-width:79%;
+}
+body.freedom-notes-adaptive-landscape #notes .notes-actions{
+  position:fixed;z-index:3;top:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 14px);
+  left:auto;transform:none;margin:0;display:flex;justify-content:flex-end;align-items:center;
+  width:auto;pointer-events:auto;
+}
+body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open) #notes .notes-actions{
+  right:calc((100vw - 63.2vw) / 2 + 2 * clamp(8px,1.2vw,14px) + env(safe-area-inset-right,0px));
+}
+body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open #notes .notes-actions{
+  right:calc(35vw + (65vw - 65vw * 0.79) / 2);
+}
+body.freedom-notes-adaptive-landscape #notes #notesList{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,22px);align-content:start;justify-content:start;
+  width:var(--notes-landscape-pane-width,63.2%);max-width:100%;
+  margin-top:clamp(8px,1.2vh,14px);
+}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-card{margin:0;min-width:0}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-card .card-body-wrap{display:none!important}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-card .note-chevron{display:grid}
+body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open .freedom-adaptive-drawer{z-index:48}
+body.demo-mode-active.freedom-notes-adaptive-landscape.freedom-notes-drawer-open .demo183-wrap{
+  top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
+  left:auto;right:calc(35vw + clamp(18px,2.8vw,28px));
+  transform:none;z-index:22;max-width:min(38vw,280px);
+}
+body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .note-card{
+  background:transparent;box-shadow:none;border:none;padding:0;
+}
+body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .note-card-head{display:none}
+body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .card-body-wrap{display:block!important}
+body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .note-preview,
+body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .note-check-preview{display:none!important}
+
 /* ===== Phase 04 Overview adaptive layout (iPad wide only; no drawer) ===== */
 body.freedom-overview-adaptive-portrait #overview .freedom-adaptive-main{
   width:65vw;
@@ -4952,7 +5070,9 @@ body.freedom-overview-adaptive-landscape #overview .overview-cards > .overview-c
   body.freedom-pension-adaptive-landscape #pension .freedom-adaptive-main,
   body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card,
   body.freedom-overview-adaptive-landscape #overview .freedom-adaptive-main,
-  body.freedom-overview-adaptive-landscape #overview .overview-cards > .overview-card{transition:none}
+  body.freedom-overview-adaptive-landscape #overview .overview-cards > .overview-card,
+  body.freedom-notes-adaptive-landscape #notes .freedom-adaptive-main,
+  body.freedom-notes-adaptive-landscape #notes #notesList > .note-card{transition:none}
 }
 
 /* ===== Freedom mobile zoom + phone landscape fallback (Patricia) =====
@@ -6830,7 +6950,7 @@ body.pension-active-v315 #pension .pension-action-row .save-btn[data-save-pensio
 <section class="page" id="goals"><div class="freedom-adaptive-page"><div class="freedom-adaptive-main"><div class="eyebrow">Goals</div><div class="goals-hero"><h1>Something worth<br>moving towards.</h1><p>Built a little at a time.</p></div><div class="freedom-companion-msg-host is-page-response" id="freedomGoalsCompanionMsgHost" aria-live="polite" hidden></div>
 <div class="goals-actions"><article class="card monthly-summary-card" id="goalsMonthlySummary" aria-live="polite"><div class="monthly-summary-amount" id="goalsMonthlyAmount">€0/month</div><div class="monthly-summary-label">needed to keep your goals on track</div></article><button class="mini-btn gold" id="toggleAddGoal" type="button">＋ Add goal</button></div><article class="card add-journey-card add-goal-card" id="addGoalCard" hidden><div class="add-goal-head"><h2>Add a new goal</h2><button class="add-goal-close" id="closeAddGoal" type="button" aria-label="Close">×</button></div><p class="empty-note">Use this for savings pots, purchases, trips or anything else you want to build towards.</p><label for="newGoalName">Goal name</label><input id="newGoalName" type="text" placeholder="e.g. New Kitchen"><label for="newGoalCurrent">Starting balance</label><input id="newGoalCurrent" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"><div class="goal-target-setting"><span>Set a target</span><label class="goal-toggle"><input type="checkbox" id="newGoalHasTarget" aria-label="Set a target"><span class="goal-toggle-track"></span><span class="goal-toggle-thumb"></span></label></div><div class="add-goal-target-wrap" id="newGoalTargetWrap" hidden><label for="newGoalTarget">Target amount</label><input id="newGoalTarget" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><button class="save-btn" id="addGoal">Add Goal</button></article><div class="stack" id="goalsList"></div></div></div><aside class="freedom-adaptive-drawer" id="goalsAdaptiveDrawer" hidden aria-hidden="true"><div class="freedom-adaptive-drawer-head"><button class="freedom-adaptive-drawer-close" type="button" id="goalsAdaptiveDrawerClose" aria-label="Close goal details">×</button></div><div class="freedom-adaptive-drawer-scroll" id="goalsAdaptiveDrawerBody"></div><div class="freedom-adaptive-drawer-footer" id="goalsAdaptiveDrawerFooter" hidden></div></aside></section>
 <section class="page" id="pension"><div class="freedom-adaptive-page"><div class="freedom-adaptive-main"><div class="eyebrow">Pension</div><div class="pension-hero"><h1>Future freedom,<br>growing quietly.</h1><p>A little today, more freedom tomorrow.</p></div><details class="card pension-demo-intro" id="pensionDemoIntro"><summary class="pension-demo-total"><span>Combined pension value</span><strong id="pensionDemoCombinedValue">€0</strong></summary><p>Keep track of your pensions in one place, including those from previous jobs. Freedom estimates balances from your last statement plus monthly contributions, not investment growth, fees or market changes. Update the statement balance when a new statement arrives.</p></details><div class="freedom-companion-msg-host is-page-response" id="freedomPensionCompanionMsgHost" aria-live="polite" hidden></div><div class="pension-actions"><button class="mini-btn gold" id="toggleAddPension" type="button">＋ Add pension</button></div><article class="card add-journey-card add-pension-card" id="addPensionCard" hidden><div class="add-pension-head"><h2>Add a new pension</h2><button class="add-pension-close" id="closeAddPension" type="button" aria-label="Close">×</button></div><p class="empty-note">Track any pension pot: workplace, personal or from a previous employer.</p><label for="newPensionName">Pension name</label><input id="newPensionName" type="text" placeholder="e.g. Irish Life"><label for="newPensionValue">Current pension value</label><p class="pension-field-hint" id="newPensionValueHint">You can find this on your latest pension statement.</p><input id="newPensionValue" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00" aria-describedby="newPensionValueHint"><div class="editor-grid"><div><label for="newPensionPersonal">Your monthly contribution</label><input id="newPensionPersonal" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="newPensionEmployer">Employer contribution</label><input id="newPensionEmployer" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div></div><div class="pension-auto-setting"><div class="pension-auto-copy"><strong>Calculate contributions automatically</strong><p class="pension-estimate-note" id="newPensionAutoNote">Balance reflects your last entered statement value. Automatic contributions are off.</p></div><label class="pension-toggle"><input type="checkbox" id="newPensionAuto" aria-label="Calculate contributions automatically"><span class="pension-toggle-track"></span><span class="pension-toggle-thumb"></span></label></div><button class="save-btn" id="addPension">Add Pension</button></article><div class="stack" id="pensionList"></div></div></div><aside class="freedom-adaptive-drawer" id="pensionAdaptiveDrawer" hidden aria-hidden="true"><div class="freedom-adaptive-drawer-head"><button class="freedom-adaptive-drawer-close" type="button" id="pensionAdaptiveDrawerClose" aria-label="Close pension details">×</button></div><div class="freedom-adaptive-drawer-scroll" id="pensionAdaptiveDrawerBody"></div><div class="freedom-adaptive-drawer-footer" id="pensionAdaptiveDrawerFooter" hidden></div></aside></section>
-<section class="page" id="notes"><div class="notes-hero"><p class="notes-hero-desc">Payments, plans, goals and<br>journeys you don't want to forget.</p></div><div class="notes-actions"><button class="mini-btn" id="toggleAddNote" type="button">＋ Add note</button></div><article class="card note-card add-note-card is-editing" id="addNoteCard" data-color="yellow" hidden></article><div class="stack" id="notesList"></div></section>
+<section class="page" id="notes"><div class="freedom-adaptive-page"><div class="freedom-adaptive-main"><div class="notes-hero"><p class="notes-hero-desc"><span class="notes-desc-line">Payments, plans, goals and</span><br><span class="notes-desc-line">journeys you don't want to forget.</span></p></div><div class="notes-actions"><button class="mini-btn" id="toggleAddNote" type="button">＋ Add note</button></div><article class="card note-card add-note-card is-editing" id="addNoteCard" data-color="yellow" hidden></article><div class="stack" id="notesList"></div></div><aside class="freedom-adaptive-drawer" id="notesAdaptiveDrawer" hidden aria-hidden="true"><div class="freedom-adaptive-drawer-head"><button class="freedom-adaptive-drawer-close" type="button" id="notesAdaptiveDrawerClose" aria-label="Close note details">×</button></div><div class="freedom-adaptive-drawer-scroll freedom-adaptive-drawer-detail" id="notesAdaptiveDrawerBody"></div></aside></div></section>
 <section class="page" id="archive"><div class="archive-page"><header class="archive-hero"><h1 class="archive-title">Archive</h1><p class="archive-subtitle">Things that were part of your journey.<br>Kept here, not forgotten.</p></header><div class="archive-sections" id="archiveSections"></div><p class="archive-footer-note">Restored items will return to their original section.<br>Deleted items are removed permanently.</p></div></section>
 <section class="page" id="victories"><div class="victories-page"><div class="victories-confetti" aria-hidden="true"><span class="is-sparkle" style="left:18%;top:10%;background:#ffb078"></span><span class="is-diamond" style="left:34%;top:8%;background:#ff3f9b"></span><span class="is-confetti" style="left:52%;top:12%;background:#a855d8;transform:rotate(-28deg)"></span><span class="is-sparkle" style="left:66%;top:9%;background:#ff8a45"></span><span class="is-diamond" style="left:78%;top:14%;background:#d060c8"></span><span class="is-confetti" style="left:24%;top:16%;background:#ff4c97;transform:rotate(22deg)"></span><span class="is-sparkle" style="left:42%;top:18%;background:#efcbaa"></span><span class="is-diamond" style="left:58%;top:17%;background:#ffb078"></span><span class="is-confetti" style="left:72%;top:20%;background:#e889b4;transform:rotate(-16deg)"></span><span class="is-sparkle" style="left:12%;top:22%;background:#a855d8"></span><span class="is-diamond" style="left:86%;top:22%;background:#ff8a45"></span><span class="is-confetti" style="left:30%;top:28%;background:#ff3f9b;transform:rotate(12deg)"></span><span class="is-sparkle" style="left:48%;top:30%;background:#d060c8"></span><span class="is-diamond" style="left:64%;top:27%;background:#ff4c97"></span><span class="is-confetti" style="left:16%;top:34%;background:#ffb078;transform:rotate(-20deg)"></span><span class="is-sparkle" style="left:38%;top:36%;background:#ff8a45"></span><span class="is-diamond" style="left:55%;top:38%;background:#e889b4"></span><span class="is-confetti" style="left:70%;top:35%;background:#a855d8;transform:rotate(18deg)"></span><span class="is-sparkle" style="left:82%;top:40%;background:#ff3f9b"></span><span class="is-diamond" style="left:22%;top:42%;background:#efcbaa"></span><span class="is-confetti" style="left:44%;top:44%;background:#ff8a45;transform:rotate(-10deg)"></span><span class="is-sparkle" style="left:60%;top:46%;background:#d060c8"></span><span class="is-diamond" style="left:76%;top:48%;background:#ffb078"></span><span class="is-confetti" style="left:10%;top:48%;background:#ff4c97;transform:rotate(26deg)"></span><span class="is-sparkle" style="left:33%;top:50%;background:#a855d8"></span><span class="is-diamond" style="left:50%;top:52%;background:#e889b4"></span><span class="is-confetti" style="left:68%;top:51%;background:#ff3f9b;transform:rotate(-14deg)"></span><span class="is-sparkle" style="left:88%;top:50%;background:#ff8a45"></span></div><header class="victories-hero"><h1 class="victories-title">Victories<span class="victories-title-trophy" aria-hidden="true">🏆</span></h1><p class="victories-subtitle">The things you finished along the way.</p></header><div class="victories-sections" id="victoriesSections"></div></div></section>
 </main></div>
@@ -11675,6 +11795,161 @@ window.FreedomOverviewAdaptive={
   sync:syncFreedomOverviewAdaptiveLayout
 };
 
+/* Phase 04 Notes adaptive — mirrors Journey/Pension drawer; drafts in-memory only. */
+const freedomNotesAdaptive={selection:null,drafts:{},_lastMode:"phone",_portraitReopenId:null};
+function notesIsWideForAdaptive(){
+  const L=window.FreedomViewportLayout;
+  if(L&&typeof L.isWideDevice==="function"&&L.isWideDevice())return true;
+  const short=Math.min(window.innerWidth||0,window.innerHeight||0);
+  return short>599;
+}
+function notesAdaptiveMode(){
+  if(!notesIsWideForAdaptive())return"phone";
+  const L=window.FreedomViewportLayout;
+  const land=L&&typeof L.isAdaptiveLayoutLandscape==="function"
+    ?L.isAdaptiveLayoutLandscape()
+    :(window.innerWidth||0)>(window.innerHeight||0);
+  return land?"landscape":"portrait";
+}
+function noteCardRootFor(id){
+  const mode=notesAdaptiveMode();
+  if(mode==="landscape"&&freedomNotesAdaptive.selection===id){
+    const drawer=byId("notesAdaptiveDrawerBody");
+    const inDrawer=drawer?.querySelector(`.note-card[data-note-id="${id}"]`);
+    if(inDrawer)return inDrawer;
+  }
+  return document.querySelector(`#notesList .note-card[data-note-id="${id}"]`);
+}
+function captureNoteCardDraft(id,root){
+  if(root==null)root=noteCardRootFor(id);
+  const note=findNote(id);
+  if(!root||!note)return;
+  const titleEl=root.querySelector(`[data-note-title="${id}"]`);
+  const bodyEl=root.querySelector(`[data-note-body="${id}"]`);
+  const titleView=root.querySelector(".note-title");
+  const bodyView=root.querySelector(".note-body-text");
+  const checklist=[];
+  root.querySelectorAll(`[data-note-check-row="${id}"]`).forEach(row=>{
+    const idx=Number(row.getAttribute("data-check-index"));
+    const textEl=row.querySelector(".note-check-text");
+    const labelEl=row.querySelector(".note-check-label");
+    const text=textEl?textEl.value:(labelEl?labelEl.textContent:"");
+    checklist[idx]={text:text||"",checked:row.classList.contains("is-checked")};
+  });
+  const activeColor=root.querySelector(".note-color-btn.is-active");
+  const prior=freedomNotesAdaptive.drafts[id]||{};
+  freedomNotesAdaptive.drafts[id]={
+    title:titleEl?titleEl.value:(prior.title??(titleView?titleView.textContent:(note.title||""))),
+    body:bodyEl?bodyEl.value:(prior.body??(bodyView?bodyView.textContent:(note.body||""))),
+    editing:root.classList.contains("is-editing")||!!prior.editing,
+    color:activeColor?noteAccent(activeColor.getAttribute("data-color")):noteAccent(note.color),
+    checklist:checklist.length?checklist.map(x=>x||{text:"",checked:false}):undefined
+  };
+}
+function applyNoteCardDraft(id,root){
+  const draft=freedomNotesAdaptive.drafts[id];
+  const note=findNote(id);
+  if(!draft||!root||!note)return;
+  const titleEl=root.querySelector(`[data-note-title="${id}"]`);
+  if(titleEl&&draft.title!=null)titleEl.value=draft.title;
+  const bodyEl=root.querySelector(`[data-note-body="${id}"]`);
+  if(bodyEl&&draft.body!=null)bodyEl.value=draft.body;
+  if(draft.checklist&&note.checklist){
+    draft.checklist.forEach((item,idx)=>{
+      if(!item||!note.checklist[idx])return;
+      const row=root.querySelector(`[data-note-check-row="${id}"][data-check-index="${idx}"]`);
+      const textEl=row?.querySelector(".note-check-text");
+      if(textEl&&item.text!=null)textEl.value=item.text;
+    });
+  }
+}
+function noteAdaptiveCaptureRoot(id){
+  const drawerRoot=document.querySelector(`#notesAdaptiveDrawerBody .note-card[data-note-id="${id}"]`);
+  if(drawerRoot)return drawerRoot;
+  return noteCardRootFor(id);
+}
+function setNotesAdaptiveSelection(id){
+  if(freedomNotesAdaptive.selection!=null&&freedomNotesAdaptive.selection!==id){
+    captureNoteCardDraft(freedomNotesAdaptive.selection,noteAdaptiveCaptureRoot(freedomNotesAdaptive.selection));
+  }
+  freedomNotesAdaptive.selection=id==null?null:String(id);
+  document.body.classList.toggle("freedom-notes-drawer-open",freedomNotesAdaptive.selection!=null);
+  const drawer=byId("notesAdaptiveDrawer");
+  if(drawer){
+    const open=freedomNotesAdaptive.selection!=null;
+    drawer.hidden=!open;
+    drawer.setAttribute("aria-hidden",open?"false":"true");
+  }
+}
+function closeNotesAdaptiveDrawer(){
+  if(freedomNotesAdaptive.selection!=null){
+    captureNoteCardDraft(freedomNotesAdaptive.selection,noteAdaptiveCaptureRoot(freedomNotesAdaptive.selection));
+  }
+  setNotesAdaptiveSelection(null);
+  renderNotes();
+}
+function onFreedomNotesAdaptiveViewportChange(prevMode,nextMode){
+  if(prevMode===nextMode)return;
+  if(prevMode==="landscape"&&freedomNotesAdaptive.selection!=null){
+    const id=freedomNotesAdaptive.selection;
+    const reopenPortrait=nextMode==="portrait";
+    setNotesAdaptiveSelection(null);
+    if(reopenPortrait){
+      freedomNotesAdaptive._portraitReopenId=id;
+      const note=findNote(id);
+      const draft=freedomNotesAdaptive.drafts[id];
+      if(note){
+        note.collapsed=false;
+        if(draft&&draft.editing)note.editing=true;
+        else if(note.editing)freedomNotesAdaptive.drafts[id]=freedomNotesAdaptive.drafts[id]||{editing:true};
+      }
+    }
+  }else if(prevMode==="portrait"&&(nextMode==="landscape"||nextMode==="phone")){
+    ensureNotesArray();
+    state.notes.forEach(note=>{
+      if(!note||note.collapsed)return;
+      const root=document.querySelector(`#notesList .note-card[data-note-id="${note.id}"]`);
+      if(root)captureNoteCardDraft(note.id,root);
+      else if(note.editing)freedomNotesAdaptive.drafts[note.id]={...(freedomNotesAdaptive.drafts[note.id]||{}),editing:true};
+    });
+    setNotesAdaptiveSelection(null);
+  }
+  if(nextMode==="phone")setNotesAdaptiveSelection(null);
+  document.body.classList.toggle("freedom-notes-adaptive",nextMode!=="phone");
+  document.body.classList.toggle("freedom-notes-adaptive-portrait",nextMode==="portrait");
+  document.body.classList.toggle("freedom-notes-adaptive-landscape",nextMode==="landscape");
+}
+function syncFreedomNotesAdaptiveLayout(){
+  const mode=notesAdaptiveMode();
+  const prev=freedomNotesAdaptive._lastMode;
+  onFreedomNotesAdaptiveViewportChange(prev,mode);
+  freedomNotesAdaptive._lastMode=mode;
+  document.body.classList.toggle("freedom-notes-adaptive",mode!=="phone");
+  document.body.classList.toggle("freedom-notes-adaptive-portrait",mode==="portrait");
+  document.body.classList.toggle("freedom-notes-adaptive-landscape",mode==="landscape");
+  if(mode!=="landscape"&&freedomNotesAdaptive.selection!=null&&!document.body.classList.contains("notes-active-v318")){
+    setNotesAdaptiveSelection(null);
+  }
+}
+window.FreedomNotesAdaptive={
+  mode:notesAdaptiveMode,
+  sync:syncFreedomNotesAdaptiveLayout,
+  selection:()=>freedomNotesAdaptive.selection,
+  setSelection:setNotesAdaptiveSelection,
+  captureDraft:captureNoteCardDraft,
+  closeDrawer:closeNotesAdaptiveDrawer,
+  drafts:()=>JSON.parse(JSON.stringify(freedomNotesAdaptive.drafts))
+};
+(function bindNotesAdaptiveDrawerCloseOnce(){
+  const drawerClose=byId("notesAdaptiveDrawerClose");
+  if(!drawerClose||drawerClose.dataset.bound)return;
+  drawerClose.dataset.bound="1";
+  const onClose=e=>{e.preventDefault();e.stopPropagation();closeNotesAdaptiveDrawer();};
+  drawerClose.addEventListener("click",onClose);
+  drawerClose.addEventListener("pointerup",onClose);
+})();
+
+
 const loanPlanSectionOpen={};
 const loanMoneySectionOpen={};
 function journeyHasPlanningConfigured(loan){
@@ -15638,9 +15913,14 @@ function noteChecklistHtml(note,editing){
   }).join("");
   return`<div class="note-checklist" data-note-checklist="${esc(note.id)}">${rows}</div>${editing?`<button class="note-add-check" type="button" data-note-add-check="${esc(note.id)}">＋ Add checklist item</button>`:""}`;
 }
-function noteCardHtml(note){
-  const collapsed=note.collapsed!==false;
-  const editing=!!note.editing;
+function noteCardHtml(note,opts){
+  const landscapeGrid=!!opts?.landscapeGrid;
+  const drawerExpand=!!opts?.drawerExpand;
+  const storageCollapsed=drawerExpand?false:note.collapsed!==false;
+  const draftInlineEdit=!landscapeGrid&&!!freedomNotesAdaptive.drafts[note.id]?.editing;
+  const displayCollapsed=landscapeGrid||(storageCollapsed&&!draftInlineEdit);
+  const collapsed=displayCollapsed;
+  const editing=drawerExpand?!!note.editing||!!freedomNotesAdaptive.drafts[note.id]?.editing:!!note.editing;
   const title=noteDisplayTitle(note);
   const preview=notePreviewText(note);
   const checkPreview=collapsed?noteChecklistPreviewHtml(note):"";
@@ -15673,20 +15953,22 @@ function noteCardHtml(note){
           ${pinBtn}
           <button class="note-btn note-btn-danger" type="button" data-note-delete="${esc(note.id)}">Delete</button>
         </div>`;
-  return`<article class="card note-card${collapsed?" is-collapsed":""}${editing?" is-editing":""}" data-note-id="${esc(note.id)}" data-color="${color}">
+  const bodyCollapsed=landscapeGrid?true:storageCollapsed;
+  const selectedCls=landscapeGrid&&freedomNotesAdaptive.selection===note.id?" freedom-adaptive-selected":"";
+  return`<article class="card note-card${collapsed?" is-collapsed":""}${editing?" is-editing":""}${selectedCls}" data-note-id="${esc(note.id)}" data-color="${color}">
     <div class="note-card-head" data-toggle-note="${esc(note.id)}">
       <div class="note-title-row">
         ${pin}<div class="note-title">${esc(title)}</div>
         <div class="note-meta">
           <span class="note-date">${esc(date)}</span>
-          <button class="note-chevron" type="button" aria-label="Expand or collapse note"><svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg></button>
+          <button class="note-chevron" type="button" data-note-chevron="${esc(note.id)}" aria-label="Expand or collapse note"><svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg></button>
         </div>
       </div>
       ${preview?`<p class="note-preview">${esc(preview)}</p>`:""}
       ${checkPreview}
     </div>
-    <div class="card-body-wrap note-body-wrap${collapsed?" is-collapsed":""}">
-      <div class="journey-card-body note-body${collapsed?"":" freedom-body-reveal"}">
+    <div class="card-body-wrap note-body-wrap${bodyCollapsed?" is-collapsed":""}">
+      <div class="journey-card-body note-body${bodyCollapsed?"":" freedom-body-reveal"}">
         ${editBody}
       </div>
     </div>
@@ -15798,23 +16080,44 @@ function notesComposeFormBlockHeight(){
   const mb=parseFloat(getComputedStyle(form).marginBottom)||0;
   return Math.max(0,form.offsetHeight+mb);
 }
-function renderNotes(){
-  const list=byId("notesList");
+function wireNotesListInteractions(list){
   if(!list)return;
-  const nestedPreserve=notesScrollPreserveDepth>0;
-  const scrollPos=nestedPreserve?null:getNotesScrollPos();
-  ensureNotesArray();
-  const notes=sortedNotes();
-  if(!notes.length){
-    list.innerHTML="";
-    updateNotesCardFade();
-    if(scrollPos)restoreNotesScrollPos(scrollPos);
-    return;
-  }
-  list.innerHTML=notes.map(noteCardHtml).join("");
+  const skipToggle=el=>el.closest("input,textarea,button.note-check-box,button.note-check-remove,button.note-add-check,button.note-color-btn,button.note-btn,button.mini-btn,button.note-chevron");
+  list.querySelectorAll("[data-note-chevron]").forEach(btn=>btn.addEventListener("click",e=>{
+    e.stopPropagation();
+    const id=btn.getAttribute("data-note-chevron");
+    const note=findNote(id);
+    if(!note)return;
+    if(notesAdaptiveMode()==="landscape"){
+      if(freedomNotesAdaptive.selection===id){closeNotesAdaptiveDrawer();return;}
+      if(freedomNotesAdaptive.selection!=null){
+        captureNoteCardDraft(freedomNotesAdaptive.selection,noteCardRootFor(freedomNotesAdaptive.selection));
+      }
+      const draft=freedomNotesAdaptive.drafts[id];
+      if(draft&&draft.editing)note.editing=true;
+      setNotesAdaptiveSelection(id);
+      renderNotes();
+      return;
+    }
+    btn.closest("[data-toggle-note]")?.click();
+  }));
   list.querySelectorAll("[data-toggle-note]").forEach(head=>{
     head.addEventListener("click",e=>{
       if(e.target.closest("input,textarea,button.note-check-box,button.note-check-remove,button.note-add-check,button.note-color-btn,button.note-btn,button.mini-btn"))return;
+      if(notesAdaptiveMode()==="landscape"){
+        const id=head.getAttribute("data-toggle-note");
+        const note=findNote(id);
+        if(!note)return;
+        if(freedomNotesAdaptive.selection===id){closeNotesAdaptiveDrawer();return;}
+        if(freedomNotesAdaptive.selection!=null){
+          captureNoteCardDraft(freedomNotesAdaptive.selection,noteCardRootFor(freedomNotesAdaptive.selection));
+        }
+        const draft=freedomNotesAdaptive.drafts[id];
+        if(draft&&draft.editing)note.editing=true;
+        setNotesAdaptiveSelection(id);
+        renderNotes();
+        return;
+      }
       const id=head.getAttribute("data-toggle-note");
       const note=findNote(id);
       if(!note)return;
@@ -15840,14 +16143,32 @@ function renderNotes(){
     btn.addEventListener("click",e=>{
       e.stopPropagation();
       const id=btn.getAttribute("data-note-done-edit");
-      persistNoteField(id,n=>{n.editing=false;n.collapsed=false;});
+      const root=noteCardRootFor(id)||btn.closest(".note-card");
+      if(root){
+        const titleEl=root.querySelector(`[data-note-title="${id}"]`);
+        const bodyEl=root.querySelector(`[data-note-body="${id}"]`);
+        persistNoteField(id,n=>{
+          if(titleEl)n.title=titleEl.value;
+          if(bodyEl)n.body=bodyEl.value;
+          root.querySelectorAll(`[data-note-check-row="${id}"]`).forEach(row=>{
+            const idx=Number(row.getAttribute("data-check-index"));
+            const textEl=row.querySelector(".note-check-text");
+            if(!n.checklist[idx]||!textEl)return;
+            n.checklist[idx].text=textEl.value;
+          });
+          n.editing=false;
+        });
+      }else{
+        persistNoteField(id,n=>{n.editing=false;});
+      }
+      delete freedomNotesAdaptive.drafts[id];
+      if(notesAdaptiveMode()==="landscape"){closeNotesAdaptiveDrawer();return;}
       renderNotes();
     });
   });
   list.querySelectorAll("[data-note-title]").forEach(input=>{
     input.addEventListener("change",e=>{
       persistNoteField(e.currentTarget.getAttribute("data-note-title"),n=>{n.title=e.currentTarget.value;});
-      renderNotes();
     });
   });
   list.querySelectorAll("[data-note-body]").forEach(input=>{
@@ -15929,10 +16250,80 @@ function renderNotes(){
       if(!confirm(`Delete "${label}"?\n\nThis cannot be undone.`))return;
       ensureNotesArray();
       state.notes=state.notes.filter(n=>n.id!==id);
+      delete freedomNotesAdaptive.drafts[id];
+      if(freedomNotesAdaptive.selection===id)setNotesAdaptiveSelection(null);
       persist();
       renderNotes();
     });
   });
+}
+function renderNotes(){
+  const landscapeGrid=notesAdaptiveMode()==="landscape";
+  const list=byId("notesList");
+  if(!list)return;
+  const nestedPreserve=notesScrollPreserveDepth>0;
+  const scrollPos=landscapeGrid||nestedPreserve?null:getNotesScrollPos();
+  ensureNotesArray();
+  if(!landscapeGrid){
+    const reopenId=freedomNotesAdaptive._portraitReopenId;
+    if(reopenId){
+      const reopenNote=findNote(reopenId);
+      const reopenDraft=freedomNotesAdaptive.drafts[reopenId];
+      if(reopenNote){
+        reopenNote.collapsed=false;
+        if(reopenDraft&&reopenDraft.editing)reopenNote.editing=true;
+      }
+      freedomNotesAdaptive._portraitReopenId=null;
+    }
+    state.notes.forEach(note=>{
+      const draft=note&&freedomNotesAdaptive.drafts[note.id];
+      if(draft&&draft.editing){
+        note.collapsed=false;
+        note.editing=true;
+      }
+    });
+  }
+  const notes=sortedNotes();
+  if(!notes.length){
+    list.innerHTML="";
+    const drawerBody=byId("notesAdaptiveDrawerBody");
+    const drawerEl=byId("notesAdaptiveDrawer");
+    if(drawerBody)drawerBody.innerHTML="";
+    if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
+    document.body.classList.remove("freedom-notes-drawer-open");
+    updateNotesCardFade();
+    if(scrollPos)restoreNotesScrollPos(scrollPos);
+    return;
+  }
+  list.innerHTML=notes.map(n=>noteCardHtml(n,{landscapeGrid})).join("");
+  if(!landscapeGrid){
+    notes.forEach(note=>{
+      const draft=note&&freedomNotesAdaptive.drafts[note.id];
+      if(!draft)return;
+      const card=list.querySelector(`.note-card[data-note-id="${note.id}"]`);
+      if(card&&(!note.collapsed||draft.editing))applyNoteCardDraft(note.id,card);
+    });
+  }
+  wireNotesListInteractions(list);
+  const drawerBody=byId("notesAdaptiveDrawerBody");
+  const drawerEl=byId("notesAdaptiveDrawer");
+  const selNoteId=freedomNotesAdaptive.selection;
+  if(landscapeGrid&&selNoteId&&drawerBody&&drawerEl&&findNote(selNoteId)){
+    const selNote=findNote(selNoteId);
+    const draft=freedomNotesAdaptive.drafts[selNoteId];
+    if(draft&&draft.editing)selNote.editing=true;
+    drawerBody.innerHTML=noteCardHtml(selNote,{drawerExpand:true});
+    const dCard=drawerBody.querySelector(".note-card");
+    if(dCard)applyNoteCardDraft(selNoteId,dCard);
+    drawerEl.hidden=false;
+    drawerEl.setAttribute("aria-hidden","false");
+    document.body.classList.add("freedom-notes-drawer-open");
+    wireNotesListInteractions(drawerBody);
+  }else if(drawerBody){
+    drawerBody.innerHTML="";
+    if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
+    if(!landscapeGrid)document.body.classList.remove("freedom-notes-drawer-open");
+  }
   requestAnimationFrame(()=>{
     updateNotesCardFade();
     if(scrollPos)restoreNotesScrollPos(scrollPos);
@@ -17113,6 +17504,26 @@ function freedomBootNavPreview(open){
       };
       document.addEventListener("click",onPensionDrawerCloseEvent,true);
       document.addEventListener("touchend",onPensionDrawerCloseEvent,{capture:true,passive:false});
+    }
+  }
+  if(window.FreedomNotesAdaptive&&typeof window.FreedomNotesAdaptive.sync==="function"){
+    const runNotesAdaptiveSync=()=>{
+      window.FreedomNotesAdaptive.sync();
+      if(document.body.classList.contains("notes-active-v318")&&typeof renderNotes==="function")renderNotes();
+    };
+    runNotesAdaptiveSync();
+    wideMq.addEventListener("change",runNotesAdaptiveSync);
+    window.addEventListener("orientationchange",runNotesAdaptiveSync);
+    window.addEventListener("resize",runNotesAdaptiveSync);
+    if(!document.body.dataset.notesDrawerCloseBound){
+      document.body.dataset.notesDrawerCloseBound="1";
+      const onNotesDrawerCloseEvent=e=>{
+        if(!e.target.closest("#notesAdaptiveDrawerClose"))return;
+        e.preventDefault();e.stopPropagation();
+        window.FreedomNotesAdaptive?.closeDrawer?.();
+      };
+      document.addEventListener("click",onNotesDrawerCloseEvent,true);
+      document.addEventListener("touchend",onNotesDrawerCloseEvent,{capture:true,passive:false});
     }
   }
   if(window.FreedomOverviewAdaptive&&typeof window.FreedomOverviewAdaptive.sync==="function"){
