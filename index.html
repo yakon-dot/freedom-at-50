@@ -4019,7 +4019,11 @@ body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-her
   position:relative;
   width:100%;
   min-height:0;
-  padding:clamp(28px,5.5vh,44px) 0 clamp(12px,1.8vh,18px);
+  /* +3dvh top / −3dvh bottom: headline block drops; hero footprint unchanged so controls/cards stay put. */
+  padding-top:calc(clamp(28px,5.5vh,44px) + 3dvh);
+  padding-bottom:max(0px,calc(clamp(12px,1.8vh,18px) - 3dvh));
+  padding-left:0;
+  padding-right:0;
   text-align:center;
 }
 body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-hero h1{
@@ -4032,15 +4036,36 @@ body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-her
   line-height:1.06;
   letter-spacing:-.04em;
   color:#E5E0D8;
+  opacity:.75;
 }
 body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-hero p{
-  position:static;
+  position:relative;
+  z-index:0;
   top:auto;
   margin:clamp(6px,1vh,10px) auto 0;
   max-width:22rem;
   font-size:clamp(15px,1.85vw,17px);
   line-height:1.45;
   color:#B8B4AF;
+}
+body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-hero p::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:min(108%,20.5rem);
+  height:calc(100% + 1.25em);
+  pointer-events:none;
+  border-radius:42%;
+  background:radial-gradient(
+    ellipse 90% 76% at 50% 54%,
+    rgba(14,11,8,.24) 0%,
+    rgba(14,11,8,.16) 36%,
+    rgba(14,11,8,.07) 58%,
+    transparent 76%
+  );
 }
 body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-actions{
   width:100%;
@@ -4104,7 +4129,7 @@ body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .loan-tit
   line-height:1.2;
 }
 body.demo-mode-active.freedom-journey-adaptive-portrait #journey .journey-hero{
-  padding-top:clamp(36px,6vh,52px);
+  padding-top:calc(clamp(36px,6vh,52px) + 3dvh);
 }
 /* Reusable adaptive selected summary card (Journey peach; other tabs can set --freedom-selected-accent). */
 .freedom-adaptive-selected{
@@ -4160,6 +4185,7 @@ body.journey-active-v313.freedom-journey-adaptive-landscape #journey .journey-he
   line-height:1.06;
   letter-spacing:-.04em;
   color:#E5E0D8;
+  opacity:.75;
 }
 body.journey-active-v313.freedom-journey-adaptive-landscape #journey .journey-hero p{
   position:static;
@@ -4237,23 +4263,12 @@ body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card .progres
 body.demo-mode-active.freedom-journey-adaptive-landscape #journey .journey-hero{
   padding-top:clamp(40px,7vh,56px);
 }
-body.demo-mode-active.freedom-journey-adaptive-landscape.freedom-journey-drawer-open .demo183-wrap{
-  top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
-  left:auto;
-  right:calc(35vw + clamp(18px,2.8vw,28px));
-  transform:none;
-  z-index:22;
-  max-width:min(38vw,280px);
-}
 body.freedom-journey-adaptive-landscape #journey .monthly-summary-amount{
   color:#efcbaa;
 }
 body.freedom-journey-adaptive-landscape #journey .monthly-summary-label{
   color:rgba(236,232,224,.9);
   letter-spacing:.02em;
-}
-body.freedom-journey-adaptive-landscape.freedom-journey-drawer-open .freedom-adaptive-drawer{
-  z-index:48;
 }
 .freedom-adaptive-drawer{
   position:fixed;
@@ -4275,6 +4290,13 @@ body.freedom-journey-adaptive-landscape.freedom-journey-drawer-open .freedom-ada
   pointer-events:auto;
 }
 .freedom-adaptive-drawer[hidden]{display:none!important}
+/* Shared iPad landscape detail drawer: demo chrome hidden so header close stays tappable. */
+body.freedom-adaptive-landscape-drawer-open .demo183-wrap{
+  display:none!important;
+  pointer-events:none!important;
+  visibility:hidden!important;
+}
+body.freedom-adaptive-landscape-drawer-open .freedom-adaptive-drawer{z-index:48}
 .freedom-adaptive-drawer-head{
   grid-row:1;
   display:flex;
@@ -4547,31 +4569,56 @@ body.freedom-goals-adaptive-portrait #goals .freedom-adaptive-main{
   box-sizing:border-box;
 }
 body.freedom-goals-adaptive-portrait #goals .freedom-adaptive-main > .eyebrow{display:none}
+body.goals-active-v314.freedom-goals-adaptive-portrait #goals{
+  --goals-portrait-h1-top:12.8dvh;
+  --goals-portrait-sub-top:20.1dvh;
+  --goals-portrait-controls-top:35dvh;
+  --goals-portrait-card-top:40dvh;
+  --goals-portrait-control-row-h:33px;
+  padding-top:0;
+}
 body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-hero{
   --hero-text-top:auto;
   position:relative;
   width:100%;
   min-height:0;
-  padding:clamp(28px,5.5vh,44px) 0 clamp(12px,1.8vh,18px);
+  margin:0;
+  padding:var(--goals-portrait-h1-top) 0 0;
   text-align:center;
+  box-sizing:border-box;
 }
 body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-hero h1{
-  position:static;left:auto;right:auto;top:auto;
-  margin:0 auto;
+  position:static;
+  left:auto;right:auto;top:auto;
+  transform:none;
+  width:100%;
   max-width:11.5em;
+  margin:0 auto;
+  box-sizing:border-box;
+  text-align:center;
   font-size:clamp(34px,4.6vw,44px);
   font-weight:760;
   line-height:1.06;
   letter-spacing:-.04em;
   color:#E5E0D8;
+  opacity:.75;
 }
 body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-hero p{
-  position:static;top:auto;
-  margin:clamp(6px,1vh,10px) auto 0;
+  position:static;
+  top:auto;
+  transform:none;
+  width:100%;
   max-width:22rem;
+  margin:max(0px,calc(var(--goals-portrait-sub-top) - var(--goals-portrait-h1-top) - 2.12 * clamp(34px,4.6vw,44px))) auto 0;
+  box-sizing:border-box;
+  text-align:center;
   font-size:clamp(15px,1.85vw,17px);
   line-height:1.45;
   color:#B8B4AF;
+  opacity:1;
+}
+body.goals-active-v314.freedom-goals-adaptive-portrait #goals #freedomGoalsCompanionMsgHost[hidden]{
+  display:none!important;
 }
 body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-actions{
   width:100%;
@@ -4580,7 +4627,7 @@ body.goals-active-v314.freedom-goals-adaptive-portrait #goals .goals-actions{
   align-items:center;
   justify-content:flex-end;
   gap:clamp(10px,1.4vw,14px);
-  margin-top:clamp(12.5vh,13.5vh,14.5vh);
+  margin-top:max(0px,calc(var(--goals-portrait-controls-top) - var(--goals-portrait-sub-top) - 1.45 * clamp(15px,1.85vw,17px)));
   margin-bottom:clamp(10px,1.5vh,16px);
 }
 body.freedom-goals-adaptive-portrait #goals .monthly-summary-card{
@@ -4614,6 +4661,9 @@ body.freedom-goals-adaptive-portrait #goals #goalsList{
   width:100%;
   margin-top:clamp(18px,3.5vh,32px);
   gap:18px;
+}
+body.goals-active-v314.freedom-goals-adaptive-portrait #goals #goalsList{
+  margin-top:calc(var(--goals-portrait-card-top) - var(--goals-portrait-controls-top) - var(--goals-portrait-control-row-h));
 }
 body.freedom-goals-adaptive-portrait #goals #goalsList > .goal-card{width:100%;max-width:100%;margin-inline:0}
 body.freedom-goals-adaptive-portrait #goals #goalsList > .goal-card .card-body-wrap{display:block}
@@ -4652,10 +4702,12 @@ body.goals-active-v314.freedom-goals-adaptive-landscape #goals .goals-hero{
 body.goals-active-v314.freedom-goals-adaptive-landscape #goals .goals-hero h1{
   position:static;margin:0 auto;max-width:11.5em;
   font-size:clamp(34px,3.6vw,44px);font-weight:760;line-height:1.06;letter-spacing:-.04em;color:#E5E0D8;
+  opacity:.75;
 }
 body.goals-active-v314.freedom-goals-adaptive-landscape #goals .goals-hero p{
   position:static;margin:clamp(8px,1.2vh,12px) auto 0;max-width:22rem;
   font-size:clamp(15px,1.45vw,17px);line-height:1.5;color:#B8B4AF;
+  opacity:1;
 }
 body.goals-active-v314.freedom-goals-adaptive-landscape #goals .goals-actions{
   width:var(--goals-landscape-pane-width,88%);max-width:100%;
@@ -4727,15 +4779,6 @@ body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card:not(.is-col
 body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card.is-collapsed .journey-chevron{
   transform:none;
 }
-body.freedom-goals-adaptive-landscape.freedom-goals-drawer-open .freedom-adaptive-drawer{z-index:48}
-body.demo-mode-active.freedom-goals-adaptive-landscape.freedom-goals-drawer-open .demo183-wrap{
-  top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
-  left:auto;
-  right:calc(35vw + clamp(18px,2.8vw,28px));
-  transform:none;
-  z-index:22;
-  max-width:min(38vw,280px);
-}
 body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail .goal-card-head{
   display:flex;flex-direction:column;align-items:stretch;text-align:left;cursor:default;gap:clamp(8px,1.2vh,11px);padding:0 0 clamp(6px,.9vh,8px);pointer-events:none;
 }
@@ -4755,11 +4798,17 @@ body.freedom-pension-adaptive-portrait #pension .freedom-adaptive-main{
 body.freedom-pension-adaptive-portrait #pension .freedom-adaptive-main > .eyebrow{display:none}
 body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-hero{
   --hero-text-top:auto;position:relative;width:100%;min-height:0;
-  padding:clamp(28px,5.5vh,44px) 0 clamp(12px,1.8vh,18px);text-align:center;
+  /* +10dvh top / −10dvh bottom: headline block drops; hero footprint unchanged so total/cards stay put. */
+  padding-top:calc(clamp(28px,5.5vh,44px) + 10dvh);
+  padding-bottom:max(0px,calc(clamp(12px,1.8vh,18px) - 10dvh));
+  padding-left:0;
+  padding-right:0;
+  text-align:center;
 }
 body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-hero h1{
   position:static;margin:0 auto;max-width:11.5em;
   font-size:clamp(34px,4.6vw,44px);font-weight:760;line-height:1.06;letter-spacing:-.04em;color:#E5E0D8;
+  opacity:.75;
 }
 body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-hero p{
   position:static;margin:clamp(6px,1vh,10px) auto 0;max-width:22rem;
@@ -4767,6 +4816,28 @@ body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-her
 }
 body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-demo-intro{
   width:100%;margin:clamp(6px,1vh,10px) 0;
+}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-demo-total,
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-demo-total{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:0;
+}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-demo-total span,
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-demo-total span{
+  flex:1 1 auto;
+  min-width:0;
+  text-align:left;
+}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-demo-total strong,
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-demo-total strong{
+  flex:0 0 auto;
+}
+body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-demo-intro .pension-demo-total::after,
+body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-demo-intro .pension-demo-total::after{
+  flex:0 0 auto;
+  margin-left:12px;
 }
 body.pension-active-v315.freedom-pension-adaptive-portrait #pension .pension-actions{
   width:100%;display:flex;justify-content:flex-end;margin-top:clamp(10vh,10.5vh,11vh);margin-bottom:clamp(10px,1.5vh,16px);
@@ -4805,6 +4876,7 @@ body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-he
 body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-hero h1{
   position:static;margin:0 auto;max-width:11.5em;
   font-size:clamp(34px,3.6vw,44px);font-weight:760;line-height:1.06;letter-spacing:-.04em;color:#E5E0D8;
+  opacity:.75;
 }
 body.pension-active-v315.freedom-pension-adaptive-landscape #pension .pension-hero p{
   position:static;margin:clamp(8px,1.2vh,12px) auto 0;max-width:22rem;
@@ -4859,11 +4931,6 @@ body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card .j
 }
 body.freedom-pension-adaptive-landscape #pension #pensionList > .pension-card .journey-chevron{
   transform:none;
-}
-body.freedom-pension-adaptive-landscape.freedom-pension-drawer-open .freedom-adaptive-drawer{z-index:48}
-body.demo-mode-active.freedom-pension-adaptive-landscape.freedom-pension-drawer-open .demo183-wrap{
-  top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
-  left:auto;right:calc(35vw + clamp(18px,2.8vw,28px));transform:none;z-index:22;max-width:min(38vw,280px);
 }
 body.freedom-pension-adaptive-landscape .freedom-adaptive-drawer-detail .pension-card-head{
   display:flex;flex-direction:column;align-items:stretch;text-align:left;cursor:default;gap:clamp(8px,1.2vh,11px);padding:0 0 clamp(6px,.9vh,8px);pointer-events:none;
@@ -5042,12 +5109,6 @@ body.freedom-notes-adaptive-landscape #notes #addNoteCard .note-field textarea{
 }
 body.freedom-notes-adaptive-landscape #notes #addNoteCard .note-field textarea{
   min-height:clamp(120px,22vh,200px);
-}
-body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open .freedom-adaptive-drawer{z-index:48}
-body.demo-mode-active.freedom-notes-adaptive-landscape.freedom-notes-drawer-open .demo183-wrap{
-  top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
-  left:auto;right:calc(35vw + clamp(18px,2.8vw,28px));
-  transform:none;z-index:22;max-width:min(38vw,280px);
 }
 /* Notes landscape drawer — light stack (approved mock-up); structure matches Journey/Goals 35vw shell. */
 body.freedom-notes-adaptive-landscape #notesAdaptiveDrawer.freedom-adaptive-drawer{
@@ -11596,6 +11657,30 @@ function applyJourneyCardDraft(i,root){
 function clearJourneyCardDraft(i){
   delete freedomJourneyAdaptive.drafts[i];
 }
+function syncFreedomAdaptiveLandscapeDrawerHost(){
+  const landscape=
+    document.body.classList.contains("freedom-journey-adaptive-landscape")||
+    document.body.classList.contains("freedom-goals-adaptive-landscape")||
+    document.body.classList.contains("freedom-pension-adaptive-landscape")||
+    document.body.classList.contains("freedom-notes-adaptive-landscape");
+  const drawerOpen=
+    document.body.classList.contains("freedom-journey-drawer-open")||
+    document.body.classList.contains("freedom-goals-drawer-open")||
+    document.body.classList.contains("freedom-pension-drawer-open")||
+    document.body.classList.contains("freedom-notes-drawer-open");
+  const suppressDemo=landscape&&drawerOpen;
+  document.body.classList.toggle("freedom-adaptive-landscape-drawer-open",suppressDemo);
+  const wrap=byId("demo183Wrap");
+  if(wrap){
+    if(suppressDemo){
+      wrap.setAttribute("inert","");
+      wrap.setAttribute("aria-hidden","true");
+    }else{
+      wrap.removeAttribute("inert");
+      wrap.removeAttribute("aria-hidden");
+    }
+  }
+}
 function setJourneyAdaptiveSelection(i){
   if(freedomJourneyAdaptive.selection!=null&&freedomJourneyAdaptive.selection!==i){
     captureJourneyCardDraft(freedomJourneyAdaptive.selection,journeyCardRootFor(freedomJourneyAdaptive.selection));
@@ -11608,6 +11693,7 @@ function setJourneyAdaptiveSelection(i){
     drawer.hidden=!open;
     drawer.setAttribute("aria-hidden",open?"false":"true");
   }
+  syncFreedomAdaptiveLandscapeDrawerHost();
 }
 function closeJourneyAdaptiveDrawer(){
   if(freedomJourneyAdaptive.selection!=null){
@@ -11797,6 +11883,7 @@ function setGoalsAdaptiveSelection(key){
     drawer.hidden=!open;
     drawer.setAttribute("aria-hidden",open?"false":"true");
   }
+  syncFreedomAdaptiveLandscapeDrawerHost();
 }
 function closeGoalsAdaptiveDrawer(){
   if(freedomGoalsAdaptive.selection!=null){
@@ -11952,6 +12039,7 @@ function setPensionAdaptiveSelection(i){
     drawer.hidden=!open;
     drawer.setAttribute("aria-hidden",open?"false":"true");
   }
+  syncFreedomAdaptiveLandscapeDrawerHost();
 }
 function closePensionAdaptiveDrawer(){
   if(freedomPensionAdaptive.selection!=null){
@@ -12138,6 +12226,7 @@ function setNotesAdaptiveSelection(id){
     drawer.hidden=!open;
     drawer.setAttribute("aria-hidden",open?"false":"true");
   }
+  syncFreedomAdaptiveLandscapeDrawerHost();
 }
 function closeNotesAdaptiveDrawer(){
   if(freedomNotesAdaptive.selection!=null){
@@ -14301,6 +14390,7 @@ function renderGoals(){
       drawerEl.hidden=false;
       drawerEl.setAttribute("aria-hidden","false");
       document.body.classList.add("freedom-goals-drawer-open");
+      syncFreedomAdaptiveLandscapeDrawerHost();
       wireGoalsAdaptiveInteractions(drawerBody);
       if(drawerFoot)wireGoalsAdaptiveInteractions(drawerFoot);
       syncGoalsDrawerVerticalLayout();
@@ -14311,6 +14401,7 @@ function renderGoals(){
     if(drawerFoot){drawerFoot.innerHTML="";drawerFoot.hidden=true;}
     if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
     document.body.classList.remove("freedom-goals-drawer-open");
+    syncFreedomAdaptiveLandscapeDrawerHost();
   }
   setupGoalReorder(list);
   const overview=byId("overviewCustomGoals");
@@ -14969,6 +15060,7 @@ function renderLoans(){
     drawerEl.hidden=false;
     drawerEl.setAttribute("aria-hidden","false");
     document.body.classList.add("freedom-journey-drawer-open");
+    syncFreedomAdaptiveLandscapeDrawerHost();
     wireJourneyLoanRoot(drawerBody);
     if(drawerFoot)wireJourneyLoanRoot(drawerFoot);
     syncJourneyDrawerVerticalLayout();
@@ -14978,6 +15070,7 @@ function renderLoans(){
     if(drawerFoot){drawerFoot.innerHTML="";drawerFoot.hidden=true;}
     if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
     document.body.classList.remove("freedom-journey-drawer-open");
+    syncFreedomAdaptiveLandscapeDrawerHost();
   }
   setupLoanReorder(list);
 }
@@ -15685,6 +15778,7 @@ function renderPensions(){
       drawerEl.hidden=false;
       drawerEl.setAttribute("aria-hidden","false");
       document.body.classList.add("freedom-pension-drawer-open");
+      syncFreedomAdaptiveLandscapeDrawerHost();
       wirePensionAdaptiveInteractions(drawerBody);
       if(drawerFoot)wirePensionAdaptiveInteractions(drawerFoot);
     }
@@ -15693,6 +15787,7 @@ function renderPensions(){
     if(drawerFoot){drawerFoot.innerHTML="";drawerFoot.hidden=true;}
     if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
     document.body.classList.remove("freedom-pension-drawer-open");
+    syncFreedomAdaptiveLandscapeDrawerHost();
   }
   setupPensionReorder(list);
 }
@@ -16674,6 +16769,7 @@ function renderNotes(){
     if(drawerBody)drawerBody.innerHTML="";
     if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
     document.body.classList.remove("freedom-notes-drawer-open");
+    syncFreedomAdaptiveLandscapeDrawerHost();
     document.body.classList.remove("freedom-notes-landscape-placeholder");
     updateNotesCardFade();
     if(scrollPos)restoreNotesScrollPos(scrollPos);
@@ -16705,11 +16801,13 @@ function renderNotes(){
     drawerEl.hidden=false;
     drawerEl.setAttribute("aria-hidden","false");
     document.body.classList.add("freedom-notes-drawer-open");
+    syncFreedomAdaptiveLandscapeDrawerHost();
     wireNotesListInteractions(drawerBody);
   }else if(drawerBody){
     drawerBody.innerHTML="";
     if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
     document.body.classList.remove("freedom-notes-drawer-open");
+    syncFreedomAdaptiveLandscapeDrawerHost();
   }
   const runAfterNotesLayout=()=>{
     syncNotesLandscapeCreatePlaceholderHeight();

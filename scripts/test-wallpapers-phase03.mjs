@@ -95,8 +95,8 @@ console.log("PASS: iPhone wallpapers preserved except Pension; iPad without scri
 for (const name of WEBP_NAMES) {
   assert.match(sw, new RegExp(`\\./assets/wallpapers/${name.replace(".", "\\.")}`));
 }
-assert.match(sw, /freedom-wallpapers-v4/);
-console.log("PASS: service worker wallpaper cache v4");
+assert.match(sw, /freedom-wallpapers-v5/);
+console.log("PASS: service worker wallpaper cache v5");
 
 const prepare = spawnSync(process.execPath, ["scripts/prepare-capacitor-web.mjs"], {
   cwd: root,

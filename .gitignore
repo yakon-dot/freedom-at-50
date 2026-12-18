@@ -16,3 +16,14 @@ www/
 
 # Local Xcode DerivedData (simulator builds; never commit)
 ios/DerivedData*/
+.derivedData-ios/
+
+# Local visual/debug screenshots (simulator / compare runs)
+.compare-*.png
+.debug-*.png
+.inspect-*.png
+.sim-*.png
+.verify-*.png
+.visual-*.png
+.wkwebview-*.png
+.notes-drawer-*.png

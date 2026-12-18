@@ -20,7 +20,13 @@ assert.match(index, /journeyAdaptiveDrawer/);
 assert.match(index, /journeyAdaptiveDrawerFooter/);
 assert.match(index, /freedom-adaptive-selected/);
 assert.match(index, /rgba\(12,13,15/);
-assert.match(index, /freedom-journey-adaptive-landscape\.freedom-journey-drawer-open \.demo183-wrap/);
+assert.match(index, /function syncFreedomAdaptiveLandscapeDrawerHost/);
+assert.match(index, /freedom-adaptive-landscape-drawer-open \.demo183-wrap/);
+assert.match(index, /syncFreedomAdaptiveLandscapeDrawerHost\(\)/);
+assert.doesNotMatch(
+  index,
+  /freedom-journey-adaptive-landscape\.freedom-journey-drawer-open \.demo183-wrap[\s\S]*?right:calc\(35vw/
+);
 assert.match(index, /freedomJourneyAdaptive\.drafts/);
 assert.match(index, /drafts:\(\)=>JSON\.parse\(JSON\.stringify\(freedomJourneyAdaptive\.drafts\)\)/);
 assert.match(index, /captureJourneyCardDraft/);
@@ -128,7 +134,7 @@ assert.match(
 );
 assert.match(
   index,
-  /body\.goals-active-v314\.freedom-goals-adaptive-portrait #goals \.goals-actions[\s\S]*?margin-top:\s*clamp\(12\.5vh,13\.5vh,14\.5vh\)/
+  /body\.goals-active-v314\.freedom-goals-adaptive-portrait #goals \.goals-actions[\s\S]*?margin-top:max\(0px,calc\(var\(--goals-portrait-controls-top\) - var\(--goals-portrait-sub-top\)/
 );
 assert.match(
   index,
@@ -137,6 +143,22 @@ assert.match(
 assert.match(
   index,
   /body\.goals-active-v314\.freedom-goals-adaptive-landscape #goals \.goals-actions[\s\S]*?margin-top:\s*clamp\(7vh,8vh,9vh\)/
+);
+assert.match(
+  index,
+  /body\.goals-active-v314\.freedom-goals-adaptive-portrait #goals \.goals-hero p\{[^}]*color:#B8B4AF[^}]*opacity:1/
+);
+assert.match(
+  index,
+  /body\.goals-active-v314\.freedom-goals-adaptive-landscape #goals \.goals-hero p\{[^}]*color:#B8B4AF[^}]*opacity:1/
+);
+assert.doesNotMatch(
+  index,
+  /body\.goals-active-v314\.freedom-goals-adaptive-landscape #goals \.goals-hero p\{[^}]*font-weight:\s*500/
+);
+assert.doesNotMatch(
+  index,
+  /body\.goals-active-v314\.freedom-goals-adaptive-landscape #goals \.goals-hero p\{[^}]*text-shadow:/
 );
 assert.match(
   index,
@@ -166,6 +188,26 @@ assert.match(index, /data-pension-chevron/);
 assert.match(
   index,
   /body\.pension-active-v315\.freedom-pension-adaptive-portrait #pension \.pension-actions[\s\S]*?margin-top:\s*clamp\(10vh,10\.5vh,11vh\)/
+);
+assert.match(
+  index,
+  /body\.pension-active-v315\.freedom-pension-adaptive-portrait #pension \.pension-hero\{[^}]*padding-top:calc\(clamp\(28px,5\.5vh,44px\) \+ 10dvh\)/
+);
+assert.match(
+  index,
+  /body\.pension-active-v315\.freedom-pension-adaptive-portrait #pension \.pension-hero h1\{[^}]*opacity:\.75/
+);
+assert.match(
+  index,
+  /body\.pension-active-v315\.freedom-pension-adaptive-landscape #pension \.pension-hero h1\{[^}]*opacity:\.75/
+);
+assert.match(
+  index,
+  /body\.pension-active-v315\.freedom-pension-adaptive-portrait #pension \.pension-demo-total[\s\S]*?align-items:center/
+);
+assert.match(
+  index,
+  /body\.pension-active-v315\.freedom-pension-adaptive-landscape #pension \.pension-demo-intro \.pension-demo-total::after[\s\S]*?margin-left:12px/
 );
 console.log("PASS: portrait offsets, Goals charcoal controls, landscape chevrons + title weight");
 
@@ -399,6 +441,46 @@ try {
   }));
   assert.equal(pensionPortraitMode.mode, "portrait");
   assert.equal(pensionPortraitMode.landscape, false);
+  const pensionPortraitHero = await ipadP.evaluate(() => {
+    const h1 = document.querySelector("#pension .pension-hero h1");
+    const p = document.querySelector("#pension .pension-hero p");
+    const h1cs = getComputedStyle(h1);
+    const pcs = getComputedStyle(p);
+    return {
+      h1Position: h1cs.position,
+      pPosition: pcs.position,
+      h1Opacity: h1cs.opacity,
+      pColor: pcs.color
+    };
+  });
+  assert.equal(pensionPortraitHero.h1Position, "static");
+  assert.equal(pensionPortraitHero.pPosition, "static");
+  assert.equal(pensionPortraitHero.h1Opacity, "0.75");
+  assert.equal(pensionPortraitHero.pColor, "rgb(184, 180, 175)");
+  console.log("PASS: iPad Pension portrait — in-flow hero + headline/supporting styles");
+
+  const pensionTotalRowPortrait = await ipadP.evaluate(() => {
+    const row = document.querySelector("#pension .pension-demo-total");
+    const span = row?.querySelector("span");
+    const strong = row?.querySelector("strong");
+    if (!row || !span || !strong) return null;
+    const rr = row.getBoundingClientRect();
+    const sr = span.getBoundingClientRect();
+    const str = strong.getBoundingClientRect();
+    const afterMargin = getComputedStyle(row, "::after").marginLeft;
+    return {
+      align: getComputedStyle(row).alignItems,
+      spanAtLeft: sr.left - rr.left < 2,
+      strongBeforeChevron: Math.abs(rr.right - str.right - 8 - 12) < 3,
+      afterMargin
+    };
+  });
+  assert.ok(pensionTotalRowPortrait?.spanAtLeft);
+  assert.equal(pensionTotalRowPortrait?.align, "center");
+  assert.ok(pensionTotalRowPortrait?.strongBeforeChevron);
+  assert.equal(pensionTotalRowPortrait?.afterMargin, "12px");
+  console.log("PASS: iPad Pension portrait — combined total row alignment");
+
   await ipadP.evaluate(() => {
     document.querySelector("#pensionList .pension-card .journey-chevron")?.click();
   });
@@ -478,6 +560,18 @@ try {
   assert.equal(drawerShell.sel, 0);
   assert.equal(drawerShell.drawerClass, true);
   assert.equal(drawerShell.hasDrawer, true);
+  const journeyDemoSuppressed = await ipadL.evaluate(() => ({
+    host: document.body.classList.contains("freedom-adaptive-landscape-drawer-open"),
+    demoDisplay: getComputedStyle(document.getElementById("demo183Wrap")).display,
+    closeVisible:
+      getComputedStyle(document.querySelector("#journeyAdaptiveDrawer .freedom-adaptive-drawer-close"))
+        .pointerEvents !== "none"
+  }));
+  assert.equal(journeyDemoSuppressed.host, true);
+  assert.equal(journeyDemoSuppressed.demoDisplay, "none");
+  assert.equal(journeyDemoSuppressed.closeVisible, true);
+  console.log("PASS: Journey landscape drawer — demo chrome suppressed, close tappable");
+
   const drawerActions = await ipadL.evaluate(() => ({
     save: !!document.querySelector("#journeyAdaptiveDrawerFooter [data-save-loan]"),
     archive: !!document.querySelector("#journeyAdaptiveDrawerFooter [data-archive-loan]"),
@@ -507,6 +601,12 @@ try {
   assert.equal(afterClose.sel, null);
   assert.equal(afterClose.drawerHidden, true);
   assert.equal(afterClose.drawerOpenClass, false);
+  const journeyDemoRestored = await ipadL.evaluate(() => ({
+    host: document.body.classList.contains("freedom-adaptive-landscape-drawer-open"),
+    demoDisplay: getComputedStyle(document.getElementById("demo183Wrap")).display
+  }));
+  assert.equal(journeyDemoRestored.host, false);
+  assert.notEqual(journeyDemoRestored.demoDisplay, "none");
   console.log("PASS: landscape drawer closes (ref 02 restored)");
 
   await ipadP.evaluate(simulateIosPortraitScreenMismatch);
@@ -566,6 +666,18 @@ try {
     if (window.FreedomGoalsAdaptive) window.FreedomGoalsAdaptive.sync();
     if (typeof page === "function") page("goals");
   });
+  await ipadGoalsP.evaluate(alignScreenToViewport);
+  const goalsPortraitSub = await ipadGoalsP.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector("#goals .goals-hero p"));
+    return { color: cs.color, opacity: cs.opacity, fontWeight: cs.fontWeight };
+  });
+  assert.deepEqual(goalsPortraitSub, {
+    color: "rgb(184, 180, 175)",
+    opacity: "1",
+    fontWeight: "400"
+  });
+  console.log("PASS: iPad Goals portrait — hero supporting text computed styles");
+
   const goalsPortrait = await ipadGoalsP.evaluate(() => ({
     wide: document.body.classList.contains("freedom-goals-adaptive-portrait"),
     main: document.querySelector("#goals .freedom-adaptive-main")?.getBoundingClientRect().width,
@@ -586,6 +698,13 @@ try {
     if (typeof renderGoals === "function") renderGoals();
   });
   await ipadGoalsL.evaluate(alignScreenToViewport);
+  const goalsLandscapeSub = await ipadGoalsL.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector("#goals .goals-hero p"));
+    return { color: cs.color, opacity: cs.opacity, fontWeight: cs.fontWeight };
+  });
+  assert.deepEqual(goalsLandscapeSub, goalsPortraitSub);
+  console.log("PASS: iPad Goals landscape — hero supporting text matches portrait computed styles");
+
   const goalsLandscape = await ipadGoalsL.evaluate(() => ({
     landscape: document.body.classList.contains("freedom-goals-adaptive-landscape"),
     gridCols: getComputedStyle(document.getElementById("goalsList")).gridTemplateColumns,
@@ -623,6 +742,12 @@ try {
   assert.notEqual(goalsDrawerOpen.sel, null);
   assert.equal(goalsDrawerOpen.drawerClass, true);
   assert.equal(goalsDrawerOpen.archive, true);
+  const goalsDemoSuppressed = await ipadGoalsL.evaluate(() => ({
+    host: document.body.classList.contains("freedom-adaptive-landscape-drawer-open"),
+    demoDisplay: getComputedStyle(document.getElementById("demo183Wrap")).display
+  }));
+  assert.equal(goalsDemoSuppressed.host, true);
+  assert.equal(goalsDemoSuppressed.demoDisplay, "none");
   console.log("PASS: Goals landscape chevron opens drawer with Archive in footer");
 
   await ipadGoalsL.evaluate(() => {
@@ -649,6 +774,35 @@ try {
     if (typeof renderPensions === "function") renderPensions();
   });
   await ipadPensionL.evaluate(alignScreenToViewport);
+  const pensionLandscapeHero = await ipadPensionL.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector("#pension .pension-hero h1"));
+    return { opacity: cs.opacity, position: cs.position };
+  });
+  assert.equal(pensionLandscapeHero.opacity, "0.75");
+  assert.equal(pensionLandscapeHero.position, "static");
+  console.log("PASS: iPad Pension landscape — headline opacity (position unchanged)");
+
+  const pensionTotalRowLandscape = await ipadPensionL.evaluate(() => {
+    const row = document.querySelector("#pension .pension-demo-total");
+    const span = row?.querySelector("span");
+    const strong = row?.querySelector("strong");
+    if (!row || !span || !strong) return null;
+    const rr = row.getBoundingClientRect();
+    const sr = span.getBoundingClientRect();
+    const str = strong.getBoundingClientRect();
+    return {
+      align: getComputedStyle(row).alignItems,
+      spanAtLeft: sr.left - rr.left < 2,
+      strongBeforeChevron: Math.abs(rr.right - str.right - 8 - 12) < 3,
+      afterMargin: getComputedStyle(row, "::after").marginLeft
+    };
+  });
+  assert.ok(pensionTotalRowLandscape?.spanAtLeft);
+  assert.equal(pensionTotalRowLandscape?.align, "center");
+  assert.ok(pensionTotalRowLandscape?.strongBeforeChevron);
+  assert.equal(pensionTotalRowLandscape?.afterMargin, "12px");
+  console.log("PASS: iPad Pension landscape — combined total row alignment");
+
   const pensionLandscape = await ipadPensionL.evaluate(() => ({
     landscape: document.body.classList.contains("freedom-pension-adaptive-landscape"),
     gridCols: getComputedStyle(document.getElementById("pensionList")).gridTemplateColumns,
@@ -667,6 +821,12 @@ try {
   }));
   assert.equal(pensionDrawer.sel, 0);
   assert.equal(pensionDrawer.save, true);
+  const pensionDemoSuppressed = await ipadPensionL.evaluate(() => ({
+    host: document.body.classList.contains("freedom-adaptive-landscape-drawer-open"),
+    demoDisplay: getComputedStyle(document.getElementById("demo183Wrap")).display
+  }));
+  assert.equal(pensionDemoSuppressed.host, true);
+  assert.equal(pensionDemoSuppressed.demoDisplay, "none");
   console.log("PASS: iPad landscape — Pension grid + drawer Save");
 
   const ipadOverviewP = await browser.newPage();
@@ -882,6 +1042,10 @@ try {
   assert.equal(notesDrawer.save, true);
   assert.equal(notesDrawer.cancel, true);
   assert.equal(notesDrawer.gridSelected, true);
+  const notesDrawerHost = await ipadNotesL.evaluate(() =>
+    document.body.classList.contains("freedom-adaptive-landscape-drawer-open")
+  );
+  assert.equal(notesDrawerHost, true);
   assert.match(notesDrawer.drawerBg, /rgb\(255,\s*240,\s*208\)/i);
   assert.match(notesDrawer.innerBg, /rgb\(255,\s*251,\s*242\)/i);
   const drawerShadow = await ipadNotesL.evaluate(() => ({

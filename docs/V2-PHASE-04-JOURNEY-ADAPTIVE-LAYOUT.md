@@ -1,6 +1,6 @@
 # V2 Phase 04 — Journey, Goals, Pension, Overview & Notes iPad adaptive layout (approved)
 
-**Status:** Visually approved — Journey, Goals, Pension, Overview, and **Notes** (portrait + landscape) on iPad wide (`layout-wide`), Freedom Dev Debug. **Notes supporting text** (`.notes-hero-desc`) positioning is **approved and locked** (18 Dec 2026 simulator). Home adaptive remains out of scope.
+**Status:** **Phase 04 complete** — visually and functionally approved (18 Dec 2026). Journey, Goals, Pension, Overview, and **Notes** (portrait + landscape) on iPad wide (`layout-wide`), Freedom Dev Debug. Includes **Goals iPad wallpaper swap**, **header refinements** (Journey / Goals / Pension), **Pension 04.6** combined-total row, and **shared landscape-drawer Demo chrome suppression**. **Notes supporting text** (`.notes-hero-desc`) positioning is **approved and locked**. Home adaptive remains out of scope.
 
 **Master references**
 
@@ -27,7 +27,7 @@ node scripts/test-notes-add-button-above-cards.mjs
 node scripts/test-notes-landscape-grid.mjs
 ```
 
-Phase 04 browser tests include **iOS screen mismatch**, **single-column geometry**, **portrait expand/collapse** (Journey/Goals/Pension/**Notes**), **landscape drawer** (Journey/Goals/Pension/**Notes**), **Overview centred grid + equal margins**, **card navigation** (`data-page-link`), **Notes rotation drafts** (portrait↔landscape), **Notes closed 3-col / open 2-col grid**, **landscape create placeholder + portrait absence**, **portrait in-flow Add note scroll**, and iPhone no-adaptive checks. Notes save/scroll behaviour is covered by dedicated browser tests on phone viewport.
+Phase 04 browser tests include **iOS screen mismatch**, **single-column geometry**, **portrait expand/collapse** (Journey/Goals/Pension/**Notes**), **landscape drawer** (Journey/Goals/Pension/**Notes**), **landscape drawer Demo chrome suppressed** (`syncFreedomAdaptiveLandscapeDrawerHost`, close tappable), **Overview centred grid + equal margins**, **card navigation** (`data-page-link`), **Notes rotation drafts** (portrait↔landscape), **Notes closed 3-col / open 2-col grid**, **landscape create placeholder + portrait absence**, **portrait in-flow Add note scroll**, **Goals hero supporting text parity** (portrait vs landscape computed styles), **Pension portrait hero +10dvh** and **combined-total row alignment**, and iPhone no-adaptive checks. Notes save/scroll behaviour is covered by dedicated browser tests on phone viewport.
 
 ---
 
@@ -73,38 +73,84 @@ Portrait must never get landscape grid, hidden card bodies, or drawer-only taps 
 
 ---
 
-## Goals (approved)
+## Goals (approved — locked 18 Dec 2026)
+
+### iPad wallpapers
+
+| Decision | Value |
+|----------|--------|
+| Assets | `assets/wallpapers/goals-portrait.webp`, `goals-landscape.webp` (design-approved exports; no in-repo resize/recompress) |
+| CSS | Standard wide-device rule: `center center` / `cover`; **no** experimental zoom or darkening overrides |
+| Cache | Service worker `freedom-wallpapers-v5` (`WALLPAPER_CACHE`) |
 
 ### Portrait
 
 | Decision | Value |
 |----------|--------|
-| Card stack offset | **clamp(12.5vh, 13.5vh, 14.5vh)** |
-| Controls | Monthly summary + Add goal, right-aligned; glass charcoal **50%** |
+| Header scroll | In-flow hero (Journey-style); CSS vars `--goals-portrait-h1-top` **12.8dvh**, `--goals-portrait-sub-top` **20.1dvh**, controls **35dvh**, cards **40dvh** |
+| Headline | `#E5E0D8` at **75% opacity** |
+| Supporting line | `#B8B4AF`, **100% opacity**, inherited weight **400** |
+| Controls | Monthly summary + Add goal, right-aligned; glass charcoal **50%**; stack offset via calc from portrait vars (not fixed `vh` clamp) |
 
 ### Landscape
 
 | Decision | Value |
 |----------|--------|
+| Headline | Same **`#E5E0D8` @ 75%** as portrait |
+| Supporting line | **Matches portrait** colour, opacity, and font weight (`#B8B4AF`, opacity **1**, weight **400**); no extra text-shadow |
 | Stack offset | **~8vh**; controls on one row (summary left of Add goal) |
 | Grid | 2 columns, chevrons → drawer |
 
 ---
 
-## Pension (approved)
+## Pension (approved — locked 18 Dec 2026, Phase 04.6)
 
 ### Portrait
 
 | Decision | Value |
 |----------|--------|
-| Card stack offset | **~10.5vh** |
+| Header scroll | In-flow hero; headline block **+10dvh** via hero `padding-top` / compensating `padding-bottom` (controls + cards unchanged) |
+| Headline | `#E5E0D8` at **75% opacity** |
+| Supporting line | `#B8B4AF` (unchanged scale) |
+| Card stack offset | **~10.5vh** on `.pension-actions` (`clamp(10vh, 10.5vh, 11vh)`) |
 | Column & expand | Shared portrait rules |
 
 ### Landscape
 
 | Decision | Value |
 |----------|--------|
+| Headline | **`#E5E0D8` @ 75%**; positioning unchanged |
 | Grid & drawer | Journey pattern; **Phase 05 drawer styling master** |
+
+### Combined pension value row (portrait + landscape)
+
+| Decision | Value |
+|----------|--------|
+| Label | **Left-aligned**, `flex: 1` |
+| Total amount | **Right group**: amount immediately left of chevron |
+| Chevron gap | **12px** `margin-left` on `::after` |
+| Alignment | `align-items: center` on `.pension-demo-total`; typography, colours, underline animation **unchanged** |
+
+---
+
+## Landscape detail drawer — Demo Mode chrome (approved — shared)
+
+When any iPad **landscape** adaptive drawer is open (Journey, Goals, Pension, Notes):
+
+| Decision | Value |
+|----------|--------|
+| Body class | `freedom-adaptive-landscape-drawer-open` (via `syncFreedomAdaptiveLandscapeDrawerHost()`) |
+| Demo wrap | **Hidden** and **inert** (no pointer events); positions **not** moved |
+| Drawer | `z-index: 48`; close control fully visible and tappable |
+| On close | Demo wrap restored; unsaved-edit / draft rules unchanged |
+
+**Do not** reintroduce per-tab Demo repositioning (`right: calc(35vw + …)`).
+
+---
+
+## Journey — headline colour (approved)
+
+Portrait and landscape adaptive heroes: headline **`#E5E0D8` @ 75% opacity** on **h1 only**; supporting **p** styling per Journey-approved offsets (portrait includes soft radial glare behind supporting line).
 
 ---
 
@@ -185,15 +231,12 @@ Rendered only when: **iPad wide**, **landscape**, **drawer closed**, **fewer tha
 
 ---
 
-## Phase 04 typography review (decisions only — not implemented)
+## Typography — Phase 04 implementation summary
 
-Final typography pass is **documentation for review**; do not ship these until scheduled:
-
-1. **Header positioning is page-specific and orientation-specific** — each wallpaper composition needs its own vertical offsets (not one shared `vh` across tabs).
-2. **Journey, Goals and Pension** each require an individual header positioning review (portrait and landscape).
+1. **Header positioning remains page-specific and orientation-specific** — each wallpaper composition uses its own offsets (Goals portrait dvh vars, Pension +10dvh, Journey +3dvh portrait compensation, Overview locked tables).
+2. **Financial tab headlines (Journey, Goals, Pension):** shared treatment **`#E5E0D8` @ 75% opacity** on **main h1 only**; supporting lines keep tab-approved colour/scale.
 3. **Overview header positioning is approved and locked** (see tables above).
-4. **Typography consistency** across financial tabs (scale, weight hierarchy) remains the goal, but **vertical position** must respect each wallpaper.
-5. **Phase 05 colour polish (deferred):** softer headline colour and improved supporting-text contrast — document only; no implementation in Phase 04.
+4. **Phase 05 (deferred):** further contrast polish beyond the approved headline treatment; Pension landscape drawer visual master.
 
 ---
 
@@ -235,16 +278,19 @@ Final typography pass is **documentation for review**; do not ship these until s
 
 - Home adaptive layouts
 - Production iPad ship (Release stays iPhone-only until approved)
-- Wallpaper asset file changes (approved WebPs locked)
 - Navigation redesign
 - Phase 05 / Phase 06 implementation
-- Overview / financial tab typography colour changes (Phase 05)
+- Merge to `main` or production deploy (separate approval)
+
+**In scope asset updates:** Goals iPad WebPs and service-worker wallpaper cache bump (**v5**) as listed above. Other tab WebPs unchanged.
 
 ---
 
 ## Key source locations
 
-- CSS: `index.html` — Phase 04 Journey / Goals / Pension / Overview / **Notes** adaptive blocks (Notes supporting text ~2821–2860 on wide)
+- CSS: `index.html` — Phase 04 Journey / Goals / Pension / Overview / **Notes** adaptive blocks; **shared drawer host** ~`.freedom-adaptive-landscape-drawer-open`; Goals/Pension header refinements in Phase 04 blocks
 - Orientation: `FreedomViewportLayout.isAdaptiveLayoutLandscape`
-- Logic: `FreedomJourneyAdaptive`, `FreedomGoalsAdaptive`, `FreedomPensionAdaptive`, `FreedomOverviewAdaptive`, **`FreedomNotesAdaptive`**
-- Tests: `scripts/test-adaptive-layout-phase04.mjs`, `scripts/test-adaptive-shell-phase1.mjs`, `scripts/test-notes-landscape-grid.mjs`, `scripts/test-notes-save-scroll.mjs`, `scripts/test-notes-add-button-above-cards.mjs`
+- Logic: `FreedomJourneyAdaptive`, `FreedomGoalsAdaptive`, `FreedomPensionAdaptive`, `FreedomOverviewAdaptive`, **`FreedomNotesAdaptive`**, **`syncFreedomAdaptiveLandscapeDrawerHost`**
+- Wallpapers: `assets/wallpapers/goals-*.webp`, `service-worker.js` (`WALLPAPER_CACHE`)
+- Tests: `scripts/test-adaptive-layout-phase04.mjs`, `scripts/test-adaptive-shell-phase1.mjs`, `scripts/test-wallpapers-phase03.mjs`, `scripts/test-notes-landscape-grid.mjs`, `scripts/test-notes-save-scroll.mjs`, `scripts/test-notes-add-button-above-cards.mjs`
+- Design tooling (optional local verify): `scripts/verify-notes-wallpaper-visual.mjs`; Phase 06 lettering sources under `assets/notes-lettering-*` (not wired in UI)
