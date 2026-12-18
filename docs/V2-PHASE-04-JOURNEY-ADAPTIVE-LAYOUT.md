@@ -1,6 +1,6 @@
-# V2 Phase 04 — Journey, Goals, Pension & Overview iPad adaptive layout (approved)
+# V2 Phase 04 — Journey, Goals, Pension, Overview & Notes iPad adaptive layout (approved)
 
-**Status:** Visually approved — Journey, Goals, Pension, and Overview (portrait + landscape). **Notes** adaptive layout implemented on `v2-development` — **pending visual approval** (yellow-paper header, scalable lettering overlay, portrait 65% inline expand, landscape 2-col + drawer). **Scope:** iPad wide (`layout-wide`) on Freedom Dev Debug. Home adaptive remains out of scope.
+**Status:** Visually approved — Journey, Goals, Pension, Overview, and **Notes** (portrait + landscape) on iPad wide (`layout-wide`), Freedom Dev Debug. **Notes supporting text** (`.notes-hero-desc`) positioning is **approved and locked** (18 Dec 2026 simulator). Home adaptive remains out of scope.
 
 **Master references**
 
@@ -22,9 +22,11 @@ npm run test:capacitor-web
 npm run test:ios-dev-identity
 # with local static server on 127.0.0.1:8765:
 node scripts/test-unsaved-edit-draft.mjs
+node scripts/test-notes-save-scroll.mjs
+node scripts/test-notes-add-button-above-cards.mjs
 ```
 
-Phase 04 browser tests include **iOS screen mismatch**, **single-column geometry**, **portrait expand/collapse** (Journey/Goals/Pension), **landscape drawer** (financial tabs), **Overview centred grid + equal margins**, **card navigation** (`data-page-link`), rotation drafts, and iPhone no-adaptive checks.
+Phase 04 browser tests include **iOS screen mismatch**, **single-column geometry**, **portrait expand/collapse** (Journey/Goals/Pension/**Notes**), **landscape drawer** (Journey/Goals/Pension/**Notes**), **Overview centred grid + equal margins**, **card navigation** (`data-page-link`), **Notes rotation drafts** (portrait↔landscape), and iPhone no-adaptive checks. Notes save/scroll behaviour is covered by dedicated browser tests on phone viewport.
 
 ---
 
@@ -105,6 +107,38 @@ Portrait must never get landscape grid, hidden card bodies, or drawer-only taps 
 
 ---
 
+## Notes (approved — locked)
+
+**Wallpaper:** Approved assets only — `assets/wallpapers/notes-portrait.webp` and `notes-landscape.webp` (`body.freedom-wide-device.notes-active-v318::before`, `background-size: cover`, `center center`). No CSS or bundle changes to those files in Phase 04 Notes work.
+
+**Lettering:** The painted “notes” title and underline remain part of the approved WebP. **Genuine SVG vectorisation of the Notes lettering is deferred to Phase 06** (do not wire `notes-lettering-*.svg` overlays in Phase 04).
+
+### Supporting text (approved offsets — do not retune without visual sign-off)
+
+Implemented on **iPad wide only** (`body.freedom-wide-device.notes-active-v318`). `.notes-hero` is an inert shell; **`.notes-hero-desc`** is `position: fixed` and self-positions.
+
+| Orientation | Horizontal box | `top` (locked) |
+|-------------|----------------|----------------|
+| Portrait | `left: 29.95vw`, `width: 38.09vw` | `calc(env(safe-area-inset-top, 0px) + 15.14dvh - 3.83dvh)` |
+| Landscape | `left: 10.74vw`, `width: 26.37vw` | `calc(env(safe-area-inset-top, 0px) + 20.83dvh - 4.9dvh)` |
+
+| Decision | Value |
+|----------|--------|
+| Font / lines | `clamp(22.8px, 6.06vw, 25.8px)`, `line-height: 1.25`, two `.notes-desc-line` blocks centred |
+| Clipping | **None** — `overflow: visible`, no `max-height` on `.notes-hero-desc` |
+| Stack metrics | `--notes-paper-bottom` from art box on wide body (Add note / list only; wallpaper locked above) |
+
+### Portrait / landscape layout (approved)
+
+| Decision | Value |
+|----------|--------|
+| Portrait column | **65vw** centred; inline expand/collapse (iPhone model); drawer hidden |
+| Landscape grid | **63.2%** pane, **2 columns**; chevron → `#notesAdaptiveDrawer` |
+| Drawer | Open / edit / close via `FreedomNotesAdaptive`; unsaved drafts survive rotation (see tests) |
+| iPhone | Unchanged — no `freedom-notes-adaptive-*` classes; existing Notes scroll/save/add-button tests |
+
+---
+
 ## Overview (approved — locked)
 
 **No detail drawer.** Card `data-page-link` navigation and all financial calculations unchanged. Blue Overview wallpaper (`overview-active-v300`) unchanged.
@@ -143,9 +177,9 @@ Final typography pass is **documentation for review**; do not ship these until s
 
 ## Architecture (preserved)
 
-- `FreedomJourneyAdaptive` / `FreedomGoalsAdaptive` / `FreedomPensionAdaptive` — mode, selection, in-memory `drafts`.
+- `FreedomJourneyAdaptive` / `FreedomGoalsAdaptive` / `FreedomPensionAdaptive` / **`FreedomNotesAdaptive`** — mode, selection, in-memory `drafts`.
 - `FreedomOverviewAdaptive` — mode + body classes only; **no selection, no drawer**.
-- Drawers: `#journeyAdaptiveDrawer*`, `#goalsAdaptiveDrawer*`, `#pensionAdaptiveDrawer*`.
+- Drawers: `#journeyAdaptiveDrawer*`, `#goalsAdaptiveDrawer*`, `#pensionAdaptiveDrawer*`, **`#notesAdaptiveDrawer*`**.
 
 ---
 
@@ -167,19 +201,26 @@ Final typography pass is **documentation for review**; do not ship these until s
 
 ---
 
+## Phase 06 — deferred (document only)
+
+1. **Genuine SVG vectorisation** of the Notes wallpaper lettering (“notes” title + underline) — replace raster-only header art with accessible, scalable vectors while preserving approved visual composition.
+
+---
+
 ## Explicitly out of scope (Phase 04)
 
-- Notes, Home adaptive layouts
+- Home adaptive layouts
 - Production iPad ship (Release stays iPhone-only until approved)
-- Wallpaper assets, navigation redesign
-- Phase 05 implementation
+- Wallpaper asset file changes (approved WebPs locked)
+- Navigation redesign
+- Phase 05 / Phase 06 implementation
 - Overview / financial tab typography colour changes (Phase 05)
 
 ---
 
 ## Key source locations
 
-- CSS: `index.html` — Phase 04 Journey / Goals / Pension / **Overview** adaptive blocks
+- CSS: `index.html` — Phase 04 Journey / Goals / Pension / Overview / **Notes** adaptive blocks (Notes supporting text ~2821–2860 on wide)
 - Orientation: `FreedomViewportLayout.isAdaptiveLayoutLandscape`
-- Logic: `FreedomJourneyAdaptive`, `FreedomGoalsAdaptive`, `FreedomPensionAdaptive`, **`FreedomOverviewAdaptive`**
-- Tests: `scripts/test-adaptive-layout-phase04.mjs`, `scripts/test-adaptive-shell-phase1.mjs`
+- Logic: `FreedomJourneyAdaptive`, `FreedomGoalsAdaptive`, `FreedomPensionAdaptive`, `FreedomOverviewAdaptive`, **`FreedomNotesAdaptive`**
+- Tests: `scripts/test-adaptive-layout-phase04.mjs`, `scripts/test-adaptive-shell-phase1.mjs`, `scripts/test-notes-save-scroll.mjs`, `scripts/test-notes-add-button-above-cards.mjs`
