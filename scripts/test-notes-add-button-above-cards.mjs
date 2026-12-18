@@ -1,21 +1,13 @@
 /**
- * Notes layout (fixed Add note + Journey/Goals-style card stack):
- * - At the top, the first Note starts directly below "+ Add note".
- * - New Notes insert at the top of the list, still below the button when at top.
- * - While scrolling, cards pass in front of the fixed button (original stacking).
- * - Saving must not leave the newest Note overlapping the button band.
+ * Notes portrait layout: "+ Add note" scrolls in the stack above the card list.
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import puppeteer from "puppeteer-core";
 
 const index = fs.readFileSync("index.html", "utf8");
-assert.match(index, /#notes \.notes-actions\{/);
-assert.match(index, /position:fixed;z-index:3/);
-assert.match(
-  index,
-  /Stationary; under the list so scrolling cards pass over/
-);
+assert.match(index, /:not\(\.freedom-notes-adaptive-landscape\) #notes \.notes-actions[\s\S]*?position:relative/);
+assert.match(index, /freedom-notes-adaptive-landscape #notes \.notes-actions[\s\S]*?position:fixed/);
 assert.equal(/#notes \.notes-actions\{[^}]*position:sticky/s.test(index), false);
 assert.equal(/#notes \.notes-actions\{[^}]*z-index:20/s.test(index), false);
 assert.match(
@@ -24,7 +16,7 @@ assert.match(
 );
 assert.match(index, /notesComposeFormBlockHeight/);
 assert.match(index, /withNotesScrollPreserved\(\(\)=>\{[\s\S]*?\},-composeShrink\)/);
-console.log("PASS: source contracts for Notes list under fixed Add note");
+console.log("PASS: source contracts for portrait scrolling Add note");
 
 function resolveChromePath() {
   if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
@@ -160,15 +152,10 @@ async function main() {
   await openNotes(page);
 
   let layout = await measureLayout(page);
-  assert.equal(layout.actionsPosition, "fixed");
-  assert.equal(Number(layout.actionsZ), 3);
-  assert.ok(
-    Number(layout.listZ) > Number(layout.actionsZ),
-    `list stacking (${layout.listZ}) must beat Add note (${layout.actionsZ}) so cards pass over`
-  );
+  assert.equal(layout.actionsPosition, "relative");
   assert.equal(layout.titles[0], "First Note");
   assertFirstCardBelowButton(layout, "initial");
-  console.log("PASS: at top, first Note starts below fixed Add note");
+  console.log("PASS: at top, first Note starts below Add note");
 
   /* Create while slightly scrolled with compose open — form height must not leave
      the newest Note overlapping the button. */
@@ -230,41 +217,20 @@ async function main() {
   assertFirstCardBelowButton(layout, "after second create at top");
   console.log("PASS: multiple creates keep newest Note below Add note at top");
 
-  /* While scrolling, cards pass in front of the fixed button. */
-  const fixedTop = layout.btnTop;
+  const btnTopBeforeScroll = layout.btnTop;
   await page.mouse.wheel({ deltaY: 320 });
   await new Promise(r => setTimeout(r, 120));
   layout = await measureLayout(page);
   assert.ok(layout.scrollY > 40, `expected some scroll, got ${layout.scrollY}`);
-  assert.equal(layout.actionsPosition, "fixed");
+  assert.equal(layout.actionsPosition, "relative");
   assert.ok(
-    Math.abs(layout.btnTop - fixedTop) < 2,
-    `fixed Add note moved from ${fixedTop} to ${layout.btnTop}`
+    layout.btnTop < btnTopBeforeScroll - 24,
+    `Add note should scroll with content (${btnTopBeforeScroll} → ${layout.btnTop})`
   );
-  const overlapping = layout.cards.filter(
-    c => c.top < layout.btnBottom && c.bottom > layout.btnTop
-  );
-  assert.ok(
-    overlapping.length >= 1,
-    "expected at least one Note card overlapping the fixed Add note band while scrolling"
-  );
-  const topEl = await page.evaluate(({ x, y }) => {
-    const el = document.elementFromPoint(x, y);
-    if (!el) return null;
-    return {
-      id: el.id || "",
-      className: typeof el.className === "string" ? el.className : "",
-      inCard: !!el.closest("#notesList .note-card")
-    };
-  }, { x: layout.btnCenterX, y: layout.btnCenterY });
-  assert.ok(
-    topEl && topEl.inCard,
-    `expected a Note card in front of Add note while scrolling, got ${JSON.stringify(topEl)}`
-  );
-  console.log("PASS: while scrolling, Notes pass in front of fixed Add note");
+  console.log("PASS: Add note scrolls with the card stack");
 
   await browser.close();
-  console.log("PASS: Notes list positioning under fixed Add note");
+  console.log("PASS: Notes list positioning with scrolling Add note");
 }
 
 main().catch(err => {

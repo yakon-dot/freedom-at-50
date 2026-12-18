@@ -24,9 +24,10 @@ npm run test:ios-dev-identity
 node scripts/test-unsaved-edit-draft.mjs
 node scripts/test-notes-save-scroll.mjs
 node scripts/test-notes-add-button-above-cards.mjs
+node scripts/test-notes-landscape-grid.mjs
 ```
 
-Phase 04 browser tests include **iOS screen mismatch**, **single-column geometry**, **portrait expand/collapse** (Journey/Goals/Pension/**Notes**), **landscape drawer** (Journey/Goals/Pension/**Notes**), **Overview centred grid + equal margins**, **card navigation** (`data-page-link`), **Notes rotation drafts** (portrait↔landscape), and iPhone no-adaptive checks. Notes save/scroll behaviour is covered by dedicated browser tests on phone viewport.
+Phase 04 browser tests include **iOS screen mismatch**, **single-column geometry**, **portrait expand/collapse** (Journey/Goals/Pension/**Notes**), **landscape drawer** (Journey/Goals/Pension/**Notes**), **Overview centred grid + equal margins**, **card navigation** (`data-page-link`), **Notes rotation drafts** (portrait↔landscape), **Notes closed 3-col / open 2-col grid**, **landscape create placeholder + portrait absence**, **portrait in-flow Add note scroll**, and iPhone no-adaptive checks. Notes save/scroll behaviour is covered by dedicated browser tests on phone viewport.
 
 ---
 
@@ -34,7 +35,7 @@ Phase 04 browser tests include **iOS screen mismatch**, **single-column geometry
 
 WKWebView on iPad often reports `screen.width > screen.height` while the UI is portrait. Patricia phone-landscape logic must stay screen-based.
 
-- **`FreedomViewportLayout.isAdaptiveLayoutLandscape()`** — on wide devices, uses layout viewport (`innerWidth` vs `innerHeight`) and `(orientation: landscape)`; phones still use `isLandscapeOrientation()` (screen edges).
+- **`FreedomViewportLayout.isAdaptiveLayoutLandscape()`** — on wide devices, **layout viewport wins** (`innerWidth` vs `innerHeight`) so portrait UI is never treated as landscape when WKWebView keeps `screen.width > screen.height`; falls back to `(orientation: landscape)` only on ties. Phones still use `isLandscapeOrientation()` (screen edges).
 - **`journeyAdaptiveMode` / `goalsAdaptiveMode` / `pensionAdaptiveMode` / `overviewAdaptiveMode`** call `isAdaptiveLayoutLandscape()` only.
 
 Portrait must never get landscape grid, hidden card bodies, or drawer-only taps (financial tabs).
@@ -128,14 +129,35 @@ Implemented on **iPad wide only** (`body.freedom-wide-device.notes-active-v318`)
 | Clipping | **None** — `overflow: visible`, no `max-height` on `.notes-hero-desc` |
 | Stack metrics | `--notes-paper-bottom` from art box on wide body (Add note / list only; wallpaper locked above) |
 
-### Portrait / landscape layout (approved)
+### Portrait / landscape layout (approved — 18 Dec 2026)
 
 | Decision | Value |
 |----------|--------|
 | Portrait column | **65vw** centred; inline expand/collapse (iPhone model); drawer hidden |
-| Landscape grid | **63.2%** pane, **2 columns**; chevron → `#notesAdaptiveDrawer` |
-| Drawer | Open / edit / close via `FreedomNotesAdaptive`; unsaved drafts survive rotation (see tests) |
-| iPhone | Unchanged — no `freedom-notes-adaptive-*` classes; existing Notes scroll/save/add-button tests |
+| Portrait **+ Add note** | Yellow pill **in document flow** above `#notesList` (not fixed/sticky); scrolls with cards; right-aligned with card stack |
+| Landscape, drawer **closed** | **3 equal columns**, grid **75vw** centred (**12.5%** side margins); collapsed grid cards with **3-line** preview + checklist preview |
+| Landscape, drawer **open** | **2 columns** (unchanged proportions); **65vw** main + **35vw** drawer; yellow **+ Add note** fixed above grid |
+| Drawer | `#notesAdaptiveDrawer` **35vw**, shell `#FFF0D0`; ivory inner `#FFFBF2`; edit-on-open; Save / Cancel / Pin / Delete; grid selection ring (`.is-notes-grid-selected`) |
+| Drawer shadow | **No clip** — `.notes-drawer-shadow-host` + inner scroll on `.notes-drawer-scroll-area`; single warm downward shadow `0 7px 10px -5px rgba(145, 105, 50, 0.20)` |
+| Landscape compose | **50vw** centred overlay (`.freedom-notes-compose-open`); grid stays put behind |
+| Portrait collapse while editing | `toggleNoteCollapsedInline` preserves in-memory drafts until save |
+| iPhone | Unchanged — no `freedom-notes-adaptive-*` classes; phone uses portrait Notes stack + existing scroll/save tests |
+
+### Landscape create placeholder (approved — closed grid only)
+
+Rendered only when: **iPad wide**, **landscape**, **drawer closed**, **fewer than three** saved notes. **Never** in portrait or on iPhone.
+
+| Decision | Value |
+|----------|--------|
+| Copy | **0 notes:** “Create your first note”; **1–2 notes:** “Create a note” |
+| Visual | Background `#FBF0DA`, ink/icon `#91765C`, Caveat label, dashed taupe border, circled **+**, subtle warm shadow |
+| Yellow **+ Add note** | **Hidden** while placeholder is shown (creation via placeholder or compose overlay) |
+| Height | **Dynamic** — `FreedomNotesAdaptive.syncCreatePlaceholderHeight()` matches **rendered height of the immediately preceding note** in DOM order (same row, cell to the left); compact internal gap/icon when short. **No notes:** standard landscape card **min-height** only. Does **not** stretch neighbour cards. |
+| Tap | Opens same compose flow as **+ Add note** (landscape overlay) |
+
+### Rotation & re-render
+
+`FreedomNotesAdaptive.sync()` calls `renderNotes()` when adaptive **mode changes**, so portrait rotation removes placeholder DOM and restores yellow **+ Add note**. Unsaved in-memory drafts survive portrait↔landscape (see tests).
 
 ---
 
@@ -199,6 +221,8 @@ Final typography pass is **documentation for review**; do not ship these until s
 5. Journey remains layout & interaction master for financial tabs.
 6. Typography colour/contrast polish (see Phase 04 typography review above).
 
+**Phase 05.2 — Card management** (confirmed requirements; **not implemented** in Phase 04): see [V2-PHASE-05.2-CARD-MANAGEMENT.md](./V2-PHASE-05.2-CARD-MANAGEMENT.md).
+
 ---
 
 ## Phase 06 — deferred (document only)
@@ -223,4 +247,4 @@ Final typography pass is **documentation for review**; do not ship these until s
 - CSS: `index.html` — Phase 04 Journey / Goals / Pension / Overview / **Notes** adaptive blocks (Notes supporting text ~2821–2860 on wide)
 - Orientation: `FreedomViewportLayout.isAdaptiveLayoutLandscape`
 - Logic: `FreedomJourneyAdaptive`, `FreedomGoalsAdaptive`, `FreedomPensionAdaptive`, `FreedomOverviewAdaptive`, **`FreedomNotesAdaptive`**
-- Tests: `scripts/test-adaptive-layout-phase04.mjs`, `scripts/test-adaptive-shell-phase1.mjs`, `scripts/test-notes-save-scroll.mjs`, `scripts/test-notes-add-button-above-cards.mjs`
+- Tests: `scripts/test-adaptive-layout-phase04.mjs`, `scripts/test-adaptive-shell-phase1.mjs`, `scripts/test-notes-landscape-grid.mjs`, `scripts/test-notes-save-scroll.mjs`, `scripts/test-notes-add-button-above-cards.mjs`

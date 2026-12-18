@@ -910,6 +910,10 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     padding:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 72px) 16px calc(180px + var(--safe-bottom));
     min-height:calc(100dvh + min(75vw,42dvh));
   }
+  /* Portrait / phone: Add note scrolls in the stack (not fixed over cards). */
+  body.notes-active-v318:not(.freedom-notes-adaptive-landscape) #notes{
+    padding-top:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 14px);
+  }
   body.notes-active-v318 #notes .notes-hero{
     position:fixed;left:0;right:0;z-index:2;pointer-events:none;
     /* Same origin as wallpaper so description stays inside the yellow paper. */
@@ -924,19 +928,20 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     font-size:clamp(19px,5.05vw,21.5px);line-height:1.2;font-weight:500;
     letter-spacing:.01em;color:#272045;text-align:center;
   }
-  /* Stationary; under the list so scrolling cards pass over without being blocked.
-     Sit fully below the yellow paper, right-aligned with the note cards (16px inset). */
+  /* Landscape: fixed Add note above the grid. Portrait: in-flow (see :not(.freedom-notes-adaptive-landscape)). */
   body.notes-active-v318 #notes .notes-actions{
-    position:fixed;z-index:3;
-    left:auto;
-    /* Align with note cards: main 18px + #notes 16px horizontal inset. */
-    right:34px;
-    /* ~14px below the yellow scrap bottom. */
-    top:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 14px);
     display:flex;justify-content:flex-end;align-items:center;
     margin:0;pointer-events:auto;
-    /* Avoid any inherited transform/filter creating a fixed containing block. */
     transform:none;filter:none;will-change:auto;
+  }
+  body.notes-active-v318:not(.freedom-notes-adaptive-landscape) #notes .notes-actions{
+    position:relative;z-index:3;
+    width:100%;margin:0 0 22px;
+  }
+  body.notes-active-v318.freedom-notes-adaptive-landscape #notes .notes-actions{
+    position:fixed;z-index:3;left:auto;
+    right:34px;
+    top:calc(var(--notes-safe-top) + var(--notes-paper-bottom) + 14px);
   }
   body.notes-active-v318 #notes #toggleAddNote{
     pointer-events:auto;touch-action:manipulation;
@@ -1011,8 +1016,10 @@ input{width:100%;margin-top:7px;background:#0d0f12;color:var(--text);border:1px 
     color:#17130f;white-space:normal;overflow-wrap:anywhere;
   }
   body.notes-active-v318 #notes .note-preview{
-    margin:5px 0 0;font-size:13px;line-height:1.35;color:rgba(32,26,20,.78);
+    margin:5px 0 0;width:100%;max-width:100%;box-sizing:border-box;
+    font-size:13px;line-height:1.35;color:rgba(32,26,20,.78);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    overflow-wrap:anywhere;word-break:break-word;text-overflow:ellipsis;
   }
   body.notes-active-v318 #notes .note-check-preview{
     margin:6px 0 0;display:grid;gap:3.5px;
@@ -4882,7 +4889,8 @@ body.freedom-notes-adaptive-portrait #notes{
   padding-left:0;padding-right:0;
 }
 body.freedom-notes-adaptive-portrait #notes .notes-actions{
-  position:fixed;left:auto;right:17.5vw;transform:none;width:auto;
+  position:relative;left:auto;right:auto;transform:none;width:100%;margin:0 0 22px;
+  justify-content:flex-end;
 }
 body.freedom-notes-adaptive-portrait #notes #notesList{
   width:100%;max-width:100%;margin-inline:0;display:grid;gap:12px;
@@ -4907,7 +4915,7 @@ body.freedom-notes-adaptive-landscape #notes .freedom-adaptive-main{
   transition:width .22s ease,margin .22s ease;
 }
 body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open) #notes .freedom-adaptive-main{
-  width:100%;margin-inline:0;--notes-landscape-pane-width:63.2%;
+  width:100%;margin-inline:0;
 }
 body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open #notes .freedom-adaptive-main{
   width:65vw;max-width:65vw;margin-left:0;margin-right:35vw;--notes-landscape-pane-width:79%;
@@ -4917,34 +4925,277 @@ body.freedom-notes-adaptive-landscape #notes .notes-actions{
   left:auto;transform:none;margin:0;display:flex;justify-content:flex-end;align-items:center;
   width:auto;pointer-events:auto;
 }
-body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open) #notes .notes-actions{
-  right:calc((100vw - 63.2vw) / 2 + 2 * clamp(8px,1.2vw,14px) + env(safe-area-inset-right,0px));
+body.freedom-notes-adaptive-landscape.freedom-notes-landscape-placeholder:not(.freedom-notes-drawer-open) #notes .notes-actions{
+  display:none!important;pointer-events:none;
+}
+body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open):not(.freedom-notes-landscape-placeholder) #notes .notes-actions{
+  right:calc(12.5vw + clamp(8px,1.2vw,14px) + env(safe-area-inset-right,0px));
 }
 body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open #notes .notes-actions{
   right:calc(35vw + (65vw - 65vw * 0.79) / 2);
 }
-body.freedom-notes-adaptive-landscape #notes #notesList{
+/* Drawer closed — three-column 75% grid with 12.5% outer margins (approved mock-up). */
+body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open) #notes #notesList{
+  --notes-landscape-card-min:4.25rem;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2.2vw,26px);align-content:start;justify-content:start;
+  width:75vw;max-width:75vw;margin-inline:auto;
+  margin-top:clamp(8px,1.2vh,14px);
+}
+/* Drawer open — preserve approved two-column grid proportions. */
+body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open #notes #notesList{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(16px,2vw,22px);align-content:start;justify-content:start;
-  width:var(--notes-landscape-pane-width,63.2%);max-width:100%;
-  margin-top:clamp(8px,1.2vh,14px);
+  width:var(--notes-landscape-pane-width,79%);max-width:100%;
+  margin-inline:0;margin-top:clamp(8px,1.2vh,14px);
+}
+body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open) #notes #notesList > .note-card{
+  align-self:start;
+  min-height:calc(var(--notes-landscape-card-min) * 1.4);
+  padding:15px 16px 14px 24px;
+  box-sizing:border-box;
+}
+body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open) #notes #notesList > .note-create-placeholder{
+  align-self:start;
+  box-sizing:border-box;
+  min-height:calc(var(--notes-landscape-card-min) * 1.4);
+  padding:15px 16px 14px 16px;
 }
 body.freedom-notes-adaptive-landscape #notes #notesList > .note-card{margin:0;min-width:0}
 body.freedom-notes-adaptive-landscape #notes #notesList > .note-card .card-body-wrap{display:none!important}
+/* Collapsed landscape grid cards: same preview stack as portrait (title + body lines + checklist). */
+body.freedom-notes-adaptive-landscape:not(.freedom-notes-drawer-open) #notes #notesList > .note-card.is-collapsed .note-preview{
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  overflow-wrap:anywhere;word-break:break-word;text-overflow:ellipsis;
+  width:100%;max-width:100%;box-sizing:border-box;
+}
+body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open #notes #notesList > .note-card.is-collapsed .note-preview{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  overflow-wrap:anywhere;word-break:break-word;text-overflow:ellipsis;
+  width:100%;max-width:100%;box-sizing:border-box;
+}
+/* Adaptive “create note” placeholder (landscape, drawer closed, fewer than 3 notes). */
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-create-placeholder{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--notes-create-ph-gap,12px);
+  margin:0;min-width:0;width:100%;cursor:pointer;text-align:center;
+  border:2px dashed rgba(145,118,92,.42);border-radius:20px;
+  border-left:2px dashed rgba(145,118,92,.42);
+  background:#FBF0DA;color:#91765C;
+  box-shadow:0 5px 12px rgba(55,35,15,.14),0 2px 4px rgba(55,35,15,.08);
+  padding:15px 16px 14px 16px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  font:inherit;
+}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-create-placeholder.is-notes-create-placeholder-compact .note-create-placeholder-icon{
+  width:36px;height:36px;
+}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-create-placeholder.is-notes-create-placeholder-compact .note-create-placeholder-plus{
+  font-size:19px;
+}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-create-placeholder.is-notes-create-placeholder-compact .note-create-placeholder-text{
+  font-size:clamp(20px,2vw,23px);line-height:1.08;
+}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-create-placeholder .note-create-placeholder-icon{
+  display:grid;place-items:center;width:42px;height:42px;flex:0 0 auto;
+  border:1.5px solid rgba(145,118,92,.55);border-radius:50%;box-sizing:border-box;
+}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-create-placeholder .note-create-placeholder-plus{
+  font-size:22px;font-weight:400;line-height:1;color:#91765C;
+}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-create-placeholder .note-create-placeholder-text{
+  margin:0;max-width:12rem;
+  font-family:"Caveat","Segoe Print","Bradley Hand",cursive;
+  font-size:clamp(22px,2.2vw,26px);font-weight:500;line-height:1.12;letter-spacing:.01em;
+  color:#91765C;
+}
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-card.is-collapsed .note-check-preview{
+  display:grid;
+}
 body.freedom-notes-adaptive-landscape #notes #notesList > .note-card .note-chevron{display:grid}
+/* Landscape compose — 50vw overlay, centred in usable area above nav (cards stay put behind). */
+body.notes-active-v318.freedom-notes-adaptive-landscape.freedom-notes-compose-open #notes{
+  --notes-compose-inset-top:var(--notes-safe-top,env(safe-area-inset-top,0px));
+  --notes-compose-inset-bottom:calc(58px + var(--safe-bottom,env(safe-area-inset-bottom,0px)) + 24px);
+}
+body.notes-active-v318.freedom-notes-adaptive-landscape.freedom-notes-compose-open #notes #addNoteCard{
+  position:fixed;z-index:55;left:50%;right:auto;bottom:auto;
+  top:calc(var(--notes-compose-inset-top) + (100dvh - var(--notes-compose-inset-top) - var(--notes-compose-inset-bottom)) / 2);
+  width:50vw;max-width:50vw;margin:0;box-sizing:border-box;
+  max-height:calc(100dvh - var(--notes-compose-inset-top) - var(--notes-compose-inset-bottom));
+  transform:translate(-50%,-50%);
+  overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background-color:#fffbf4;
+  background-image:
+    linear-gradient(180deg,var(--note-accent-hi,var(--note-accent)) 0%,var(--note-accent) 46%,var(--note-accent-lo,var(--note-accent)) 100%),
+    linear-gradient(180deg,#fffbf4,#fffbf4);
+  background-size:12px 100%,calc(100% - 12px) 100%;
+  background-position:left top,12px top;
+  background-repeat:no-repeat;
+  box-shadow:
+    0 12px 32px rgba(55,35,15,.22),
+    0 4px 12px rgba(55,35,15,.14),
+    inset 0 1px 0 rgba(255,255,255,.58);
+}
+body.freedom-notes-adaptive-landscape #notes #addNoteCard .note-field input,
+body.freedom-notes-adaptive-landscape #notes #addNoteCard .note-field textarea{
+  width:100%;max-width:100%;box-sizing:border-box;
+}
+body.freedom-notes-adaptive-landscape #notes #addNoteCard .note-field textarea{
+  min-height:clamp(120px,22vh,200px);
+}
 body.freedom-notes-adaptive-landscape.freedom-notes-drawer-open .freedom-adaptive-drawer{z-index:48}
 body.demo-mode-active.freedom-notes-adaptive-landscape.freedom-notes-drawer-open .demo183-wrap{
   top:calc(clamp(14px,2.2vh,20px) + env(safe-area-inset-top,0px));
   left:auto;right:calc(35vw + clamp(18px,2.8vw,28px));
   transform:none;z-index:22;max-width:min(38vw,280px);
 }
-body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .note-card{
-  background:transparent;box-shadow:none;border:none;padding:0;
+/* Notes landscape drawer — light stack (approved mock-up); structure matches Journey/Goals 35vw shell. */
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawer.freedom-adaptive-drawer{
+  bottom:calc(58px + var(--safe-bottom,env(safe-area-inset-bottom,0px)));
+  background:#FFF0D0;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  border-left:1px solid rgba(120,88,40,.14);
+  box-shadow:-8px 0 28px rgba(55,35,15,.08);
 }
-body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .note-card-head{display:none}
-body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .card-body-wrap{display:block!important}
-body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .note-preview,
-body.freedom-notes-adaptive-landscape .freedom-adaptive-drawer-detail .note-check-preview{display:none!important}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawer .freedom-adaptive-drawer-close{
+  border-color:rgba(80,55,30,.22);
+  background:rgba(255,255,255,.72);
+  color:rgba(40,32,24,.78);
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawer .freedom-adaptive-drawer-scroll{
+  padding:clamp(10px,1.6vh,16px) clamp(16px,2.4vw,22px) clamp(16px,2.2vh,22px);
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  min-height:0;
+  overflow:visible;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody.freedom-adaptive-drawer-detail{
+  box-sizing:border-box;
+  width:88%;
+  height:74%;
+  max-height:74%;
+  margin:14% 6% 12%;
+  padding:0;
+  flex:0 0 auto;
+  border:none;
+  background:transparent;
+  overflow:visible;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .notes-drawer-shadow-host{
+  width:100%;height:100%;max-height:100%;box-sizing:border-box;
+  overflow:visible;
+  border-radius:22px;
+  box-shadow:0 7px 10px -5px rgba(145,105,50,.2);
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-card.is-notes-drawer-card{
+  width:100%;
+  height:100%;
+  max-height:100%;
+  margin:0;
+  padding:0;
+  border:none;
+  border-radius:22px;
+  overflow:visible;
+  background:transparent;
+  box-shadow:none;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .notes-drawer-inner{
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  height:100%;
+  min-height:0;
+  padding:24px;
+  border-radius:22px;
+  background:#FFFBF2;
+  color:#1c1712;
+  overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58);
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .notes-drawer-scroll-area{
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  margin-top:10px;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .notes-drawer-title-input{
+  width:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  font-size:clamp(19px,2.1vw,19.5px);
+  font-weight:760;
+  line-height:1.25;
+  letter-spacing:-.02em;
+  color:#17130f;
+  outline:none;
+  box-shadow:none;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .notes-drawer-date{
+  display:block;
+  margin-top:6px;
+  font-size:12px;
+  font-weight:620;
+  color:rgba(40,32,24,.58);
+  line-height:1.2;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .notes-drawer-body-input{
+  width:100%;
+  margin:12px 0 0;
+  min-height:96px;
+  border:0;
+  border-radius:0;
+  padding:0;
+  resize:vertical;
+  background:transparent;
+  font-size:clamp(15.5px,1.65vw,16px);
+  line-height:1.45;
+  color:#1c1712;
+  box-shadow:none;
+  outline:none;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .notes-drawer-body-input:focus{
+  box-shadow:none;
+  border-color:transparent;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-field label{display:none}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-field input,
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-field textarea{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding:0;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-check-text{
+  background:rgba(255,255,255,.45);
+  border:1px solid rgba(80,55,30,.12);
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-color-row{margin-top:16px}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .notes-drawer-actions{
+  margin-top:auto;
+  padding-top:18px;
+  flex:0 0 auto;
+}
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-card-head,
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-preview,
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .note-check-preview,
+body.freedom-notes-adaptive-landscape #notesAdaptiveDrawerBody .card-body-wrap{display:none!important}
+/* Grid selection — accent border only; preserve cream card + colour strip. */
+body.freedom-notes-adaptive-landscape #notes #notesList > .note-card.is-notes-grid-selected{
+  border-width:1px!important;
+  border-color:rgba(80,55,30,.08)!important;
+  border-left:0!important;
+  box-shadow:
+    0 0 0 2px var(--note-accent),
+    0 5px 12px rgba(55,35,15,.24),
+    0 2px 4px rgba(55,35,15,.14),
+    inset 0 1px 0 rgba(255,255,255,.58)!important;
+  background-color:transparent!important;
+}
 
 /* ===== Phase 04 Overview adaptive layout (iPad wide only; no drawer) ===== */
 body.freedom-overview-adaptive-portrait #overview .freedom-adaptive-main{
@@ -11873,6 +12124,13 @@ function setNotesAdaptiveSelection(id){
     captureNoteCardDraft(freedomNotesAdaptive.selection,noteAdaptiveCaptureRoot(freedomNotesAdaptive.selection));
   }
   freedomNotesAdaptive.selection=id==null?null:String(id);
+  if(freedomNotesAdaptive.selection!=null&&notesAdaptiveMode()==="landscape"){
+    const openNote=findNote(freedomNotesAdaptive.selection);
+    if(openNote){
+      openNote.collapsed=false;
+      openNote.editing=true;
+    }
+  }
   document.body.classList.toggle("freedom-notes-drawer-open",freedomNotesAdaptive.selection!=null);
   const drawer=byId("notesAdaptiveDrawer");
   if(drawer){
@@ -11886,6 +12144,16 @@ function closeNotesAdaptiveDrawer(){
     captureNoteCardDraft(freedomNotesAdaptive.selection,noteAdaptiveCaptureRoot(freedomNotesAdaptive.selection));
   }
   setNotesAdaptiveSelection(null);
+  renderNotes();
+}
+function cancelNoteDrawerEdit(id){
+  const note=findNote(id);
+  delete freedomNotesAdaptive.drafts[id];
+  if(note)note.editing=false;
+  if(notesAdaptiveMode()==="landscape"){
+    closeNotesAdaptiveDrawer();
+    return;
+  }
   renderNotes();
 }
 function onFreedomNotesAdaptiveViewportChange(prevMode,nextMode){
@@ -11929,6 +12197,9 @@ function syncFreedomNotesAdaptiveLayout(){
   document.body.classList.toggle("freedom-notes-adaptive-landscape",mode==="landscape");
   if(mode!=="landscape"&&freedomNotesAdaptive.selection!=null&&!document.body.classList.contains("notes-active-v318")){
     setNotesAdaptiveSelection(null);
+  }
+  if(prev!==mode&&document.body.classList.contains("notes-active-v318")&&typeof renderNotes==="function"){
+    renderNotes();
   }
 }
 window.FreedomNotesAdaptive={
@@ -15670,14 +15941,71 @@ function formatNoteDate(iso){
   if(!d||isNaN(d.getTime()))return"";
   return d.toLocaleDateString("en-IE",{day:"numeric",month:"short"});
 }
-function notePreviewText(note){
-  if((note.checklist||[]).some(x=>x&&String(x.text||"").trim()))return"";
+function notePreviewText(note,opts){
   const body=(note.body||"").trim();
-  if(body){
-    const line=body.split(/\n/).map(s=>s.trim()).filter(Boolean)[0]||body;
-    return line.length>78?line.slice(0,78)+"...":line;
+  if(!body)return"";
+  const lines=body.split(/\n/).map(s=>s.trim()).filter(Boolean);
+  const maxLines=opts?.maxLines===3?3:2;
+  const snippet=(lines.slice(0,maxLines).join(" ")||body).trim();
+  const maxChars=maxLines>=3?168:120;
+  return snippet.length>maxChars?snippet.slice(0,maxChars)+"...":snippet;
+}
+function notesCreatePlaceholderHtml(existingNoteCount){
+  const n=Math.max(0,Number(existingNoteCount)||0);
+  const label=n===0?"Create your first note":"Create a note";
+  return`<button type="button" class="note-create-placeholder" data-notes-create-placeholder aria-label="${esc(label)}">
+    <span class="note-create-placeholder-icon" aria-hidden="true"><span class="note-create-placeholder-plus">+</span></span>
+    <span class="note-create-placeholder-text">${esc(label)}</span>
+  </button>`;
+}
+function notesLandscapeShowsCreatePlaceholder(noteCount,drawerOpen){
+  const count=Number(noteCount)||0;
+  if(count>=3||drawerOpen)return false;
+  if(!notesIsWideForAdaptive()||notesAdaptiveMode()!=="landscape")return false;
+  return true;
+}
+function syncNotesLandscapeCreatePlaceholderHeight(){
+  const list=byId("notesList");
+  if(!list)return;
+  const ph=list.querySelector("[data-notes-create-placeholder]");
+  if(!ph){
+    return;
   }
-  return"";
+  const active=
+    document.body.classList.contains("freedom-notes-landscape-placeholder")&&
+    document.body.classList.contains("freedom-notes-adaptive-landscape")&&
+    !document.body.classList.contains("freedom-notes-drawer-open");
+  if(!active){
+    ph.style.height="";
+    ph.style.minHeight="";
+    ph.style.maxHeight="";
+    ph.style.removeProperty("--notes-create-ph-gap");
+    ph.classList.remove("is-notes-create-placeholder-compact");
+    return;
+  }
+  const prev=ph.previousElementSibling;
+  const prevCard=prev&&prev.classList.contains("note-card")&&prev.hasAttribute("data-note-id")?prev:null;
+  if(prevCard){
+    const h=Math.round(prevCard.offsetHeight||prevCard.getBoundingClientRect().height);
+    if(h>0){
+      ph.style.height=`${h}px`;
+      ph.style.minHeight=`${h}px`;
+      ph.style.maxHeight=`${h}px`;
+      const gap=h<108?4:h<128?6:h<148?8:12;
+      ph.style.setProperty("--notes-create-ph-gap",`${gap}px`);
+      ph.classList.toggle("is-notes-create-placeholder-compact",h<150);
+      return;
+    }
+  }
+  ph.style.maxHeight="";
+  ph.style.height="";
+  ph.style.minHeight="";
+  ph.style.maxHeight="";
+  ph.style.removeProperty("--notes-create-ph-gap");
+  ph.classList.remove("is-notes-create-placeholder-compact");
+}
+if(window.FreedomNotesAdaptive){
+  window.FreedomNotesAdaptive.syncCreatePlaceholderHeight=syncNotesLandscapeCreatePlaceholderHeight;
 }
 function noteChecklistPreviewHtml(note){
   const items=(note.checklist||[]).filter(x=>x&&String(x.text||"").trim()).slice(0,3);
@@ -15917,12 +16245,15 @@ function noteCardHtml(note,opts){
   const landscapeGrid=!!opts?.landscapeGrid;
   const drawerExpand=!!opts?.drawerExpand;
   const storageCollapsed=drawerExpand?false:note.collapsed!==false;
-  const draftInlineEdit=!landscapeGrid&&!!freedomNotesAdaptive.drafts[note.id]?.editing;
-  const displayCollapsed=landscapeGrid||(storageCollapsed&&!draftInlineEdit);
+  const draft=freedomNotesAdaptive.drafts[note.id];
+  const displayCollapsed=landscapeGrid||storageCollapsed;
   const collapsed=displayCollapsed;
-  const editing=drawerExpand?!!note.editing||!!freedomNotesAdaptive.drafts[note.id]?.editing:!!note.editing;
+  const draftEditing=!landscapeGrid&&!drawerExpand&&!!draft?.editing;
+  const editing=drawerExpand
+    ?!!note.editing||!!draft?.editing
+    :!!note.editing||(!storageCollapsed&&draftEditing);
   const title=noteDisplayTitle(note);
-  const preview=notePreviewText(note);
+  const preview=notePreviewText(note,{maxLines:opts?.landscape3Col?3:2});
   const checkPreview=collapsed?noteChecklistPreviewHtml(note):"";
   const date=formatNoteDate(note.createdAt);
   const pin=note.pinned?notePinSvg():"";
@@ -15931,6 +16262,30 @@ function noteCardHtml(note,opts){
   const viewBody=(!editing && bodyText)?`<p class="note-body-text">${esc(bodyText)}</p>`:"";
   const pinBtnLabel=note.pinned?"Unpin":"Pin";
   const pinBtn=`<button class="note-btn note-btn-secondary${note.pinned?" is-pinned":""}" type="button" data-note-pin="${esc(note.id)}">${notePinBtnSvg()}${pinBtnLabel}</button>`;
+  if(drawerExpand){
+    return`<div class="notes-drawer-shadow-host"><article class="card note-card is-editing is-notes-drawer-card" data-note-id="${esc(note.id)}" data-color="${color}">
+      <div class="notes-drawer-inner">
+        <input class="notes-drawer-title-input" type="text" data-note-title="${esc(note.id)}" value="${esc(note.title||"")}" placeholder="Optional title" autocomplete="off">
+        <span class="notes-drawer-date">${esc(date)}</span>
+        <div class="notes-drawer-scroll-area">
+          <textarea class="notes-drawer-body-input" data-note-body="${esc(note.id)}" placeholder="Write your note…">${esc(note.body||"")}</textarea>
+          ${noteChecklistHtml(note,true)}
+          <div class="note-color-row">
+            <span class="note-color-label">Colour</span>
+            <button class="note-color-btn${color==="yellow"?" is-active":""}" type="button" data-note-color="${esc(note.id)}" data-color="yellow" aria-label="Yellow"></button>
+            <button class="note-color-btn${color==="peach"?" is-active":""}" type="button" data-note-color="${esc(note.id)}" data-color="peach" aria-label="Peach"></button>
+            <button class="note-color-btn${color==="sage"?" is-active":""}" type="button" data-note-color="${esc(note.id)}" data-color="sage" aria-label="Sage"></button>
+          </div>
+        </div>
+        <div class="note-footer notes-drawer-actions">
+          <button class="note-btn note-btn-primary" type="button" data-note-done-edit="${esc(note.id)}">Save</button>
+          <button class="note-btn note-btn-secondary" type="button" data-note-cancel-edit="${esc(note.id)}">Cancel</button>
+          ${pinBtn}
+          <button class="note-btn note-btn-danger" type="button" data-note-delete="${esc(note.id)}">Delete</button>
+        </div>
+      </div>
+    </article></div>`;
+  }
   const editBody=editing?`
         <div class="note-field"><label>Title</label><input type="text" data-note-title="${esc(note.id)}" value="${esc(note.title||"")}" placeholder="Optional title"></div>
         <div class="note-field"><label>Note</label><textarea data-note-body="${esc(note.id)}">${esc(note.body||"")}</textarea></div>
@@ -15954,7 +16309,7 @@ function noteCardHtml(note,opts){
           <button class="note-btn note-btn-danger" type="button" data-note-delete="${esc(note.id)}">Delete</button>
         </div>`;
   const bodyCollapsed=landscapeGrid?true:storageCollapsed;
-  const selectedCls=landscapeGrid&&freedomNotesAdaptive.selection===note.id?" freedom-adaptive-selected":"";
+  const selectedCls=landscapeGrid&&freedomNotesAdaptive.selection===note.id?" is-notes-grid-selected":"";
   return`<article class="card note-card${collapsed?" is-collapsed":""}${editing?" is-editing":""}${selectedCls}" data-note-id="${esc(note.id)}" data-color="${color}">
     <div class="note-card-head" data-toggle-note="${esc(note.id)}">
       <div class="note-title-row">
@@ -16080,8 +16435,35 @@ function notesComposeFormBlockHeight(){
   const mb=parseFloat(getComputedStyle(form).marginBottom)||0;
   return Math.max(0,form.offsetHeight+mb);
 }
+function toggleNoteCollapsedInline(id){
+  const note=findNote(id);
+  if(!note||notesAdaptiveMode()==="landscape")return;
+  const card=noteCardRootFor(id);
+  if(note.collapsed===false){
+    if(note.editing||card?.classList.contains("is-editing")){
+      captureNoteCardDraft(id,card);
+      const prior=freedomNotesAdaptive.drafts[id]||{};
+      freedomNotesAdaptive.drafts[id]=Object.assign(prior,{editing:true});
+    }
+    note.collapsed=true;
+    note.editing=false;
+  }else{
+    note.collapsed=false;
+    const draft=freedomNotesAdaptive.drafts[id];
+    if(draft&&draft.editing)note.editing=true;
+  }
+  persist();
+  renderNotes();
+}
 function wireNotesListInteractions(list){
   if(!list)return;
+  list.querySelectorAll("[data-notes-create-placeholder]").forEach(btn=>{
+    btn.addEventListener("click",e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      openAddNoteForm();
+    });
+  });
   const skipToggle=el=>el.closest("input,textarea,button.note-check-box,button.note-check-remove,button.note-add-check,button.note-color-btn,button.note-btn,button.mini-btn,button.note-chevron");
   list.querySelectorAll("[data-note-chevron]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
@@ -16099,11 +16481,11 @@ function wireNotesListInteractions(list){
       renderNotes();
       return;
     }
-    btn.closest("[data-toggle-note]")?.click();
+    toggleNoteCollapsedInline(id);
   }));
   list.querySelectorAll("[data-toggle-note]").forEach(head=>{
     head.addEventListener("click",e=>{
-      if(e.target.closest("input,textarea,button.note-check-box,button.note-check-remove,button.note-add-check,button.note-color-btn,button.note-btn,button.mini-btn"))return;
+      if(e.target.closest("input,textarea,button.note-check-box,button.note-check-remove,button.note-add-check,button.note-color-btn,button.note-btn,button.mini-btn,button.note-chevron"))return;
       if(notesAdaptiveMode()==="landscape"){
         const id=head.getAttribute("data-toggle-note");
         const note=findNote(id);
@@ -16119,16 +16501,7 @@ function wireNotesListInteractions(list){
         return;
       }
       const id=head.getAttribute("data-toggle-note");
-      const note=findNote(id);
-      if(!note)return;
-      if(note.collapsed===false){
-        note.collapsed=true;
-        note.editing=false;
-      }else{
-        note.collapsed=false;
-      }
-      persist();
-      renderNotes();
+      toggleNoteCollapsedInline(id);
     });
   });
   list.querySelectorAll("[data-note-edit]").forEach(btn=>{
@@ -16136,6 +16509,8 @@ function wireNotesListInteractions(list){
       e.stopPropagation();
       const id=btn.getAttribute("data-note-edit");
       persistNoteField(id,n=>{n.editing=true;n.collapsed=false;});
+      const prior=freedomNotesAdaptive.drafts[id]||{};
+      freedomNotesAdaptive.drafts[id]=Object.assign(prior,{editing:true});
       renderNotes();
     });
   });
@@ -16164,6 +16539,13 @@ function wireNotesListInteractions(list){
       delete freedomNotesAdaptive.drafts[id];
       if(notesAdaptiveMode()==="landscape"){closeNotesAdaptiveDrawer();return;}
       renderNotes();
+    });
+  });
+  list.querySelectorAll("[data-note-cancel-edit]").forEach(btn=>{
+    btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      const id=btn.getAttribute("data-note-cancel-edit");
+      cancelNoteDrawerEdit(id);
     });
   });
   list.querySelectorAll("[data-note-title]").forEach(input=>{
@@ -16277,25 +16659,30 @@ function renderNotes(){
     }
     state.notes.forEach(note=>{
       const draft=note&&freedomNotesAdaptive.drafts[note.id];
-      if(draft&&draft.editing){
-        note.collapsed=false;
-        note.editing=true;
-      }
+      if(draft&&draft.editing&&!note.collapsed)note.editing=true;
     });
   }
   const notes=sortedNotes();
-  if(!notes.length){
+  const selNoteIdEarly=freedomNotesAdaptive.selection;
+  const drawerOpenEarly=landscapeGrid&&selNoteIdEarly!=null&&!!findNote(selNoteIdEarly);
+  const showCreatePlaceholder=notesLandscapeShowsCreatePlaceholder(notes.length,drawerOpenEarly);
+  document.body.classList.toggle("freedom-notes-landscape-placeholder",showCreatePlaceholder);
+  if(!notes.length&&!showCreatePlaceholder){
     list.innerHTML="";
     const drawerBody=byId("notesAdaptiveDrawerBody");
     const drawerEl=byId("notesAdaptiveDrawer");
     if(drawerBody)drawerBody.innerHTML="";
     if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
     document.body.classList.remove("freedom-notes-drawer-open");
+    document.body.classList.remove("freedom-notes-landscape-placeholder");
     updateNotesCardFade();
     if(scrollPos)restoreNotesScrollPos(scrollPos);
     return;
   }
-  list.innerHTML=notes.map(n=>noteCardHtml(n,{landscapeGrid})).join("");
+  const landscape3Col=landscapeGrid&&!drawerOpenEarly;
+  const listParts=notes.map(n=>noteCardHtml(n,{landscapeGrid,landscape3Col}));
+  if(showCreatePlaceholder)listParts.push(notesCreatePlaceholderHtml(notes.length));
+  list.innerHTML=listParts.join("");
   if(!landscapeGrid){
     notes.forEach(note=>{
       const draft=note&&freedomNotesAdaptive.drafts[note.id];
@@ -16322,39 +16709,55 @@ function renderNotes(){
   }else if(drawerBody){
     drawerBody.innerHTML="";
     if(drawerEl){drawerEl.hidden=true;drawerEl.setAttribute("aria-hidden","true");}
-    if(!landscapeGrid)document.body.classList.remove("freedom-notes-drawer-open");
+    document.body.classList.remove("freedom-notes-drawer-open");
   }
-  requestAnimationFrame(()=>{
+  const runAfterNotesLayout=()=>{
+    syncNotesLandscapeCreatePlaceholderHeight();
     updateNotesCardFade();
     if(scrollPos)restoreNotesScrollPos(scrollPos);
+  };
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(runAfterNotesLayout);
   });
   if(scrollPos)restoreNotesScrollPos(scrollPos);
+}
+function notesComposeUsesLandscapeOverlay(){
+  return document.body.classList.contains("freedom-notes-adaptive-landscape");
 }
 function closeAddNoteForm(){
   const card=byId("addNoteCard");
   if(!card)return;
   card.hidden=true;
+  document.body.classList.remove("freedom-notes-compose-open");
   resetNotesCompose();
   card.innerHTML="";
 }
 function openAddNoteForm(){
-  const card=byId("addNoteCard");
-  if(!card)return;
-  resetNotesCompose();
-  card.hidden=false;
-  renderComposeNoteForm();
-  /* Never jump to page top. Tiny nudge only when the form is already near the fixed Add button. */
-  requestAnimationFrame(()=>{
-    const btn=byId("toggleAddNote");
-    const live=byId("addNoteCard");
-    if(!live)return;
-    if(btn){
-      const gap=live.getBoundingClientRect().top-btn.getBoundingClientRect().bottom;
-      if(gap<12&&gap>-60)window.scrollBy({top:gap-16,behavior:"auto"});
-    }
-    try{byId("newNoteTitle")?.focus({preventScroll:true});}
-    catch(err){try{byId("newNoteTitle")?.focus();}catch(e){}}
-  });
+  const landscapeOverlay=notesComposeUsesLandscapeOverlay();
+  const run=()=>{
+    const card=byId("addNoteCard");
+    if(!card)return;
+    resetNotesCompose();
+    card.hidden=false;
+    if(landscapeOverlay)document.body.classList.add("freedom-notes-compose-open");
+    renderComposeNoteForm();
+    /* Never jump to page top. Tiny nudge only when the form is in the list flow (portrait / phone). */
+    requestAnimationFrame(()=>{
+      const live=byId("addNoteCard");
+      if(!live)return;
+      if(!landscapeOverlay){
+        const btn=byId("toggleAddNote");
+        if(btn){
+          const gap=live.getBoundingClientRect().top-btn.getBoundingClientRect().bottom;
+          if(gap<12&&gap>-60)window.scrollBy({top:gap-16,behavior:"auto"});
+        }
+      }
+      try{byId("newNoteTitle")?.focus({preventScroll:true});}
+      catch(err){try{byId("newNoteTitle")?.focus();}catch(e){}}
+    });
+  };
+  if(landscapeOverlay)run();
+  else withNotesScrollPreserved(run);
 }
 function saveComposeNote(){
   ensureNotesArray();
@@ -16379,7 +16782,7 @@ function saveComposeNote(){
   /* Closing the compose form removes in-flow height above the list (same pattern as
      Journey/Goals: cards sit under the page chrome). Compensate so scroll restore
      does not pull the newest Note up over the fixed Add note band. */
-  const composeShrink=notesComposeFormBlockHeight();
+  const composeShrink=notesComposeUsesLandscapeOverlay()?0:notesComposeFormBlockHeight();
   withNotesScrollPreserved(()=>{
     state.notes.unshift(note);
     persist();
@@ -16493,7 +16896,7 @@ function syncNewPensionAutoNote(){
 }
 byId("toggleAddPension").addEventListener("click",()=>{const card=byId("addPensionCard");if(card.hidden){resetAddPensionFormFields();card.hidden=false;byId("newPensionName").focus();card.scrollIntoView({behavior:"smooth",block:"start"})}else{resetAddPensionFormFields();card.hidden=true}});
 byId("toggleAddNote")?.addEventListener("click",()=>{const card=byId("addNoteCard");if(!card)return;if(card.hidden)openAddNoteForm();else closeAddNoteForm();});
-(function bindNotesCardFade(){if(window.__notesCardFadeBound)return;window.__notesCardFadeBound=true;const run=()=>updateNotesCardFade();window.addEventListener("scroll",run,{passive:true});window.addEventListener("resize",run,{passive:true});document.addEventListener("scroll",run,{passive:true,capture:true});const main=document.querySelector(".app>main");if(main)main.addEventListener("scroll",run,{passive:true});})();
+(function bindNotesCardFade(){if(window.__notesCardFadeBound)return;window.__notesCardFadeBound=true;const run=()=>{updateNotesCardFade();syncNotesLandscapeCreatePlaceholderHeight();};window.addEventListener("scroll",run,{passive:true});window.addEventListener("resize",run,{passive:true});document.addEventListener("scroll",run,{passive:true,capture:true});const main=document.querySelector(".app>main");if(main)main.addEventListener("scroll",run,{passive:true});})();
 function closeAddPensionForm(){const card=byId("addPensionCard");if(!card)return;resetAddPensionFormFields();card.hidden=true}
 byId("closeAddPension").addEventListener("click",closeAddPensionForm);
 ["newPensionName","newPensionValue","newPensionPersonal","newPensionEmployer"].forEach(id=>{const el=byId(id);if(!el)return;el.addEventListener("focus",()=>{setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),50)})});
@@ -17394,10 +17797,16 @@ function freedomBootNavPreview(open){
      enable landscape grids or drawer-only expansion on a portrait UI. */
   function isAdaptiveLayoutLandscape(){
     if(isPhoneSizedScreen())return isLandscapeOrientation();
-    if(typeof matchMedia==="function"&&matchMedia("(orientation: landscape)").matches)return true;
+    /* iPad: layout viewport beats orientation media when WKWebView reports portrait
+       but matchMedia still says landscape (placeholder / grid leak in portrait). */
     const w=window.innerWidth||0;
     const h=window.innerHeight||0;
-    return w>0&&h>0&&w>h;
+    if(w>0&&h>0){
+      if(w>h)return true;
+      if(h>w)return false;
+    }
+    if(typeof matchMedia==="function"&&matchMedia("(orientation: landscape)").matches)return true;
+    return false;
   }
   function isCoarseTouch(){
     return coarseMq.matches;

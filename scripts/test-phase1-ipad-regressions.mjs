@@ -168,7 +168,11 @@ async function browserChecks() {
 
       /* 3) Notes landscape metrics + Add button geometry above nav */
       const notesLayout = await page.evaluate(() => {
+        if (typeof enterDemo === "function") enterDemo();
         window.page("notes");
+        window.FreedomViewportLayout?.sync();
+        window.FreedomNotesAdaptive?.sync();
+        if (typeof renderNotes === "function") renderNotes();
         const cs = getComputedStyle(document.body);
         const actions = document.querySelector("#notes .notes-actions");
         const btn = document.getElementById("toggleAddNote");
@@ -183,6 +187,7 @@ async function browserChecks() {
           paperBottom,
           descTop,
           notesActive: document.body.classList.contains("notes-active-v318"),
+          addVisible: actions ? getComputedStyle(actions).display !== "none" : false,
           actionsPointer: actions ? getComputedStyle(actions).pointerEvents : "missing",
           btnTouch: btn ? getComputedStyle(btn).touchAction : "missing",
           btnBottom: btnRect ? btnRect.bottom : null,
@@ -192,6 +197,7 @@ async function browserChecks() {
       });
       assert.equal(notesLayout.notesActive, true);
       assert.equal(notesLayout.headerHidden, true, "designed Notes must hide legacy header");
+      assert.equal(notesLayout.addVisible, true, "landscape with demo notes shows yellow + Add note");
       assert.equal(notesLayout.actionsPointer, "auto");
       assert.match(notesLayout.btnTouch, /manipulation/);
       /* Wide Notes: paper bottom follows approved WebP box (100vw × art) or legacy min(dvh). */

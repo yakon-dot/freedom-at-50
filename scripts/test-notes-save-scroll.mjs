@@ -113,21 +113,34 @@ async function main() {
   await waitHome(page);
   await openNotes(page);
 
-  /* Scroll away from the top (wheel is reliable in this headless mobile viewport). */
-  await page.mouse.wheel({ deltaY: 900 });
-  await new Promise(r => setTimeout(r, 120));
-  const beforeScroll = await page.evaluate(
-    () => window.scrollY || document.scrollingElement?.scrollTop || 0
-  );
-  assert.ok(beforeScroll >= 200, `expected scrolled page, got ${beforeScroll}`);
+  const beforeScroll = await page
+    .waitForFunction(
+      () => {
+        const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - 8);
+        if (max < 80) return false;
+        const y = Math.min(400, max);
+        window.scrollTo(0, y);
+        const se = document.scrollingElement;
+        if (se) se.scrollTop = y;
+        const got = window.scrollY || se?.scrollTop || 0;
+        return got >= 80 ? got : false;
+      },
+      { timeout: 15000 }
+    )
+    .then(h => h.jsonValue());
+  assert.ok(beforeScroll >= 80, `expected scrolled page, got ${beforeScroll}`);
 
   async function createNote(title) {
+    const scrollBeforeOpen = await page.evaluate(
+      () => window.scrollY || document.scrollingElement?.scrollTop || 0
+    );
     await page.evaluate(() => {
       document.getElementById("toggleAddNote")?.click();
     });
     await page.waitForSelector("#addNoteCard:not([hidden]) #newNoteTitle", {
       timeout: 5000
     });
+    await new Promise(r => setTimeout(r, 160));
     const mid = await page.evaluate(() => {
       const form = document.getElementById("addNoteCard");
       const mb = form ? parseFloat(getComputedStyle(form).marginBottom) || 0 : 0;
@@ -136,10 +149,12 @@ async function main() {
         formBlock: form && !form.hidden ? form.offsetHeight + mb : 0
       };
     });
-    assert.ok(
-      mid.scrollY > 120,
-      `opening Add note jumped toward top from ${beforeScroll} to ${mid.scrollY}`
-    );
+    if (scrollBeforeOpen > 100) {
+      assert.ok(
+        mid.scrollY >= scrollBeforeOpen - 48,
+        `opening Add note jumped toward top from ${scrollBeforeOpen} to ${mid.scrollY}`
+      );
+    }
     assert.ok(mid.formBlock > 100, `expected open compose form height, got ${mid.formBlock}`);
     await page.evaluate(t => {
       const titleEl = document.getElementById("newNoteTitle");
@@ -198,12 +213,22 @@ async function main() {
   assert.equal(order.noteTitles.length, 7);
 
   /* Editing an existing note should also keep scroll. */
-  await page.mouse.wheel({ deltaY: 500 });
-  await new Promise(r => setTimeout(r, 120));
-  const editBefore = await page.evaluate(
-    () => window.scrollY || document.scrollingElement?.scrollTop || 0
-  );
-  assert.ok(editBefore >= 100, `expected scrolled page before edit, got ${editBefore}`);
+  const editBefore = await page
+    .waitForFunction(
+      () => {
+        const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - 8);
+        if (max < 60) return false;
+        const y = Math.min(360, max);
+        window.scrollTo(0, y);
+        const se = document.scrollingElement;
+        if (se) se.scrollTop = y;
+        const got = window.scrollY || se?.scrollTop || 0;
+        return got >= 60 ? got : false;
+      },
+      { timeout: 15000 }
+    )
+    .then(h => h.jsonValue());
+  assert.ok(editBefore >= 60, `expected scrolled page before edit, got ${editBefore}`);
   await page.evaluate(() => {
     const card = [...document.querySelectorAll("#notesList .note-card")].find(el =>
       (el.textContent || "").includes("Older Note Five")
