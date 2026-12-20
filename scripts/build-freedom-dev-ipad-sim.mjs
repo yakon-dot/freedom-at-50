@@ -55,7 +55,7 @@ try {
 } catch {
   /* already booted */
 }
-run("xcrun", ["simctl", "uninstall", simId, bundleId]);
+/* In-place upgrade — preserves WKWebView localStorage (AGENTS.md simulator data rules). */
 run("xcrun", ["simctl", "install", simId, appPath]);
 run("xcrun", ["simctl", "launch", simId, bundleId]);
 

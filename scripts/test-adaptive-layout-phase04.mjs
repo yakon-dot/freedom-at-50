@@ -253,6 +253,25 @@ assert.doesNotMatch(
 );
 console.log("PASS: Journey landscape grid glass applies with drawer open or closed");
 
+assert.match(
+  index,
+  /body\.goals-active-v314:not\(\.freedom-wide-device\) #goals #goalsList[\s\S]*?--goals-surface-alpha:\.08/
+);
+assert.match(
+  index,
+  /body\.freedom-goals-adaptive-landscape #goals #goalsList > \.goal-card\.is-collapsed[\s\S]*?backdrop-filter:var\(--glass-frost\)/
+);
+assert.match(
+  index,
+  /body\.goals-active-v314\.freedom-goals-adaptive-landscape\.freedom-goals-drawer-open #goals #goalsList > \.goal-card\.is-collapsed\.freedom-adaptive-selected[\s\S]*?rgb\(var\(--glass-peach\)/
+);
+assert.match(index, /contains\("freedom-goals-drawer-open"\)\?" freedom-adaptive-selected"/);
+assert.match(index, /function wireGoalsCardRoot\(root\)/);
+assert.match(index, /function goalCorrectBalanceInputEl\(key,root\)/);
+assert.match(index, /function clearGoalCardDraft\(key\)/);
+assert.match(index, /const fieldRoot=goalsCardRootFor\(key\)/);
+console.log("PASS: Goals liquid glass + Journey interaction parity wiring");
+
 function resolveChromePath() {
   if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
     return process.env.CHROME_PATH;

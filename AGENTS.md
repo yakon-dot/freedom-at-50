@@ -18,6 +18,20 @@ These rules apply to **all Freedom tabs** (Home, Overview, Journey, Goals, Pensi
 
 Complete automated functional verification **before** asking Dorota for manual visual review on simulator or device. Do not rely on CSS/source-contract tests alone when adaptive layout or financial behaviour changes on any tab.
 
+**Glass / wallpaper phases are primarily visual.** They must not re-open the adaptive interaction repair cycle from Journey Phase 05.1. Agents own functional verification; Dorota’s review is for **visual approval only**, not for finding tap/propagation/drawer regressions already solved on Journey.
+
+### Adaptive interaction parity (mandatory — Goals, Pension, Notes)
+
+Before wiring liquid glass or handing back any adaptive tab for visual review:
+
+1. Read [`docs/ADAPTIVE-INTERACTION-PARITY.md`](docs/ADAPTIVE-INTERACTION-PARITY.md) and treat Journey at `f38a8de` as the **master interaction reference** (`wireJourneyLoanRoot`, `journeyCardRootFor`, `clearJourneyCardDraft`).
+2. **Reuse** those patterns (scoped roots, per-root wiring, expanded `skipToggle`, propagation guards, `showPicker` on months, Save via `fieldRoot`, draft capture/clear, selection class with drawer-open only, glass pseudo-elements with `pointer-events: none`). **Do not** reinvent handlers or run a broad architectural rewrite.
+3. **Preserve** each tab’s existing financial logic and save/calculation behaviour; change only interaction wiring and scoping needed for iPad portrait / landscape / drawer parity.
+4. **Do not modify** approved Journey glass, layout, or behaviour unless the task explicitly includes a new Journey design review.
+5. Proactively check every **known failure mode** in the parity doc (list-only wiring, head toggle swallowing taps, correct-balance collapsing the card, duplicate ids between grid and drawer, Save reading the wrong surface).
+6. Clear every **⚠️** row in the parity matrix for that tab (implement or extend `wire*CardRoot`, audit Save scoping, expand `skipToggle`, add tests) **before** requesting simulator visual review.
+7. Run tab-specific interaction tests when they exist (`test:goals-adaptive-interactions` for Goals); extend `test-adaptive-layout-phase04.mjs` for Pension/Notes before their glass phases ship.
+
 ### Journey iPad (parity with V1 iPhone behaviour unless documented)
 
 - **Three presentations must match persisted state** after Save: collapsed grid summary, expanded portrait card, landscape drawer detail. Verify name, balance, monthly repayment, Freedom date, payoff mode, and calculated forecast lines—not only button feedback.
@@ -36,6 +50,7 @@ Run all that apply to the change; at minimum for Journey adaptive / financial ed
 
 - `npm run test:adaptive-layout-phase04`
 - `npm run test:journey-functional-regression` (add/reorder/archive/delete/forecast/persistence gaps; see checklist doc)
+- `npm run test:goals-adaptive-interactions` (Goals iPad/iPhone tap wiring after glass or adaptive edits)
 - `npm run test:viewport-layout-phase0`
 - `npm run test:adaptive-shell-phase1`
 - `npm run test:phase1-ipad-regressions`
@@ -51,6 +66,17 @@ After functional changes that affect the native shell or bundled web assets:
 1. Run `npm run cap:ipad-sim` (or `cap:sync` plus the same script) to rebuild, install, and launch **Freedom Dev** on the iPad Pro 13-inch (M5) simulator.
 2. Do not ask Dorota to run terminal build steps.
 3. If CodeSign reports *resource fork, Finder information, or similar detritus*, the repo strips metadata via `scripts/strip-macos-metadata.mjs` on `assets/`, `www/`, and `ios/App/App/public` during `cap:prepare` / `cap:sync`, and on the built `.app` before install.
+
+### Simulator data preservation (mandatory)
+
+Applies to **iPhone 17** and **iPad Pro 13-inch (M5)** review simulators and all future phases:
+
+- Preserve existing simulator data across routine Freedom Dev builds and installs (onboarding complete, Demo Mode, journeys, goals, pensions, notes, preferences).
+- **Update in place:** `simctl install` over an existing app; **never** `simctl uninstall` or erase review simulators without Dorota’s explicit permission.
+- Do **not** `simctl erase` or reset review devices as part of agent workflows.
+- Destructive or blank-slate regression tests must use isolated environments (ephemeral simulators, Puppeteer `evaluateOnNewDocument`, or dedicated test UDIDs) — not review hardware.
+- After each review build, confirm existing cards/data still load before requesting visual approval.
+- Investigate and fix any script or process that wipes simulator state between installs (historically: uninstall-before-install in `cap:ipad-sim` / `cap:goals-dual-sim`).
 
 ### Scope guards
 

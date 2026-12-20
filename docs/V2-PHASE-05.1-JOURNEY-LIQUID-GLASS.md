@@ -4,7 +4,7 @@
 
 The tables below record the locked implementation values (iPhone and iPad palettes differ by design).
 
-**Outstanding work** includes Overview, Goals, Pension and internal section styling. Grok will continue from this checkpoint.
+**Outstanding work** includes Overview, Pension, Notes and internal section styling. **Goals Phase 05.2** is approved — see [V2-PHASE-05.2-GOALS-LIQUID-GLASS.md](V2-PHASE-05.2-GOALS-LIQUID-GLASS.md).
 
 Follow the [Phase 04 layout reference](V2-PHASE-04-JOURNEY-ADAPTIVE-LAYOUT.md) for geometry and interaction. See [open issues and follow-up](V2-PHASE-05.1-OPEN-ISSUES.md) before extending it.
 

@@ -4824,6 +4824,119 @@ body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail .goal-amou
 body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-footer .goal-action-row{display:flex;gap:8px;flex-wrap:wrap;margin:0}
 body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-footer .goal-action-row .save-btn{margin-left:auto}
 
+/* ===== Phase 05.2 — Goals liquid glass (Journey master material at f38a8de) ===== */
+body.goals-active-v314:not(.freedom-wide-device) #goals #goalsList,
+body.goals-active-v314.freedom-wide-device #goals #goalsList{
+  --glass-charcoal:18 20 24;
+  --goals-surface-alpha:.08;
+  --glass-frost:blur(4.8px);
+  --glass-silver:144 158 178;
+  --cool-spot:24% 12.6%;
+  --cool-wash:75% 18.2%;
+  --cool-rim-size:55% 42%;
+  --cool-bevel:1.4px 2.1px 7.5px -1.4px;
+  --cool-spot-alpha:.04;
+  --cool-wash-alpha:.09;
+  --cool-bevel-alpha:.10;
+  --cool-rim-alpha:.40;
+  --cool-edge-alpha:.22;
+}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card.is-collapsed,
+body.goals-active-v314:not(.freedom-goals-adaptive-landscape):is(.freedom-goals-adaptive-portrait,:not(.freedom-wide-device)) #goals #goalsList > .goal-card:not(.is-dragging){
+  --glass-surface:
+    radial-gradient(ellipse var(--cool-spot,24% 18%) at 4% 0%,rgb(var(--glass-silver) / var(--cool-spot-alpha,.09)),transparent),
+    radial-gradient(ellipse var(--cool-wash,75% 26%) at 12% 0%,rgb(var(--glass-silver) / var(--cool-wash-alpha,.20)),transparent 82%),
+    radial-gradient(ellipse 65% 30% at 98% 104%,rgb(var(--glass-peach) / .13),transparent 85%),
+    rgb(var(--glass-charcoal) / var(--goals-surface-alpha,.50));
+  --glass-depth:
+    inset var(--cool-bevel,2px 3px 8px -2px) rgb(var(--glass-silver) / var(--cool-bevel-alpha,.23)),
+    inset -2px -3px 7px -3px rgb(var(--glass-peach) / .36),
+    0 10px 16px -6px rgb(0 0 0 / .52);
+  --glass-rim:
+    radial-gradient(ellipse 78px 38px at right 7px bottom 6px,var(--glass-peak) 10%,rgb(var(--glass-coral)) 28%,rgb(var(--glass-coral) / .4) 57%,transparent),
+    radial-gradient(ellipse var(--cool-rim-size,55% 60%) at 4% 0%,rgb(var(--glass-silver) / var(--cool-rim-alpha,.84)),transparent),
+    linear-gradient(rgb(var(--glass-silver) / var(--cool-edge-alpha,.46)),rgb(255 255 255 / .10) 43%,rgb(var(--glass-peach) / .19));
+  border-color:transparent;
+  background:var(--glass-surface);
+  -webkit-backdrop-filter:var(--glass-frost);
+  backdrop-filter:var(--glass-frost);
+  box-shadow:var(--glass-depth);
+}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card.is-collapsed::before,
+body.goals-active-v314:not(.freedom-goals-adaptive-landscape):is(.freedom-goals-adaptive-portrait,:not(.freedom-wide-device)) #goals #goalsList > .goal-card:not(.is-dragging)::before{
+  content:"";
+  display:block;
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:none;
+  box-shadow:inset -1px -1px 1.5px var(--glass-peak),inset -1px -2px 3px rgb(var(--glass-coral));
+  mask:
+    linear-gradient(315deg,black 12px,transparent 36px) right bottom / 54px 54px no-repeat,
+    linear-gradient(to left,#0009,transparent) right bottom / 66% 6px no-repeat,
+    linear-gradient(to top,#0007,transparent) right bottom / 6px 43% no-repeat;
+}
+body.goals-active-v314 #goals #goalsList > .goal-card:not(.is-dragging)::before{display:block}
+body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card.is-collapsed::after,
+body.goals-active-v314:not(.freedom-goals-adaptive-landscape):is(.freedom-goals-adaptive-portrait,:not(.freedom-wide-device)) #goals #goalsList > .goal-card:not(.is-dragging)::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  pointer-events:none;
+  background:var(--glass-rim);
+  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  mask-composite:exclude;
+}
+body.goals-active-v314.freedom-goals-adaptive-landscape.freedom-goals-drawer-open #goals #goalsList > .goal-card.is-collapsed.freedom-adaptive-selected{
+  border-color:rgba(239,203,170,.78)!important;
+  background:var(--glass-surface)!important;
+  -webkit-backdrop-filter:var(--glass-frost)!important;
+  backdrop-filter:var(--glass-frost)!important;
+  box-shadow:
+    inset var(--cool-bevel,1.4px 2.1px 7.5px -1.4px) rgb(var(--glass-silver) / var(--cool-bevel-alpha,.10)),
+    inset -2px -3px 7px -3px rgb(var(--glass-peach) / .36),
+    0 10px 16px -6px rgb(0 0 0 / .52),
+    0 0 0 1px rgba(239,203,170,.42),
+    0 0 20px rgba(239,203,170,.1)!important;
+}
+body.goals-active-v314.freedom-goals-adaptive-portrait #goals #goalsList > .goal-card.freedom-adaptive-selected:not(.is-dragging){
+  border-color:transparent!important;
+  background:var(--glass-surface)!important;
+  -webkit-backdrop-filter:var(--glass-frost)!important;
+  backdrop-filter:var(--glass-frost)!important;
+  box-shadow:var(--glass-depth)!important;
+}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail{
+  border:none;
+  border-radius:0;
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  box-shadow:none;
+  padding:0;
+  margin:0;
+  width:100%;
+  max-width:none;
+}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-detail .journey-chevron{display:none}
+body.freedom-goals-adaptive-landscape .freedom-adaptive-drawer-footer .freedom-adaptive-drawer-footer-card{
+  border:none;
+  border-radius:0;
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  box-shadow:none;
+  padding:0;
+  margin:0;
+}
+@media (prefers-reduced-motion:reduce){
+  body.freedom-goals-adaptive-landscape #goals #goalsList > .goal-card.is-collapsed,
+  body.goals-active-v314:not(.freedom-goals-adaptive-landscape):is(.freedom-goals-adaptive-portrait,:not(.freedom-wide-device)) #goals #goalsList > .goal-card:not(.is-dragging){transition:none}
+}
+
 /* ===== Phase 04 Pension adaptive layout (iPad wide only) ===== */
 body.freedom-pension-adaptive-portrait #pension .freedom-adaptive-main{
   width:65vw;max-width:65vw;margin-inline:auto;box-sizing:border-box;
@@ -11899,6 +12012,21 @@ function goalsCardRootFor(key){
   }
   return document.querySelector(`#goalsList .goal-card[data-goal-key="${CSS.escape(key)}"]`);
 }
+/** Active goal card root — avoids duplicate id collisions between grid summaries and landscape drawer. */
+function goalCorrectBalanceInputEl(key,root){
+  root=root||goalsCardRootFor(key);
+  if(!root)return null;
+  return root.querySelector(`#${CSS.escape(goalCorrectBalanceInputId(key))}`);
+}
+function goalLifeHappensInputEl(key,root){
+  root=root||goalsCardRootFor(key);
+  if(!root)return null;
+  return root.querySelector(`#${CSS.escape(goalLifeHappensInputId(key))}`);
+}
+function clearGoalCardDraft(key){
+  if(key==null)return;
+  delete freedomGoalsAdaptive.drafts[key];
+}
 function captureGoalCardDraft(key,root){
   if(root==null)root=goalsCardRootFor(key);
   if(!root||key==null)return;
@@ -13606,18 +13734,19 @@ function saveGoal(key){
   let renameOldName="";
   let renameNewName="";
   let genuineRename=false;
+  const fieldRoot=goalsCardRootFor(key);
   /* TEMP DEV ONLY — renameFlow priority seeds may inject a contribution on Save. */
   const renameFlow=window.__FREEDOM_RENAME_FLOW__;
   const renameInjectAdd=(renameFlow&&(renameFlow.kind==="goal-half"||renameFlow.kind==="goal-wake")&&Number(renameFlow.injectAdd)>0)?Number(renameFlow.injectAdd):0;
   if(key.startsWith("custom:")){
     const i=Number(key.slice(7)),g=state.customGoals[i];
     if(!g) return false;
-    const nameEl=document.querySelector(`[data-goal-name="${i}"]`);
-    const targetEl=byId(`goalTarget_custom_${i}`);
-    const addEl=byId(`goalAdd_custom_${i}`);
-    const hasTargetEl=byId(`goalHasTarget_custom_${i}`);
-    const plannedEl=byId(`goalPlanned_custom_${i}`);
-    const dateEl=byId(`goalDate_custom_${i}`);
+    const nameEl=fieldRoot?.querySelector(`[data-goal-name="${i}"]`);
+    const targetEl=fieldRoot?.querySelector(`#${CSS.escape(`goalTarget_custom_${i}`)}`);
+    const addEl=fieldRoot?.querySelector(`#${CSS.escape(`goalAdd_custom_${i}`)}`);
+    const hasTargetEl=fieldRoot?.querySelector(`#${CSS.escape(`goalHasTarget_custom_${i}`)}`);
+    const plannedEl=fieldRoot?.querySelector(`#${CSS.escape(`goalPlanned_custom_${i}`)}`);
+    const dateEl=fieldRoot?.querySelector(`[data-goal-date="${CSS.escape(key)}"]`);
     renameOldName=g.name||"";
     if(nameEl){const n=nameEl.value.trim();if(n)g.name=n;}
     renameNewName=g.name||"";
@@ -13628,7 +13757,7 @@ function saveGoal(key){
     if(g.hasTarget&&targetEl)g.target=Math.max(0,Number(targetEl.value)||0);
     if(plannedEl)g.plannedMonthly=Math.max(0,Number(plannedEl.value)||0);
     if(dateEl)g.goalDate=dateEl.value||null;
-    const modeBtn=document.querySelector(`#goalsList .goal-card[data-goal-key="${CSS.escape(key)}"] [data-goal-plan-mode="${CSS.escape(key)}"].active`);
+    const modeBtn=fieldRoot?.querySelector(`[data-goal-plan-mode="${CSS.escape(key)}"].active`);
     if(modeBtn)g.planMode=modeBtn.dataset.mode==="date"?"date":"monthly";
     if(!g.planMode)g.planMode="monthly";
     /* Capture progress AFTER target fields match completion's canonical source, BEFORE add. */
@@ -13645,12 +13774,12 @@ function saveGoal(key){
   }else{
     const m=builtInGoalMeta[key];
     if(!m) return false;
-    const nameEl=document.querySelector(`[data-goal-name-built="${key}"]`);
-    const targetEl=byId(`goalTarget_${key}`);
-    const addEl=byId(`goalAdd_${key}`);
-    const hasTargetEl=byId(`goalHasTarget_${key}`);
-    const plannedEl=byId(`goalPlanned_${key}`);
-    const dateEl=byId(`goalDate_${key}`);
+    const nameEl=fieldRoot?.querySelector(`[data-goal-name-built="${CSS.escape(key)}"]`);
+    const targetEl=fieldRoot?.querySelector(`#${CSS.escape(`goalTarget_${key}`)}`);
+    const addEl=fieldRoot?.querySelector(`#${CSS.escape(`goalAdd_${key}`)}`);
+    const hasTargetEl=fieldRoot?.querySelector(`#${CSS.escape(`goalHasTarget_${key}`)}`);
+    const plannedEl=fieldRoot?.querySelector(`#${CSS.escape(`goalPlanned_${key}`)}`);
+    const dateEl=fieldRoot?.querySelector(`[data-goal-date="${CSS.escape(key)}"]`);
     renameOldName=goalDisplayName(key);
     if(nameEl){
       const n=nameEl.value.trim();
@@ -13670,7 +13799,7 @@ function saveGoal(key){
     if(goalUsesTarget(key)&&targetEl)state.goalTargets[key]=Math.max(0,Number(targetEl.value)||0);
     if(plannedEl)setGoalPlannedMonthly(key,plannedEl.value);
     if(dateEl)setGoalDate(key,dateEl.value||null);
-    const modeBtn=document.querySelector(`#goalsList .goal-card[data-goal-key="${CSS.escape(key)}"] [data-goal-plan-mode="${CSS.escape(key)}"].active`);
+    const modeBtn=fieldRoot?.querySelector(`[data-goal-plan-mode="${CSS.escape(key)}"].active`);
     if(modeBtn)setGoalPlanMode(key,modeBtn.dataset.mode);
     prevReached=isGoalReached(key);
     prevProgress=goalProgressRatio(key);
@@ -13684,6 +13813,7 @@ function saveGoal(key){
       markGoalMeaningfulProgress(key);
     }
   }
+  clearGoalCardDraft(key);
   persist(); render();
   /* Priority: completion > 50% > dormant > positive-pattern > ordinary > rename.
      First genuine contribution stays silent for messages. Progress still counts for pattern. */
@@ -13726,7 +13856,7 @@ function saveGoal(key){
   return true;
 }
 function refreshGoalPlanForecast(key,card){
-  card=card||document.querySelector(`#goalsList .goal-card[data-goal-key="${CSS.escape(key)}"]`);
+  card=card||goalsCardRootFor(key);
   if(!card)return;
   const targetEl=card.querySelector(`#${CSS.escape(key.startsWith("custom:")?`goalTarget_custom_${Number(key.slice(7))}`:`goalTarget_${key}`)}`);
   const plannedEl=card.querySelector(`[data-goal-planned="${CSS.escape(key)}"]`);
@@ -14045,7 +14175,7 @@ function renderSavingsGoalCard(key,opts){
   const card=document.createElement("article");
   const goalProgressSlot=getGoalMeaningfulProgressSlot(key);
   card.className="card goal-card"+(displayCollapsed?" is-collapsed":"")+(isMeaningfulProgressDormant(goalProgressSlot&&goalProgressSlot.lastMeaningfulProgressAt)?" is-dormant":"")
-    +(landscapeGrid&&freedomGoalsAdaptive.selection===key?" freedom-adaptive-selected":"");
+    +(landscapeGrid&&freedomGoalsAdaptive.selection===key&&document.body.classList.contains("freedom-goals-drawer-open")?" freedom-adaptive-selected":"");
   card.dataset.goalKey=key;
   card.dataset.goalIndex=String(resolvedGoalOrder().indexOf(key));
   card.dataset.recordId=isCustom?ensureGoalRecordId(state.customGoals[customIndex]):String(key);
@@ -14088,7 +14218,7 @@ function renderHousePocketCard(key,opts){
   const isDone=key==="housePocketDone";
   const card=document.createElement("article");
   card.className="card goal-card"+(displayCollapsed?" is-collapsed":"")+(isDone?" completed":"")
-    +(landscapeGrid&&freedomGoalsAdaptive.selection===key?" freedom-adaptive-selected":"");
+    +(landscapeGrid&&freedomGoalsAdaptive.selection===key&&document.body.classList.contains("freedom-goals-drawer-open")?" freedom-adaptive-selected":"");
   card.dataset.goalKey=key;
   card.dataset.goalIndex=String(resolvedGoalOrder().indexOf(key));
   const titleHtml=`<div class="goal-title">House Pocket</div>`;
@@ -14136,7 +14266,7 @@ function renderGoals(){
       freedomMotion.decorateNewCard(card,"goals",key);list.appendChild(card);
     }
   });
-  const skipToggle=el=>el.closest("input,textarea,select,a,.goal-toggle,.journey-chevron,.goal-section-head,button[data-archive-built-in],button[data-delete-built-in],button[data-archive-goal],button[data-delete-goal],button#recordHousePocket,button#archiveHousePocket,button[data-save-goal],button[data-life-happens-toggle],button[data-life-happens-take],button[data-correct-balance-toggle],button[data-correct-balance-save],button[data-goal-plan-section],button[data-goal-money-section],button[data-goal-plan-mode],[data-goal-planned],[data-goal-date],.save-btn");
+  const skipToggle=el=>el.closest("input,label,textarea,select,a,.goal-toggle,.journey-chevron,.goal-section-head,button[data-archive-built-in],button[data-delete-built-in],button[data-archive-goal],button[data-delete-goal],button#recordHousePocket,button#archiveHousePocket,button[data-save-goal],button[data-life-happens-toggle],button[data-life-happens-take],button[data-correct-balance-toggle],button[data-correct-balance-save],button[data-goal-plan-section],button[data-goal-money-section],button[data-goal-plan-mode],[data-goal-planned],[data-goal-date],.save-btn,.goal-correct-btn,.goal-correct-save,.goal-correct-wrap,.goal-correct-expand,.goal-field,.goal-plan-wrap");
   list.querySelectorAll("[data-goal-chevron]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     if(goalDragJustEnded) return;
@@ -14315,8 +14445,16 @@ function renderGoals(){
       if(msgEl){msgEl.textContent="";msgEl.hidden=true;}
     }
   }
-  function wireGoalsAdaptiveInteractions(root){
+  function wireGoalsCardRoot(root){
     if(!root)return;
+    root.querySelectorAll(".goal-head-main input,.goal-head-main label,.goal-head-main .goal-correct-btn").forEach(el=>{
+      el.addEventListener("mousedown",e=>e.stopPropagation());
+      el.addEventListener("click",e=>e.stopPropagation());
+    });
+    root.querySelectorAll(".goal-field-value,.goal-plan-value,.goal-stat-value").forEach(inp=>{
+      inp.addEventListener("mousedown",e=>e.stopPropagation());
+      inp.addEventListener("click",e=>e.stopPropagation());
+    });
     root.querySelectorAll("[data-save-goal]").forEach(btn=>btn.addEventListener("click",e=>{
       e.stopPropagation();
       const key=btn.dataset.saveGoal;
@@ -14337,113 +14475,126 @@ function renderGoals(){
       e.stopPropagation();
       toggleGoalSection(btn.dataset.goalMoneySection,"money");
     }));
+    root.querySelectorAll("[data-goal-plan-mode]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      const key=btn.dataset.goalPlanMode,mode=btn.dataset.mode;
+      const wrap=btn.closest(".goal-plan-wrap");
+      if(wrap){
+        wrap.querySelectorAll("[data-goal-plan-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+        wrap.querySelectorAll("[data-goal-plan-panel]").forEach(p=>{p.hidden=p.dataset.goalPlanPanel!==mode;});
+        refreshGoalPlanForecast(key,btn.closest(".goal-card"));
+      }
+    }));
+    root.querySelectorAll("[data-goal-planned]").forEach(inp=>inp.addEventListener("input",e=>{
+      refreshGoalPlanForecast(inp.dataset.goalPlanned,inp.closest(".goal-card"));
+    }));
+    root.querySelectorAll("[data-goal-date]").forEach(inp=>{
+      inp.addEventListener("mousedown",e=>e.stopPropagation());
+      inp.addEventListener("click",e=>{
+        e.stopPropagation();
+        if(typeof inp.showPicker==="function"){
+          try{inp.showPicker();}catch(_){/* host may reject without user gesture */ }
+        }
+      });
+      inp.addEventListener("input",e=>{
+        refreshGoalPlanForecast(inp.dataset.goalDate,inp.closest(".goal-card"));
+      });
+    });
+    root.querySelectorAll("input[id^=\"goalTarget_\"]").forEach(inp=>inp.addEventListener("input",e=>{
+      const card=inp.closest(".goal-card");
+      const key=card&&card.dataset.goalKey;
+      if(!key)return;
+      refreshGoalPlanForecast(key,card);
+    }));
+    root.querySelectorAll("[data-life-happens-toggle]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      const key=btn.dataset.lifeHappensToggle;
+      const cardRoot=btn.closest(".goal-card")||root;
+      const wrap=btn.closest(".goal-life-happens-wrap")?.querySelector(".goal-life-happens-expand");
+      goalLifeHappensOpen[key]=!goalLifeHappensOpen[key];
+      if(wrap){
+        wrap.classList.toggle("is-collapsed",!goalLifeHappensOpen[key]);
+        const panel=wrap.querySelector(".goal-life-happens-panel");
+        const inp=goalLifeHappensInputEl(key,cardRoot);
+        const msgEl=cardRoot.querySelector(`[data-life-happens-msg="${CSS.escape(key)}"]`);
+        if(goalLifeHappensOpen[key]){
+          if(panel&&!freedomMotion.reduced){
+            panel.classList.add("freedom-body-reveal");
+            setTimeout(()=>panel.classList.remove("freedom-body-reveal"),420);
+          }
+        }else{
+          if(inp)inp.value="";
+          if(msgEl){msgEl.textContent="";msgEl.hidden=true;}
+        }
+        syncGoalsDrawerVerticalLayout();
+        return;
+      }
+      renderGoals();
+    }));
+    root.querySelectorAll("[data-life-happens-take]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      const key=btn.dataset.lifeHappensTake;
+      const cardRoot=btn.closest(".goal-card")||root;
+      const amountEl=goalLifeHappensInputEl(key,cardRoot);
+      const msgEl=cardRoot.querySelector(`[data-life-happens-msg="${CSS.escape(key)}"]`);
+      const amount=Math.max(0,Number(amountEl?.value)||0);
+      if(!amount){amountEl?.focus();return}
+      const result=applyLifeHappens(key,amount);
+      if(!result.ok){
+        if(result.reason==="over"&&msgEl){
+          msgEl.textContent="That's more than is currently in this goal.";
+          msgEl.hidden=false;
+        }
+        amountEl?.focus();
+        return;
+      }
+      if(amountEl)amountEl.value="";
+      checkDemoLifeHappensNote();
+      persist();render();
+    }));
+    root.querySelectorAll("[data-correct-balance-toggle]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      const key=btn.dataset.correctBalanceToggle;
+      const cardRoot=btn.closest(".goal-card")||root;
+      const wrap=btn.closest(".goal-correct-wrap")?.querySelector(".goal-correct-expand");
+      goalCorrectBalanceOpen[key]=!goalCorrectBalanceOpen[key];
+      if(wrap){
+        wrap.classList.toggle("is-collapsed",!goalCorrectBalanceOpen[key]);
+        const panel=wrap.querySelector(".goal-correct-panel");
+        const inp=goalCorrectBalanceInputEl(key,cardRoot);
+        if(goalCorrectBalanceOpen[key]){
+          if(panel&&!freedomMotion.reduced){
+            panel.classList.add("freedom-body-reveal");
+            setTimeout(()=>panel.classList.remove("freedom-body-reveal"),420);
+          }
+        }else if(inp){
+          inp.value="";
+        }
+        syncGoalsDrawerVerticalLayout();
+        return;
+      }
+      renderGoals();
+    }));
+    root.querySelectorAll("[data-correct-balance-save]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      const key=btn.dataset.correctBalanceSave;
+      const cardRoot=btn.closest(".goal-card")||root;
+      const inp=goalCorrectBalanceInputEl(key,cardRoot);
+      const raw=inp?.value?.trim();
+      if(!raw){inp?.focus();return}
+      const prevReached=isGoalReached(key);
+      const result=applyBalanceCorrection(key,Number(raw)||0);
+      if(!result.ok){
+        if(result.reason==="same"){inp?.focus();return}
+        return;
+      }
+      if(inp)inp.value="";
+      goalCorrectBalanceOpen[key]=false;
+      persist();render();
+      checkGoalCompletionCelebration(key,prevReached);
+    }));
   }
-  wireGoalsAdaptiveInteractions(list);
-  list.querySelectorAll("[data-goal-plan-mode]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    const key=btn.dataset.goalPlanMode,mode=btn.dataset.mode;
-    /* Plan mode commits on Save; toggle panels for live preview only. */
-    const wrap=btn.closest(".goal-plan-wrap");
-    if(wrap){
-      wrap.querySelectorAll("[data-goal-plan-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
-      wrap.querySelectorAll("[data-goal-plan-panel]").forEach(p=>{p.hidden=p.dataset.goalPlanPanel!==mode;});
-      refreshGoalPlanForecast(key,btn.closest(".goal-card"));
-    }
-  }));
-  list.querySelectorAll("[data-goal-planned]").forEach(inp=>inp.addEventListener("input",e=>{
-    const key=inp.dataset.goalPlanned;
-    refreshGoalPlanForecast(key,inp.closest(".goal-card"));
-  }));
-  list.querySelectorAll("[data-goal-date]").forEach(inp=>inp.addEventListener("input",e=>{
-    const key=inp.dataset.goalDate;
-    refreshGoalPlanForecast(key,inp.closest(".goal-card"));
-  }));
-  list.querySelectorAll("input[id^=\"goalTarget_\"]").forEach(inp=>inp.addEventListener("input",e=>{
-    const card=inp.closest(".goal-card");
-    const key=card&&card.dataset.goalKey;
-    if(!key)return;
-    refreshGoalPlanForecast(key,card);
-  }));
-  list.querySelectorAll("[data-life-happens-toggle]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    const key=btn.dataset.lifeHappensToggle;
-    const wrap=btn.closest(".goal-life-happens-wrap")?.querySelector(".goal-life-happens-expand");
-    goalLifeHappensOpen[key]=!goalLifeHappensOpen[key];
-    if(wrap){
-      wrap.classList.toggle("is-collapsed",!goalLifeHappensOpen[key]);
-      const panel=wrap.querySelector(".goal-life-happens-panel");
-      const inp=byId(goalLifeHappensInputId(key));
-      const msgEl=wrap.querySelector(`[data-life-happens-msg="${CSS.escape(key)}"]`);
-      if(goalLifeHappensOpen[key]){
-        if(panel&&!freedomMotion.reduced){
-          panel.classList.add("freedom-body-reveal");
-          setTimeout(()=>panel.classList.remove("freedom-body-reveal"),420);
-        }
-      }else{
-        if(inp)inp.value="";
-        if(msgEl){msgEl.textContent="";msgEl.hidden=true;}
-      }
-      return;
-    }
-    renderGoals();
-  }));
-  list.querySelectorAll("[data-life-happens-take]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    const key=btn.dataset.lifeHappensTake;
-    const amountEl=byId(goalLifeHappensInputId(key));
-    const msgEl=list.querySelector(`[data-life-happens-msg="${CSS.escape(key)}"]`);
-    const amount=Math.max(0,Number(amountEl?.value)||0);
-    if(!amount){amountEl?.focus();return}
-    const result=applyLifeHappens(key,amount);
-    if(!result.ok){
-      if(result.reason==="over"&&msgEl){
-        msgEl.textContent="That's more than is currently in this goal.";
-        msgEl.hidden=false;
-      }
-      amountEl?.focus();
-      return;
-    }
-    if(amountEl)amountEl.value="";
-    checkDemoLifeHappensNote();
-    persist();render();
-  }));
-  list.querySelectorAll("[data-correct-balance-toggle]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    const key=btn.dataset.correctBalanceToggle;
-    const wrap=btn.closest(".goal-correct-wrap")?.querySelector(".goal-correct-expand");
-    goalCorrectBalanceOpen[key]=!goalCorrectBalanceOpen[key];
-    if(wrap){
-      wrap.classList.toggle("is-collapsed",!goalCorrectBalanceOpen[key]);
-      const panel=wrap.querySelector(".goal-correct-panel");
-      const inp=byId(goalCorrectBalanceInputId(key));
-      if(goalCorrectBalanceOpen[key]){
-        if(panel&&!freedomMotion.reduced){
-          panel.classList.add("freedom-body-reveal");
-          setTimeout(()=>panel.classList.remove("freedom-body-reveal"),420);
-        }
-      }else if(inp){
-        inp.value="";
-      }
-      return;
-    }
-    renderGoals();
-  }));
-  list.querySelectorAll("[data-correct-balance-save]").forEach(btn=>btn.addEventListener("click",e=>{
-    e.stopPropagation();
-    const key=btn.dataset.correctBalanceSave;
-    const inp=byId(goalCorrectBalanceInputId(key));
-    const raw=inp?.value?.trim();
-    if(!raw){inp?.focus();return}
-    const prevReached=isGoalReached(key);
-    const result=applyBalanceCorrection(key,Number(raw)||0);
-    if(!result.ok){
-      if(result.reason==="same"){inp?.focus();return}
-      return;
-    }
-    if(inp)inp.value="";
-    persist();render();
-    checkGoalCompletionCelebration(key,prevReached);
-  }));
+  wireGoalsCardRoot(list);
   const drawerBody=byId("goalsAdaptiveDrawerBody");
   const drawerFoot=byId("goalsAdaptiveDrawerFooter");
   const drawerEl=byId("goalsAdaptiveDrawer");
@@ -14466,8 +14617,8 @@ function renderGoals(){
       drawerEl.setAttribute("aria-hidden","false");
       document.body.classList.add("freedom-goals-drawer-open");
       syncFreedomAdaptiveLandscapeDrawerHost();
-      wireGoalsAdaptiveInteractions(drawerBody);
-      if(drawerFoot)wireGoalsAdaptiveInteractions(drawerFoot);
+      wireGoalsCardRoot(drawerBody);
+      if(drawerFoot)wireGoalsCardRoot(drawerFoot);
       syncGoalsDrawerVerticalLayout();
     }
   }else if(drawerBody){
