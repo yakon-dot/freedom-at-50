@@ -1,8 +1,8 @@
 # Phase 05.1 — Journey liquid glass
 
-**iPhone Journey glass is visually approved and locked.** Use the iPhone outer card as the master glass reference for the remaining screens.
+**Journey liquid glass is visually approved and locked** on **iPhone** (outer card) and **iPad** (portrait inline + landscape grid/drawer), simulator review 20 Dec 2025. **Journey is the master visual reference** for Overview, Goals, Pension and Notes — do not change approved materials without a new design review.
 
-**iPad Journey glass is functionally verified in portrait and landscape.** Its transparency, blur and reflections still need to match the final iPhone treatment. The recorded iPad values describe the current implementation and remain pending visual alignment.
+The tables below record the locked implementation values (iPhone and iPad palettes differ by design).
 
 **Outstanding work** includes Overview, Goals, Pension and internal section styling. Grok will continue from this checkpoint.
 
@@ -20,7 +20,7 @@ The targets are direct children of `#journey #loanList`. Summary pills, Add, nes
 
 ## Material specification
 
-| Property | iPad current, alignment pending | iPhone locked |
+| Property | iPad locked | iPhone locked |
 |---|---|---|
 | Charcoal base | rgba(24,25,32,.50) | rgba(18,20,24,.08) |
 | Backdrop filter | blur(24px) saturate(.82) | blur(4.8px), natural saturation |
@@ -66,7 +66,7 @@ The second phrase of each block is a `.journey-line` span. It starts a new line 
 
 ## Exact CSS snapshot
 
-The following two excerpts from `index.html` record the current implementation. Only the iPhone glass values are visually approved and locked. Edit the source and refresh these excerpts together.
+The following two excerpts from `index.html` record the current implementation. iPhone and iPad Journey glass values in these excerpts are visually approved and locked. Edit the source and refresh these excerpts together.
 
 ### Phone layout
 
