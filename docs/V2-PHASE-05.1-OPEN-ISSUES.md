@@ -1,6 +1,6 @@
 # Phase 05.1 — Open issues and remaining work
 
-[Approved Journey glass reference](V2-PHASE-05.1-JOURNEY-LIQUID-GLASS.md)
+[Locked iPhone Journey glass reference](V2-PHASE-05.1-JOURNEY-LIQUID-GLASS.md)
 
 ## Existing iPhone Dynamic Island overlap
 
@@ -10,6 +10,9 @@ Treat any safe-area treatment as a separate review. Check text visibility during
 
 ## Remaining scope
 
-- Extend the approved glass to Overview, Goals and Pension only after screen-specific review. Use Journey as the material master and Pension as the drawer styling reference. No new material has been applied to those screens.
+- iPhone Journey outer glass is visually approved and locked. Keep it as the reference.
+- iPad Journey passed functional verification. Match its portrait and landscape glass to the final iPhone transparency, blur and reflection treatment before visual sign-off.
+- Overview, Goals and Pension glass remain outstanding. Preserve Overview links and use Pension as the drawer styling reference.
+- Internal section styling remains outstanding, including the contents of expanded Journey cards. The outer glass approval does not cover these sections.
 - [Phase 05.2 card management](V2-PHASE-05.2-CARD-MANAGEMENT.md) and Phase 06 Notes lettering remain separate. The three untracked Notes paper artwork files are unrelated to this PR.
 - Simulator review does not cover physical-device performance, system Dynamic Type settings or all accessibility contrast conditions. Include these in device QA before release. No release, production iPad enablement or deployment is included.

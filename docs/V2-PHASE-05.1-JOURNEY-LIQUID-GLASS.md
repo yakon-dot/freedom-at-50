@@ -1,6 +1,12 @@
 # Phase 05.1 — Journey liquid glass
 
-**Visually approved.** Journey is the master glass reference for Overview, Goals and Pension. This phase implements the material on Journey only. Follow the [Phase 04 layout reference](V2-PHASE-04-JOURNEY-ADAPTIVE-LAYOUT.md) for geometry and interaction. See [open issues and follow-up](V2-PHASE-05.1-OPEN-ISSUES.md) before extending it.
+**iPhone Journey glass is visually approved and locked.** Use the iPhone outer card as the master glass reference for the remaining screens.
+
+**iPad Journey glass is functionally verified in portrait and landscape.** Its transparency, blur and reflections still need to match the final iPhone treatment. The recorded iPad values describe the current implementation and remain pending visual alignment.
+
+**Outstanding work** includes Overview, Goals, Pension and internal section styling. Grok will continue from this checkpoint.
+
+Follow the [Phase 04 layout reference](V2-PHASE-04-JOURNEY-ADAPTIVE-LAYOUT.md) for geometry and interaction. See [open issues and follow-up](V2-PHASE-05.1-OPEN-ISSUES.md) before extending it.
 
 ## Where the material applies
 
@@ -14,7 +20,7 @@ The targets are direct children of `#journey #loanList`. Summary pills, Add, nes
 
 ## Material specification
 
-| Property | iPad master | iPhone |
+| Property | iPad current, alignment pending | iPhone locked |
 |---|---|---|
 | Charcoal base | rgba(24,25,32,.50) | rgba(18,20,24,.08) |
 | Backdrop filter | blur(24px) saturate(.82) | blur(4.8px), natural saturation |
@@ -60,7 +66,7 @@ The second phrase of each block is a `.journey-line` span. It starts a new line 
 
 ## Exact CSS snapshot
 
-The following two excerpts from `index.html` record the approved values. Edit the source and refresh these excerpts together.
+The following two excerpts from `index.html` record the current implementation. Only the iPhone glass values are visually approved and locked. Edit the source and refresh these excerpts together.
 
 ### Phone layout
 
@@ -185,7 +191,7 @@ body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-jo
 
 ## Verification and reproduction
 
-Use Freedom Dev Debug with sample records. Keep the approved `index.html` in sync with the native public bundle. Do not copy simulator test instrumentation into the project.
+Use Freedom Dev Debug with sample records. Keep the current `index.html` in sync with the native public bundle. Do not copy simulator test instrumentation into the project.
 
 1. On iPhone 17 (402 × 874), view Journey at the top and scroll the first card over the campervan (240px scroll in the sample). Check the headline breaks, balance, returned percentage and warm lights. Expand, check the bottom reflection and collapse. Both states must retain the 8% tint, 4.8px blur and unchanged edge masks.
 2. On iPad Pro 13-inch (M5) portrait, expand a collapsed card, inspect the lower corner and controls, then collapse. The next card should move with the stack. No drawer should open.
@@ -193,7 +199,7 @@ Use Freedom Dev Debug with sample records. Keep the approved `index.html` in syn
 
 ### Recorded simulator results
 
-The isolated Debug test copies used the approved page source with sample-data and measurement scripts added outside the repository. The uninstrumented Freedom Dev build was also installed and launched on both simulators. All dimensions below are CSS pixels for these sample records.
+The isolated Debug test copies used the checkpoint page source with sample-data and measurement scripts added outside the repository. The uninstrumented Freedom Dev build was also installed and launched on both simulators. All dimensions below are CSS pixels for these sample records.
 
 | Simulator | Result |
 |---|---|
@@ -205,7 +211,7 @@ The initial landscape restore check was inconclusive after orientation changed. 
 
 ### Regression suite
 
-All 13 scripts passed on the approved source. Run from the repository root with dependencies installed and Chrome available. The final group uses a local static server rooted here. Set `FREEDOM_BASE` if its address differs from `http://127.0.0.1:8765`.
+All 13 scripts passed on the checkpoint source. Run from the repository root with dependencies installed and Chrome available. The final group uses a local static server rooted here. Set `FREEDOM_BASE` if its address differs from `http://127.0.0.1:8765`.
 
 ```sh
 npm run test:adaptive-layout-phase04
