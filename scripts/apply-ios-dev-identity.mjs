@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripMacOsMetadata } from "./strip-macos-metadata.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pbxPath = path.join(root, "ios/App/App.xcodeproj/project.pbxproj");
@@ -150,6 +151,7 @@ function main() {
       PROD_DISPLAY_NAME +
       " / AppIcon / iPhone-only"
   );
+  stripMacOsMetadata(path.join(root, "ios", "App", "App", "public"));
 }
 
 main();

@@ -10,9 +10,10 @@ Treat any safe-area treatment as a separate review. Check text visibility during
 
 ## Remaining scope
 
-- iPhone Journey outer glass is visually approved and locked. Keep it as the reference.
-- iPad Journey passed functional verification. Match its portrait and landscape glass to the final iPhone transparency, blur and reflection treatment before visual sign-off.
+- iPhone Journey outer glass is visually approved and locked. **Journey is the master visual reference** for remaining tabs (Overview, Goals, Pension, Notes adaptive glass and charcoal interiors).
+- iPad Journey (portrait wallpaper, landscape grid glass, drawer, charcoal interiors) — **visually approved and locked** (simulator review, 20 Dec 2025). No further design changes on this PR without a new review.
+- **Functional QA still open** (see [`JOURNEY-FUNCTIONAL-REGRESSION.md`](JOURNEY-FUNCTIONAL-REGRESSION.md) outstanding table): iPad card reordering, Archive/Delete on iPad, native Freedom date picker, physical iPhone device pass.
 - Overview, Goals and Pension glass remain outstanding. Preserve Overview links and use Pension as the drawer styling reference.
-- Internal section styling remains outstanding, including the contents of expanded Journey cards. The outer glass approval does not cover these sections.
+- Expanded Journey card interiors (iPad portrait + landscape drawer) use a shared charcoal treatment in code; confirm readability and accent hierarchy on review.
 - [Phase 05.2 card management](V2-PHASE-05.2-CARD-MANAGEMENT.md) and Phase 06 Notes lettering remain separate. The three untracked Notes paper artwork files are unrelated to this PR.
 - Simulator review does not cover physical-device performance, system Dynamic Type settings or all accessibility contrast conditions. Include these in device QA before release. No release, production iPad enablement or deployment is included.

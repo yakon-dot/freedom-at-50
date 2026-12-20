@@ -4150,8 +4150,9 @@ body.freedom-journey-adaptive-portrait #journey #loanList{
   gap:18px;
 }
 body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card{width:100%;max-width:100%;margin-inline:0}
-body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .card-body-wrap{display:block}
-body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card.is-collapsed .card-body-wrap{display:none}
+/* Only the main expanded body — nested section/correct-balance wraps keep grid collapse (iPhone parity). */
+body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card > .card-body-wrap{display:block}
+body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card.is-collapsed > .card-body-wrap{display:none}
 body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .loan-title,
 body.freedom-journey-adaptive-portrait #journey #loanList > .loan-card .loan-title-input{
   font-size:clamp(17px,2vw,19px);
@@ -4272,9 +4273,9 @@ body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card{
   --glass-peak:#ffd0ac;
   --glass-coral:255 150 102;
 }
-/* Phone Journey only. The warm reflection and tablet defaults stay shared. */
-body.journey-active-v313:not(.freedom-wide-device) #journey #loanList{
-  /* Use the monthly tint with less blur to retain wallpaper shapes on the larger card. */
+/* Locked Journey outer-card glass (iPhone + iPad). Warm peach layers stay shared on :root. */
+body.journey-active-v313:not(.freedom-wide-device) #journey #loanList,
+body.journey-active-v313.freedom-wide-device #journey #loanList{
   --glass-charcoal:18 20 24;
   --journey-surface-alpha:.08;
   --glass-frost:blur(4.8px);
@@ -4290,7 +4291,7 @@ body.journey-active-v313:not(.freedom-wide-device) #journey #loanList{
   --cool-edge-alpha:.22;
 }
 /* Resolve the master material on the card so each layout can inherit its own palette. */
-body.freedom-journey-adaptive-landscape:not(.freedom-journey-drawer-open) #journey #loanList > .loan-card.is-collapsed,
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card.is-collapsed,
 body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-journey-adaptive-portrait,:not(.freedom-wide-device)) #journey #loanList > .loan-card:not(.is-dragging){
   --glass-surface:
     radial-gradient(ellipse var(--cool-spot,24% 18%) at 4% 0%,rgb(var(--glass-silver) / var(--cool-spot-alpha,.09)),transparent),
@@ -4312,7 +4313,7 @@ body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-jo
   box-shadow:var(--glass-depth);
 }
 /* Reflect light above the surface and its inset shadows, inside the existing curve. */
-body.freedom-journey-adaptive-landscape:not(.freedom-journey-drawer-open) #journey #loanList > .loan-card.is-collapsed::before,
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card.is-collapsed::before,
 body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-journey-adaptive-portrait,:not(.freedom-wide-device)) #journey #loanList > .loan-card:not(.is-dragging)::before{
   content:"";
   display:block;
@@ -4329,7 +4330,7 @@ body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-jo
     linear-gradient(to top,#0007,transparent) right bottom / 6px 43% no-repeat;
 }
 /* Trace the existing 1px border without clipping controls or changing geometry. */
-body.freedom-journey-adaptive-landscape:not(.freedom-journey-drawer-open) #journey #loanList > .loan-card.is-collapsed::after,
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card.is-collapsed::after,
 body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-journey-adaptive-portrait,:not(.freedom-wide-device)) #journey #loanList > .loan-card:not(.is-dragging)::after{
   content:"";
   position:absolute;
@@ -4340,6 +4341,26 @@ body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-jo
   background:var(--glass-rim);
   mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
   mask-composite:exclude;
+}
+/* Landscape grid selection — peach ring only while the drawer is open. */
+body.journey-active-v313.freedom-journey-adaptive-landscape.freedom-journey-drawer-open #journey #loanList > .loan-card.is-collapsed.freedom-adaptive-selected{
+  border-color:rgba(239,203,170,.78)!important;
+  background:var(--glass-surface)!important;
+  -webkit-backdrop-filter:var(--glass-frost)!important;
+  backdrop-filter:var(--glass-frost)!important;
+  box-shadow:
+    inset var(--cool-bevel,1.4px 2.1px 7.5px -1.4px) rgb(var(--glass-silver) / var(--cool-bevel-alpha,.10)),
+    inset -2px -3px 7px -3px rgb(var(--glass-peach) / .36),
+    0 10px 16px -6px rgb(0 0 0 / .52),
+    0 0 0 1px rgba(239,203,170,.42),
+    0 0 20px rgba(239,203,170,.1)!important;
+}
+body.journey-active-v313.freedom-journey-adaptive-portrait #journey #loanList > .loan-card.freedom-adaptive-selected:not(.is-dragging){
+  border-color:transparent!important;
+  background:var(--glass-surface)!important;
+  -webkit-backdrop-filter:var(--glass-frost)!important;
+  backdrop-filter:var(--glass-frost)!important;
+  box-shadow:var(--glass-depth)!important;
 }
 body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card .loan-title{
   font-size:clamp(17px,1.5vw,19px);
@@ -4526,107 +4547,7 @@ body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .freedom
   font-size:13px;
   padding:6px 11px;
 }
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-correct-btn{
-  font-size:13px;
-  font-weight:650;
-  color:rgba(239,203,170,.88);
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat{
-  background:rgb(32,34,38);
-  border:1px solid rgba(72,76,84,.92);
-  border-radius:15px;
-  opacity:1;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat small{
-  color:rgba(214,212,206,.86);
-  font-size:11px;
-  font-weight:550;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat strong{
-  color:rgba(245,244,240,.94);
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan{
-  border:1px solid rgba(132,189,145,.28);
-  background:rgb(22,26,24);
-  padding:12px 14px 10px;
-  border-radius:16px;
-  opacity:1;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money{
-  border:1px solid rgba(239,203,170,.26);
-  background:rgb(26,24,22);
-  padding:12px 14px 10px;
-  border-radius:16px;
-  opacity:1;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan:not(.is-collapsed) .goal-section-body{
-  margin-top:10px;
-  padding:10px 6px 4px;
-  border-top:1px solid rgba(132,189,145,.16);
-  background:rgb(24,28,26);
-  border-radius:0 0 12px 12px;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money:not(.is-collapsed) .goal-section-body{
-  margin-top:10px;
-  padding:10px 6px 4px;
-  border-top:1px solid rgba(239,203,170,.14);
-  background:rgb(28,26,24);
-  border-radius:0 0 12px 12px;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-correct-expand:not(.is-collapsed) .goal-correct-panel{
-  background:rgb(28,26,24);
-  border:1px solid rgba(72,76,84,.85);
-  border-radius:12px;
-  padding:10px 12px;
-  margin-top:8px;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan .journey-mode-btn.active{
-  border-color:rgba(132,189,145,.42);
-  background:rgba(132,189,145,.14);
-  color:rgba(228,240,232,.94);
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money .journey-add-repayment{
-  border-color:rgba(239,203,170,.32);
-  background:rgba(239,203,170,.12);
-  color:rgba(244,234,220,.94);
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-body .journey-card-body,
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-correct-panel{
-  color:rgba(236,232,224,.9);
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail input,
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat-value,
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .journey-field-value,
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-field-value{
-  background:rgb(36,38,42);
-  border:1px solid rgba(76,80,88,.95);
-  border-radius:12px;
-  padding:10px 12px;
-  color:#f5f4f0;
-  opacity:1;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .loan-stat input.loan-stat-value{
-  padding:8px 10px;
-  margin-top:4px;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan .goal-section-title{
-  color:rgba(142,196,156,.98);
-  font-size:13px;
-  font-weight:780;
-  letter-spacing:.08em;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money .goal-section-title{
-  color:rgba(239,203,170,.96);
-  font-size:13px;
-  font-weight:780;
-  letter-spacing:.08em;
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-plan .goal-section-summary-line{
-  color:rgba(158,210,168,.86);
-}
-body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .goal-section-money .goal-section-summary-line{
-  color:rgba(225,198,170,.84);
-}
+/* Drawer detail interiors inherit body.journey-active-v313 #journey (iPhone reference). Layout only below. */
 body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail .journey-chevron{display:none}
 body.freedom-journey-adaptive-landscape .freedom-adaptive-drawer-detail > .progress{
   width:100%;
@@ -5670,6 +5591,9 @@ body.journey-active-v313 #journey .goal-section-money .journey-section-heading{
   display:block;margin-top:0;margin-bottom:10px;
 }
 body.journey-active-v313 #journey .goal-section + .journey-card-footer{margin-top:14px}
+body.journey-active-v313.freedom-journey-adaptive-portrait #journey .journey-head-main .journey-field{
+  max-width:50%;
+}
 
 /* ===== Freedom motion pass (v316) — interaction only ===== */
 :root{
@@ -11712,13 +11636,56 @@ function journeyAdaptiveMode(){
   return land?"landscape":"portrait";
 }
 function journeyCardRootFor(i){
-  const mode=journeyAdaptiveMode();
-  if(mode==="landscape"&&freedomJourneyAdaptive.selection===i){
+  if(freedomJourneyAdaptive.selection===i){
     const drawer=byId("journeyAdaptiveDrawerBody");
     const inDrawer=drawer?.querySelector(`.loan-card[data-loan-index="${i}"]`);
     if(inDrawer)return inDrawer;
   }
   return document.querySelector(`#loanList .loan-card[data-loan-index="${i}"]`);
+}
+/** Active loan card root — avoids duplicate id collisions between grid summaries and landscape drawer. */
+function journeyCorrectBalanceInputEl(i,root){
+  root=root||journeyCardRootFor(i);
+  if(!root)return null;
+  const id=loanCorrectBalanceInputId(i);
+  return root.querySelector(`#${CSS.escape(id)}`);
+}
+function journeyRepaymentInputEl(i,root){
+  root=root||journeyCardRootFor(i);
+  return root?.querySelector(`[data-loan-repayment="${i}"]`)||null;
+}
+function journeyRepaymentMsgEl(i,root){
+  root=root||journeyCardRootFor(i);
+  return root?.querySelector(`[data-loan-repayment-msg="${i}"]`)||null;
+}
+function captureJourneyCardUiState(i){
+  const landscapeDrawerOpen=journeyAdaptiveMode()==="landscape"&&freedomJourneyAdaptive.selection===i;
+  return{
+    planOpen:isLoanPlanSectionOpen(i),
+    moneyOpen:isLoanMoneySectionOpen(i),
+    correctOpen:!!loanCorrectBalanceOpen[i],
+    collapsed:landscapeDrawerOpen?null:!!state.loans[i]?.collapsed
+  };
+}
+function restoreJourneyCardUiState(i,ui){
+  if(!ui||!state.loans[i])return;
+  if(ui.planOpen!==undefined)loanPlanSectionOpen[i]=!!ui.planOpen;
+  if(ui.moneyOpen!==undefined)loanMoneySectionOpen[i]=!!ui.moneyOpen;
+  if(ui.correctOpen!==undefined)loanCorrectBalanceOpen[i]=!!ui.correctOpen;
+  if(ui.collapsed!=null)state.loans[i].collapsed=!!ui.collapsed;
+}
+function journeyPersistAndRefreshUi(i,mutate){
+  const scrollEl=byId("journeyAdaptiveDrawerBody");
+  const scrollTop=scrollEl?.scrollTop||0;
+  const ui=captureJourneyCardUiState(i);
+  mutate();
+  restoreJourneyCardUiState(i,ui);
+  if(journeyAdaptiveMode()!=="landscape"&&ui.collapsed===false)state.loans[i].collapsed=false;
+  clearJourneyCardDraft(i);
+  persist();
+  render();
+  if(scrollEl)scrollEl.scrollTop=scrollTop;
+  syncJourneyDrawerVerticalLayout();
 }
 function captureJourneyCardDraft(i,root){
   if(root==null)root=journeyCardRootFor(i);
@@ -11823,6 +11790,9 @@ function onFreedomJourneyAdaptiveViewportChange(prevMode,nextMode){
     if(nextMode==="portrait"&&state.loans[i]){
       state.loans[i].collapsed=false;
       freedomJourneyAdaptive.drafts[i]=freedomJourneyAdaptive.drafts[i]||{};
+    }
+    if((nextMode==="portrait"||nextMode==="phone")&&document.body.classList.contains("journey-active-v313")&&typeof renderLoans==="function"){
+      renderLoans();
     }
   }else if(prevMode==="portrait"&&nextMode==="landscape"){
     state.loans.forEach((loan,idx)=>{
@@ -13525,15 +13495,8 @@ function goalCorrectBalanceFieldsHtml(key,correctId,correctOpen){
   return correctBalanceFieldsHtml({toggleAttr:"data-correct-balance-toggle",toggleVal:key,saveAttr:"data-correct-balance-save",saveVal:key,correctId,correctOpen});
 }
 function loanCorrectBalanceFieldsHtml(i,correctId,correctOpen){
-  return correctBalanceFieldsHtml({
-    toggleAttr:"data-loan-correct-balance-toggle",
-    toggleVal:String(i),
-    saveAttr:"data-loan-correct-balance-save",
-    saveVal:String(i),
-    correctId,
-    correctOpen,
-    note:"Use this if the balance shown doesn't match what you actually have left to pay."
-  });
+  const note="Use this if the balance shown doesn't match what you actually have left to pay.";
+  return `<div class="goal-correct-wrap"><button class="goal-correct-btn" type="button" data-loan-correct-balance-toggle="${esc(String(i))}">Correct balance</button><div class="goal-correct-expand card-body-wrap${correctOpen?"":" is-collapsed"}"><div class="goal-correct-panel journey-card-body"><p class="goal-correct-note">${esc(note)}</p><div class="journey-field"><label for="${correctId}">Actual balance</label><input class="journey-field-value" id="${correctId}" inputmode="decimal" type="number" min="0" step="0.01" value="" placeholder="0.00" aria-label="Actual balance"></div><button class="goal-correct-save" type="button" data-loan-correct-balance-save="${esc(String(i))}">Save correction</button></div></div></div>`;
 }
 function applyBalanceCorrection(key,correctedAmount){
   const prev=getGoalCurrentBalance(key);
@@ -14621,13 +14584,14 @@ function setupGoalReorder(list){
 /* Shared Journey repayment apply — used by + Add repayment and Save.
    Clears the amount field only after a successful commit. Busy map blocks rapid double-apply. */
 const journeyRepaymentBusy={};
-function clearJourneyRepaymentMessage(i){
-  const msgEl=document.querySelector(`[data-loan-repayment-msg="${i}"]`);
+function clearJourneyRepaymentMessage(i,root){
+  const msgEl=journeyRepaymentMsgEl(i,root);
   if(msgEl){msgEl.textContent="";msgEl.hidden=true;}
 }
-function showJourneyRepaymentMessage(i,text){
-  const msgEl=document.querySelector(`[data-loan-repayment-msg="${i}"]`);
-  const input=byId(`loanRepayment_${i}`);
+function showJourneyRepaymentMessage(i,text,root){
+  root=root||journeyCardRootFor(i);
+  const msgEl=journeyRepaymentMsgEl(i,root);
+  const input=journeyRepaymentInputEl(i,root);
   if(msgEl){
     msgEl.textContent=text;
     msgEl.hidden=false;
@@ -14638,22 +14602,22 @@ function showJourneyRepaymentMessage(i,text){
   try{loanMoneySectionOpen[i]=true;}catch(err){}
   input?.focus();
 }
-function showJourneyRepaymentOverBalance(i,remaining){
-  showJourneyRepaymentMessage(i,`Your remaining balance is ${euro2(remaining)}. You can enter up to ${euro2(remaining)}.`);
+function showJourneyRepaymentOverBalance(i,remaining,root){
+  showJourneyRepaymentMessage(i,`Your remaining balance is ${euro2(remaining)}. You can enter up to ${euro2(remaining)}.`,root);
 }
-function showJourneyRepaymentInvalid(i){
-  showJourneyRepaymentMessage(i,"Enter a valid repayment amount greater than zero.");
+function showJourneyRepaymentInvalid(i,root){
+  showJourneyRepaymentMessage(i,"Enter a valid repayment amount greater than zero.",root);
 }
 /**
  * Parse the repayment field (or TEMP preview override).
  * Empty / blank / explicit 0 → empty (no repayment, no error).
  * Negative or non-numeric → invalid (caller must show error and keep the input).
  */
-function parseJourneyRepaymentField(i,amountOverride){
+function parseJourneyRepaymentField(i,amountOverride,root){
   if(amountOverride!=null&&Number(amountOverride)>0){
     return{ok:true,empty:false,invalid:false,amount:Math.round(Number(amountOverride)*100)/100};
   }
-  const input=byId(`loanRepayment_${i}`);
+  const input=journeyRepaymentInputEl(i,root);
   const raw=String(input&&input.value!=null?input.value:"").trim();
   if(!raw)return{ok:true,empty:true,invalid:false,amount:0};
   const num=Number(raw);
@@ -14673,22 +14637,23 @@ function applyJourneyRepaymentToLoan(i,opts){
   opts=opts||{};
   const loan=state.loans[i];
   if(!loan)return{ok:false,applied:false,amount:0,reason:"missing"};
-  const parsed=parseJourneyRepaymentField(i,opts.amountOverride);
+  const root=opts.root||journeyCardRootFor(i);
+  const parsed=parseJourneyRepaymentField(i,opts.amountOverride,root);
   if(parsed.invalid){
-    showJourneyRepaymentInvalid(i);
+    showJourneyRepaymentInvalid(i,root);
     return{ok:false,applied:false,amount:0,reason:"invalid",loan:loan,loanIndex:i};
   }
   const amount=parsed.amount||0;
   if(!amount||parsed.empty){
-    clearJourneyRepaymentMessage(i);
+    clearJourneyRepaymentMessage(i,root);
     return{ok:true,applied:false,amount:0,loan:loan,loanIndex:i};
   }
   const remaining=Math.round(Math.max(0,Number(loan.current)||0)*100)/100;
   if(amount>remaining){
-    showJourneyRepaymentOverBalance(i,remaining);
+    showJourneyRepaymentOverBalance(i,remaining,root);
     return{ok:false,applied:false,amount:amount,remaining:remaining,reason:"over",loan:loan,loanIndex:i};
   }
-  clearJourneyRepaymentMessage(i);
+  clearJourneyRepaymentMessage(i,root);
   const prevCurrent=loan.current;
   const prevFreedomDate=calculatedFreedomDate(prevCurrent,loan.payment);
   const isFirstActualRepayment=loan.firstRepaymentCompanionConsumed!==true&&!loan.lastRepaymentDate;
@@ -14705,7 +14670,7 @@ function applyJourneyRepaymentToLoan(i,opts){
   const prevProgress=starting?Math.max(0,(starting-prevCurrent)/starting):0;
   const nextProgress=starting?Math.max(0,(starting-loan.current)/starting):0;
   if(opts.collapseOnFirst!==false&&isFirstActualRepayment)loan.collapsed=true;
-  const input=byId(`loanRepayment_${i}`);
+  const input=journeyRepaymentInputEl(i,root);
   if(input)input.value="";
   return{
     ok:true,
@@ -14774,7 +14739,7 @@ function renderLoans(){
       +(displayCollapsed?" is-collapsed":"")
       +(loan.current<=0?" completed":"")
       +(isMeaningfulProgressDormant(loan.lastMeaningfulProgressAt)?" is-dormant":"")
-      +(landscapeGrid&&freedomJourneyAdaptive.selection===i?" freedom-adaptive-selected":"");
+      +(landscapeGrid&&freedomJourneyAdaptive.selection===i&&document.body.classList.contains("freedom-journey-drawer-open")?" freedom-adaptive-selected":"");
     card.dataset.loanIndex=String(i);
     card.dataset.recordId=ensureLoanRecordId(loan);
     const bodyCollapsed=landscapeGrid?true:loan.collapsed;
@@ -14784,7 +14749,7 @@ function renderLoans(){
       applyJourneyCardDraft(i,card);
     }
   });
-  const skipToggle=el=>el.closest("input,button[data-archive-loan],button[data-delete-loan],button[data-save-loan],button[data-add-repayment],button[data-loan-mode],button[data-loan-correct-balance-toggle],button[data-loan-correct-balance-save],button[data-loan-plan-section],button[data-loan-money-section],.save-btn,.journey-mode-btn,.goal-correct-btn,.goal-correct-save,.goal-section-head");
+  const skipToggle=el=>el.closest("input,label,button[data-archive-loan],button[data-delete-loan],button[data-save-loan],button[data-add-repayment],button[data-loan-mode],button[data-loan-correct-balance-toggle],button[data-loan-correct-balance-save],button[data-loan-plan-section],button[data-loan-money-section],.save-btn,.journey-mode-btn,.goal-correct-btn,.goal-correct-save,.goal-correct-wrap,.goal-correct-expand,.journey-field,.goal-section-head");
   function toggleLoanSection(i,kind){
     const isPlan=kind==="plan";
     const openMap=isPlan?loanPlanSectionOpen:loanMoneySectionOpen;
@@ -14828,7 +14793,7 @@ function renderLoans(){
     if(!wasCollapsed){
       loanCorrectBalanceOpen[i]=false;
       const card=head.closest(".loan-card");
-      const wrap=card?.querySelector(".card-body-wrap");
+      const wrap=card?.querySelector(":scope > .card-body-wrap");
       if(wrap&&!freedomMotion.reduced){
         // Animate body height only; apply card.is-collapsed on re-render so shell
         // padding/margins do not snap ahead of the height collapse.
@@ -14838,6 +14803,7 @@ function renderLoans(){
         return;
       }
     }
+    if(wasCollapsed)loanCorrectBalanceOpen[i]=false;
     state.loans[i].collapsed=!wasCollapsed;
     if(wasCollapsed)freedomMotion.setPendingReveal("journey",i);
     persist();renderLoans();freedomMotion.runPendingReveal();
@@ -14932,12 +14898,27 @@ function renderLoans(){
     toggleLoanSection(Number(btn.dataset.loanMoneySection),"money");
   }));
     root.querySelectorAll("input[data-loan]").forEach(input=>{
+    input.addEventListener("mousedown",e=>e.stopPropagation());
+    input.addEventListener("click",e=>e.stopPropagation());
     input.addEventListener("input",e=>{
       const i=Number(e.target.dataset.loan),field=e.target.dataset.field;
       /* Name / plan fields commit on Save only — live previews use DOM values. */
       if(field==="name")return;
       refreshLoanDerived(i);
     });
+  });
+    root.querySelectorAll("input.journey-freedom-date-input,input[data-field=\"freedomDate\"]").forEach(input=>{
+    input.addEventListener("mousedown",e=>e.stopPropagation());
+    input.addEventListener("click",e=>{
+      e.stopPropagation();
+      if(typeof input.showPicker==="function"){
+        try{input.showPicker();}catch(_){/* host may reject without user gesture */ }
+      }
+    });
+  });
+    root.querySelectorAll(".journey-head-main input,.journey-head-main label").forEach(el=>{
+    el.addEventListener("mousedown",e=>e.stopPropagation());
+    el.addEventListener("click",e=>e.stopPropagation());
   });
     root.querySelectorAll("[data-loan-mode]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
@@ -14953,12 +14934,13 @@ function renderLoans(){
     root.querySelectorAll("[data-loan-correct-balance-toggle]").forEach(btn=>btn.addEventListener("click",e=>{
     e.stopPropagation();
     const i=Number(btn.dataset.loanCorrectBalanceToggle);
+    const cardRoot=btn.closest(".loan-card")||root;
     const wrap=btn.closest(".goal-correct-wrap")?.querySelector(".goal-correct-expand");
     loanCorrectBalanceOpen[i]=!loanCorrectBalanceOpen[i];
     if(wrap){
       wrap.classList.toggle("is-collapsed",!loanCorrectBalanceOpen[i]);
       const panel=wrap.querySelector(".goal-correct-panel");
-      const inp=byId(loanCorrectBalanceInputId(i));
+      const inp=journeyCorrectBalanceInputEl(i,cardRoot);
       if(loanCorrectBalanceOpen[i]){
         if(panel&&!freedomMotion.reduced){
           panel.classList.add("freedom-body-reveal");
@@ -14977,17 +14959,19 @@ function renderLoans(){
     const i=Number(btn.dataset.loanCorrectBalanceSave);
     const loan=state.loans[i];
     if(!loan)return;
-    const inp=byId(loanCorrectBalanceInputId(i));
+    const cardRoot=btn.closest(".loan-card")||root;
+    const inp=journeyCorrectBalanceInputEl(i,cardRoot);
     const raw=inp?.value?.trim();
     if(!raw){inp?.focus();return;}
     const prev=loan.current;
     const next=Math.round(Math.max(0,Number(raw)||0)*100)/100;
     if(Math.abs(next-prev)<0.001){inp?.focus();return;}
-    applyLoanField(i,"current",next);
-    checkJourneyCompletionCelebration(loan,prev);
     loanCorrectBalanceOpen[i]=false;
     if(inp)inp.value="";
-    persist();render();
+    journeyPersistAndRefreshUi(i,()=>{
+      applyLoanField(i,"current",next);
+      checkJourneyCompletionCelebration(loan,prev);
+    });
   }));
     root.querySelectorAll("[data-loan-repayment]").forEach(input=>{
     input.addEventListener("input",()=>{
@@ -15001,16 +14985,19 @@ function renderLoans(){
     const i=Number(btn.dataset.addRepayment);
     if(!state.loans[i])return;
     if(journeyRepaymentBusy[i])return;
+    const cardRoot=btn.closest(".loan-card")||root;
     journeyRepaymentBusy[i]=true;
     try{
-      const result=applyJourneyRepaymentToLoan(i);
+      const result=applyJourneyRepaymentToLoan(i,{root:cardRoot});
       if(!result.ok)return;
       if(!result.applied){
-        byId(`loanRepayment_${i}`)?.focus();
+        journeyRepaymentInputEl(i,cardRoot)?.focus();
         return;
       }
-      persist();render();
-      presentJourneyRepaymentEffects(result);
+      loanMoneySectionOpen[i]=true;
+      let effects=result;
+      journeyPersistAndRefreshUi(i,()=>{});
+      presentJourneyRepaymentEffects(effects);
     }finally{
       journeyRepaymentBusy[i]=false;
     }
@@ -15024,10 +15011,11 @@ function renderLoans(){
     if(!loan){freedomSaveFeedback.cancel(saveKey);return;}
     if(journeyRepaymentBusy[i]){freedomSaveFeedback.cancel(saveKey);return;}
     const card=btn.closest(".loan-card")||journeyCardRootFor(i);
-    const nameEl=card?.querySelector(`input[data-loan="${i}"][data-field="name"]`);
-    const paymentEl=card?.querySelector(`input[data-loan="${i}"][data-field="payment"]`);
-    const dateEl=card?.querySelector(`input[data-loan="${i}"][data-field="freedomDate"]`);
-    const modeBtn=card?.querySelector(`[data-loan-mode="${i}"].active`);
+    const fieldRoot=journeyCardRootFor(i)||card;
+    const nameEl=fieldRoot?.querySelector(`input[data-loan="${i}"][data-field="name"]`);
+    const paymentEl=fieldRoot?.querySelector(`input[data-loan="${i}"][data-field="payment"]`);
+    const dateEl=fieldRoot?.querySelector(`input[data-loan="${i}"][data-field="freedomDate"]`);
+    const modeBtn=fieldRoot?.querySelector(`[data-loan-mode="${i}"].active`);
     const renameOldName=loan.name||"";
     /* TEMP DEV ONLY — renameFlow / positivePattern seeds may inject a repayment on Save. */
     const renameFlow=window.__FREEDOM_RENAME_FLOW__;
@@ -15037,16 +15025,16 @@ function renderLoans(){
       :((patternFlow&&Number(patternFlow.injectRepay)>0)?Number(patternFlow.injectRepay):0);
     /* Validate field repayment before mutating plan settings so invalid amounts are not discarded silently. */
     if(!(injectRepay>0)){
-      const peek=parseJourneyRepaymentField(i);
+      const peek=parseJourneyRepaymentField(i,null,fieldRoot);
       if(peek.invalid){
-        showJourneyRepaymentInvalid(i);
+        showJourneyRepaymentInvalid(i,fieldRoot);
         freedomSaveFeedback.cancel(saveKey);
         return;
       }
       if(peek.amount>0){
         const remaining=Math.round(Math.max(0,Number(loan.current)||0)*100)/100;
         if(peek.amount>remaining){
-          showJourneyRepaymentOverBalance(i,remaining);
+          showJourneyRepaymentOverBalance(i,remaining,fieldRoot);
           freedomSaveFeedback.cancel(saveKey);
           return;
         }
@@ -15067,29 +15055,40 @@ function renderLoans(){
       :false;
     journeyRepaymentBusy[i]=true;
     let repayResult={ok:true,applied:false,amount:0};
+    const scrollEl=byId("journeyAdaptiveDrawerBody");
+    const scrollTop=scrollEl?.scrollTop||0;
+    const ui=captureJourneyCardUiState(i);
+    if(journeyAdaptiveMode()!=="landscape")state.loans[i].collapsed=false;
     try{
       /* Inject override (preview) wins; otherwise apply any amount still in the repayment field. */
       repayResult=applyJourneyRepaymentToLoan(i,injectRepay>0
-        ?{amountOverride:injectRepay,collapseOnFirst:false}
-        :{collapseOnFirst:false});
+        ?{amountOverride:injectRepay,collapseOnFirst:false,root:fieldRoot}
+        :{collapseOnFirst:false,root:fieldRoot});
       if(!repayResult.ok){
         freedomSaveFeedback.cancel(saveKey);
         return;
       }
-      persist();render();
+      restoreJourneyCardUiState(i,ui);
+      if(journeyAdaptiveMode()!=="landscape")state.loans[i].collapsed=false;
+      clearJourneyCardDraft(i);
+      persist();
+      render();
+      if(scrollEl)scrollEl.scrollTop=scrollTop;
+      syncJourneyDrawerVerticalLayout();
       if(repayResult.applied){
         presentJourneyRepaymentEffects(repayResult);
       }else if(genuineRename&&window.FreedomRenameAck&&typeof window.FreedomRenameAck.tryPresent==="function"){
         window.FreedomRenameAck.tryPresent({kind:"journey",newName:renameNewName});
       }
       const freshRoot=journeyCardRootFor(i);
-      const freshBtn=freshRoot?.querySelector(`[data-save-loan="${i}"]`);
+      const freshBtn=freshRoot?.querySelector(`[data-save-loan="${i}"]`)
+        ||byId("journeyAdaptiveDrawerFooter")?.querySelector(`[data-save-loan="${i}"]`);
       freedomSaveFeedback.afterSuccess(saveKey,freshBtn,()=>{
+        if(journeyAdaptiveMode()!=="portrait")return;
         const live=state.loans[i];
-        if(!live)return;
-        clearJourneyCardDraft(i);
-        if(journeyAdaptiveMode()==="landscape")closeJourneyAdaptiveDrawer();
-        else if(!live.collapsed)toggleLoanCollapsed(i);
+        if(!live||live.collapsed)return;
+        const head=list.querySelector(`[data-toggle-loan="${i}"]`);
+        toggleLoanCollapsed(i,head);
       });
     }finally{
       journeyRepaymentBusy[i]=false;

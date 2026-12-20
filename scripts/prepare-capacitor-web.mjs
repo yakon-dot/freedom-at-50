@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripMacOsMetadata } from "./strip-macos-metadata.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const www = path.join(root, "www");
@@ -62,6 +63,8 @@ fs.mkdirSync(www, { recursive: true });
 
 for (const file of ROOT_FILES) copyFile(file);
 copyDir("assets");
+stripMacOsMetadata(path.join(root, "assets"));
+stripMacOsMetadata(www);
 
 // Marker so native debugging can confirm the staged bundle origin.
 fs.writeFileSync(

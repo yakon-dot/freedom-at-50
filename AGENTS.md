@@ -11,3 +11,48 @@ After implementing a visual or functional change:
 7. Do not ask me to type "approved" when a clickable review or merge control is available.
 
 Apply this workflow to future Cursor and Codex work in the Freedom repository.
+
+## Functional regression testing (mandatory)
+
+These rules apply to **all Freedom tabs** (Home, Overview, Journey, Goals, Pension, Notes, More/Archive/Victories, onboarding, Demo Mode, subscriptions) and to **every future V2 phase**, not only Journey. The permanent Journey behaviour matrix lives in [`docs/JOURNEY-FUNCTIONAL-REGRESSION.md`](docs/JOURNEY-FUNCTIONAL-REGRESSION.md); use it and phase tests as the depth standard; adapt the same pattern—persisted state vs UI drafts, Save semantics, adaptive portrait/landscape, three presentation surfaces where applicable—for Goals, Pension, and Notes.
+
+Complete automated functional verification **before** asking Dorota for manual visual review on simulator or device. Do not rely on CSS/source-contract tests alone when adaptive layout or financial behaviour changes on any tab.
+
+### Journey iPad (parity with V1 iPhone behaviour unless documented)
+
+- **Three presentations must match persisted state** after Save: collapsed grid summary, expanded portrait card, landscape drawer detail. Verify name, balance, monthly repayment, Freedom date, payoff mode, and calculated forecast lines—not only button feedback.
+- **Correct balance:** collapsed by default; toggle expand/collapse; Save correction updates balance everywhere; inputs scoped to the active card root (no duplicate-id collisions between grid and drawer).
+- **Repayments:** Add repayment and Save-embedded repayment apply once from the active root; landscape drawer and portrait inline must both commit real balance changes.
+- **Save behaviour:**
+  - **iPad portrait:** after successful plan Save, collapse the expanded card (V1-style close-after-save for plans only).
+  - **iPad landscape:** keep the drawer open after Save; repayments unchanged.
+  - **iPhone (`journeyAdaptiveMode() === "phone"`):** preserve existing V1 Save and collapse behaviour.
+- **Adaptive drafts:** `clearJourneyCardDraft(i)` runs only for the loan index that was saved. Unsaved drafts on **other** loans must remain for rotation and mode changes. Never re-apply stale drafts after a successful save on the same loan.
+- **Rotation:** landscape→portrait clears landscape selection ring/glow (peach glass **material** on cards is not selection). Unsaved in-memory drafts survive rotation when the user has not saved.
+
+### Regression commands
+
+Run all that apply to the change; at minimum for Journey adaptive / financial edits:
+
+- `npm run test:adaptive-layout-phase04`
+- `npm run test:journey-functional-regression` (add/reorder/archive/delete/forecast/persistence gaps; see checklist doc)
+- `npm run test:viewport-layout-phase0`
+- `npm run test:adaptive-shell-phase1`
+- `npm run test:phase1-ipad-regressions`
+- `npm run test:wallpapers-phase03` (if wallpapers or service-worker cache touched)
+- `npm run test:capacitor-web` (if `cap:prepare` / `www` staging changed)
+
+Add or extend Puppeteer coverage in `scripts/test-adaptive-layout-phase04.mjs` for new failure modes (save/reopen, rotate, drawer, draft isolation).
+
+### Freedom Dev on iPad simulator
+
+After functional changes that affect the native shell or bundled web assets:
+
+1. Run `npm run cap:ipad-sim` (or `cap:sync` plus the same script) to rebuild, install, and launch **Freedom Dev** on the iPad Pro 13-inch (M5) simulator.
+2. Do not ask Dorota to run terminal build steps.
+3. If CodeSign reports *resource fork, Finder information, or similar detritus*, the repo strips metadata via `scripts/strip-macos-metadata.mjs` on `assets/`, `www/`, and `ios/App/App/public` during `cap:prepare` / `cap:sync`, and on the built `.app` before install.
+
+### Scope guards
+
+- Journey visual design is **approved and locked** (iPhone + iPad). Treat Journey as the **master visual reference** for other tabs; do not change approved iPhone Journey outer liquid glass, wallpapers, materials, or iPad Journey layout unless the task explicitly includes a new design review.
+- Separate financial persisted state from in-memory adaptive UI drafts; drafts are not a second source of truth after Save.

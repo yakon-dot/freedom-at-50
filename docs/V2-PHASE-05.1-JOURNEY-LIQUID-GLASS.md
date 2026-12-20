@@ -136,7 +136,7 @@ body.journey-active-v313:not(.freedom-wide-device) #journey #loanList{
   --cool-edge-alpha:.22;
 }
 /* Resolve the master material on the card so each layout can inherit its own palette. */
-body.freedom-journey-adaptive-landscape:not(.freedom-journey-drawer-open) #journey #loanList > .loan-card.is-collapsed,
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card.is-collapsed,
 body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-journey-adaptive-portrait,:not(.freedom-wide-device)) #journey #loanList > .loan-card:not(.is-dragging){
   --glass-surface:
     radial-gradient(ellipse var(--cool-spot,24% 18%) at 4% 0%,rgb(var(--glass-silver) / var(--cool-spot-alpha,.09)),transparent),
@@ -158,7 +158,7 @@ body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-jo
   box-shadow:var(--glass-depth);
 }
 /* Reflect light above the surface and its inset shadows, inside the existing curve. */
-body.freedom-journey-adaptive-landscape:not(.freedom-journey-drawer-open) #journey #loanList > .loan-card.is-collapsed::before,
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card.is-collapsed::before,
 body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-journey-adaptive-portrait,:not(.freedom-wide-device)) #journey #loanList > .loan-card:not(.is-dragging)::before{
   content:"";
   display:block;
@@ -175,7 +175,7 @@ body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-jo
     linear-gradient(to top,#0007,transparent) right bottom / 6px 43% no-repeat;
 }
 /* Trace the existing 1px border without clipping controls or changing geometry. */
-body.freedom-journey-adaptive-landscape:not(.freedom-journey-drawer-open) #journey #loanList > .loan-card.is-collapsed::after,
+body.freedom-journey-adaptive-landscape #journey #loanList > .loan-card.is-collapsed::after,
 body.journey-active-v313:not(.freedom-journey-adaptive-landscape):is(.freedom-journey-adaptive-portrait,:not(.freedom-wide-device)) #journey #loanList > .loan-card:not(.is-dragging)::after{
   content:"";
   position:absolute;
