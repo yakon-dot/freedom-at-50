@@ -1,5 +1,31 @@
 # Freedom project instructions
 
+## Roles and working rules (mandatory)
+
+These rules apply to **all current and future Freedom development**, including when Dorota describes the outcome in a single ordinary sentence (visual or functional). They complement the delivery, regression, and handover requirements below.
+
+### Roles
+
+- **Dorota** is the product owner and designer, not the software engineer. She describes outcomes in ordinary language.
+- **Agents** own technical implementation, branch management, code safety, and regression testing.
+
+### How to work
+
+- **Preserve** all previously approved designs and working functionality (see [Scope guards](#scope-guards) and locked Journey reference).
+- **Establish a recoverable checkpoint** before making changes (dedicated branch; note starting commit or tag so work can be reverted cleanly).
+- **Make the smallest possible change** that achieves the requested outcome. Do not broaden the diff.
+- **Investigate the cause** before implementing functional corrections; report findings when asked for investigation-only work.
+- **Ask for approval** before expanding scope or modifying shared components (cross-tab logic, shared adaptive shells, global styles, regression matrices used by multiple tabs).
+- **Never** introduce unsolicited improvements, refactors, or “while I’m here” edits.
+- **Review the diff** for unintended changes before handback; drop anything outside the approved outcome.
+- **Test affected functionality** on **iPhone**, **iPad portrait**, and **iPad landscape** (as applicable) before handing back a build—using automated checks where they exist, plus Freedom Dev on simulators when the native shell or bundled assets change (see [Freedom Dev on iPad simulator](#freedom-dev-on-ipad-simulator)).
+- If a change **introduces a regression**, **revert the affected change** (or restore from the checkpoint) rather than stacking additional fixes in the same pass.
+- **Do not modify tests** merely to make them pass; fix product behaviour or narrow test scope only when the task explicitly includes test work.
+- **Do not merge into `main` or deploy to production** without Dorota’s explicit approval (use PR review/merge controls; see delivery workflow below).
+- Keep **investigations, implementation, and reporting concise** to conserve usage credits.
+
+## Delivery workflow
+
 After implementing a visual or functional change:
 
 1. Work on a separate branch.
@@ -16,7 +42,7 @@ Apply this workflow to future Cursor and Codex work in the Freedom repository.
 
 These rules apply to **all Freedom tabs** (Home, Overview, Journey, Goals, Pension, Notes, More/Archive/Victories, onboarding, Demo Mode, subscriptions) and to **every future V2 phase**, not only Journey. The permanent Journey behaviour matrix lives in [`docs/JOURNEY-FUNCTIONAL-REGRESSION.md`](docs/JOURNEY-FUNCTIONAL-REGRESSION.md); use it and phase tests as the depth standard; adapt the same pattern—persisted state vs UI drafts, Save semantics, adaptive portrait/landscape, three presentation surfaces where applicable—for Goals, Pension, and Notes.
 
-Complete automated functional verification **before** asking Dorota for manual visual review on simulator or device. Do not rely on CSS/source-contract tests alone when adaptive layout or financial behaviour changes on any tab.
+Complete automated functional verification **before** asking Dorota for manual visual review on simulator or device. Run the permanent visual matrix in [`docs/VISUAL-QA-CHECKLIST.md`](docs/VISUAL-QA-CHECKLIST.md) for the tabs you touch (proactively for Pension/Notes before their glass phases). Do not rely on CSS/source-contract tests alone when adaptive layout or financial behaviour changes on any tab.
 
 **Glass / wallpaper phases are primarily visual.** They must not re-open the adaptive interaction repair cycle from Journey Phase 05.1. Agents own functional verification; Dorota’s review is for **visual approval only**, not for finding tap/propagation/drawer regressions already solved on Journey.
 
@@ -63,9 +89,23 @@ Add or extend Puppeteer coverage in `scripts/test-adaptive-layout-phase04.mjs` f
 
 After functional changes that affect the native shell or bundled web assets:
 
-1. Run `npm run cap:ipad-sim` (or `cap:sync` plus the same script) to rebuild, install, and launch **Freedom Dev** on the iPad Pro 13-inch (M5) simulator.
+1. Run `npm run cap:ipad-sim` (full rebuild) or `npm run cap:ipad-incremental` (web-only sync into an existing Debug `.app`) to install and launch **Freedom Dev** on the iPad Pro 13-inch (M5) simulator.
 2. Do not ask Dorota to run terminal build steps.
 3. If CodeSign reports *resource fork, Finder information, or similar detritus*, the repo strips metadata via `scripts/strip-macos-metadata.mjs` on `assets/`, `www/`, and `ios/App/App/public` during `cap:prepare` / `cap:sync`, and on the built `.app` before install.
+
+### Freedom Dev simulator handover (mandatory before visual review)
+
+Capacitor sync copies **production** `freedom-native-env.js` into `ios/App/App/public`. Freedom Dev needs **Dev Premium override** (`unlockPremiumWithoutPurchases: true`) for write access on the review simulator. Incremental `rsync` of `public/` into an installed `.app` without re-applying Dev env causes the **view-only banner** and subscription paywall on **Add Journey** / **Add Goal**.
+
+Before handing the iPad simulator back to Dorota:
+
+1. Run `npm run cap:ipad-incremental` or `cap:ipad-sim` (both re-apply Dev env via `scripts/apply-ios-dev-identity.mjs` → `scripts/write-freedom-dev-native-env.mjs`).
+2. Run `npm run verify:freedom-dev-env` — must PASS (`unlockPremiumWithoutPurchases: true`, `com.yakondot.freedom.dev`).
+3. On the review simulator: confirm existing cards and onboarding still load; **no** view-only banner for normal editing.
+4. Tap **Add Journey** and **Add Goal** — centred add modal opens; paywall must **not** appear.
+5. Run `npm run test:simulator-dev-handover` when scripts or `AGENTS.md` handover steps change.
+
+Do **not** change production subscription logic, RevenueCat configuration, or Release entitlement enforcement. Committed repo-root `freedom-native-env.js` stays production.
 
 ### Simulator data preservation (mandatory)
 
@@ -82,3 +122,5 @@ Applies to **iPhone 17** and **iPad Pro 13-inch (M5)** review simulators and all
 
 - Journey visual design is **approved and locked** (iPhone + iPad). Treat Journey as the **master visual reference** for other tabs; do not change approved iPhone Journey outer liquid glass, wallpapers, materials, or iPad Journey layout unless the task explicitly includes a new design review.
 - Separate financial persisted state from in-memory adaptive UI drafts; drafts are not a second source of truth after Save.
+
+When in doubt, prefer **investigation → minimal fix → scoped test → handback** over a wide corrective pass (see [Roles and working rules](#roles-and-working-rules-mandatory)).
