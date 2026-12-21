@@ -37,7 +37,7 @@ Visual lock summary: [`PHASE-05.1-JOURNEY-GOALS-VISUAL-REFERENCE.md`](PHASE-05.1
 | Area | Spacing |
 |------|---------|
 | Hero head | flex gap **10px**; balance `margin-top` **8px** |
-| Progress block | `margin-top` **12px**; bar height **5px**; fill **#c9a07a** |
+| Progress block | `margin-top` **12px**; bar height **5px**; fill via `.freedom-financial-progress` (see below) |
 | Progress row | **12px** gap between bar and % |
 | Section collapsed → body | **8px** `margin-top` on `.goal-section-body` when open |
 | Section heading → summary | **6px** |
@@ -45,11 +45,28 @@ Visual lock summary: [`PHASE-05.1-JOURNEY-GOALS-VISUAL-REFERENCE.md`](PHASE-05.1
 | Your Plan segment (iPhone expanded) | Connected control; forecast groups **centre-aligned**; row gap **10px** input→forecast |
 | Footer `.goal-action-row` | Archive · Delete · **Save**; **12px** top separation from body |
 
-## Progress bar
+## Progress bar (shared component — approved 21 Dec 2026)
 
-- Track: `rgba(255,255,255,.08)`; fill **#c9a07a**; height **5px**.
-- **%** sits **right** of bar (baseline-aligned row); “€X of €Y” **above** bar.
-- Hidden when **no target** or target ≤ 0.
+All **financial** progress bars (Journey, Goals, Overview pocket / freedom progress, every collapsed / expanded / drawer surface, iPhone + iPad) use one shared markup class and CSS tokens — **not** per-tab fill colours.
+
+| Token / class | Role |
+|---------------|------|
+| `.freedom-financial-progress` | Track wrapper on `.progress` and `.overview-progress` |
+| `--freedom-progress-track` | Unfilled track `rgba(255,255,255,.08)` |
+| `--freedom-progress-track-overview` | Overview cards `rgba(255,255,255,.09)` |
+| `--freedom-progress-fill-deep` / `-mid` / `-lead` | Peach gradient `#9a7048` → `#c9a07a` → `#efcbaa` |
+| `--freedom-progress-glow` / `-soft` | Warm leading-edge glow (subtle; no pulse) |
+| `.freedom-progress-has-fill` on `span` | Applied when progress &gt; 0 (no glow/dot at 0%) |
+
+**Layout (heights):** **5px** default phone cards · **6px** iPad collapsed Journey/Goals grid + portrait collapsed · **9px** iPad portrait expanded inline · **7px** Overview.
+
+**iPad collapsed Goals (portrait + landscape grid):** Journey-parity summary — name, balance, **% + bar only** (no `.goal-target`, no `.goal-progress-of`). **No target** ⇒ no bar/%.
+
+**Expanded / drawer / iPhone collapsed:** full progress row may include “of” line and (iPhone) target summary where previously approved.
+
+**Optional future (not implemented):** slightly softer primary hero text — handover [`PHASE-05.1-JOURNEY-GOALS-APPROVED-21-DEC-2026.md`](PHASE-05.1-JOURNEY-GOALS-APPROVED-21-DEC-2026.md).
+
+Future Journey / Pension / Notes cards inherit this component for any financial progress bar.
 
 ## Your Plan
 

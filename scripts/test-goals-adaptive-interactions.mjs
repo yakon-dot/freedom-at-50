@@ -490,19 +490,25 @@ try {
     const ofText = drawer.querySelector(".goal-progress-of")?.textContent ?? "";
     const needed = drawer.querySelector(`[data-goal-needed="${k}"]`)?.textContent ?? "";
     const gridTarget = grid?.querySelector(".goal-target")?.textContent ?? "";
+    const gridOf = grid?.querySelector(":scope > .goal-progress-block .goal-progress-of");
+    const gridPct = grid?.querySelector(":scope > .goal-progress-block .goal-progress-pct")?.textContent ?? "";
     const m = ofText.match(/of\s+([^%]+)/i);
     const ofAmt = m ? Number(String(m[1]).replace(/[^\d.-]/g, "")) : 0;
     return {
       ok: true,
       ofAmt,
-      gridHas21k: gridTarget.includes("21,000") || gridTarget.includes("21000"),
+      gridShowsTargetLabel: gridTarget.includes("21,000") || gridTarget.includes("21000"),
+      gridOfHidden: gridOf ? getComputedStyle(gridOf).display === "none" : true,
+      gridPctLive: gridPct,
       neededHasEuro: needed.includes("€")
     };
   }, drawerKey);
   assert.equal(targetLiveSync.ok, true);
-  assert.ok(targetLiveSync.ofAmt >= 20000, "progress uses live target amount");
-  assert.equal(targetLiveSync.gridHas21k, true);
-  console.log("PASS: iPad landscape — live target syncs progress + collapsed summary");
+  assert.ok(targetLiveSync.ofAmt >= 20000, "drawer progress uses live target amount");
+  assert.equal(targetLiveSync.gridShowsTargetLabel, false);
+  assert.equal(targetLiveSync.gridOfHidden, true);
+  assert.match(targetLiveSync.gridPctLive, /\d+\s*%/, "collapsed grid shows % only");
+  console.log("PASS: iPad landscape — live target syncs drawer + collapsed grid %");
 
   const iphone = await browser.newPage();
   await iphone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });

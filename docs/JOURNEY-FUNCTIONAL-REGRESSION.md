@@ -2,7 +2,7 @@
 
 Permanent functional matrix for Freedom Journey.
 
-**Visual (locked):** Dorota approved Journey on iPad simulator — 20 Dec 2025. **Do not change** approved iPhone outer glass, wallpapers, liquid glass materials, or iPad Journey layout without a new review. Journey remains the **master visual reference** for Overview, Goals, Pension, and Notes adaptive work.
+**Visual (locked):** Dorota approved Journey on **iPhone** (prior) and **iPad portrait + landscape** — **21 Dec 2026**. **Do not change** approved glass, wallpapers, or iPad Journey layout without a new review. Journey is the **adaptive layout master** for wide tabs; Goals is the **internal card styling master** (see [`PHASE-05.1-JOURNEY-GOALS-APPROVED-21-DEC-2026.md`](PHASE-05.1-JOURNEY-GOALS-APPROVED-21-DEC-2026.md)).
 
 This document is **behaviour and data**; automation codes below describe what is covered, not visual sign-off.
 

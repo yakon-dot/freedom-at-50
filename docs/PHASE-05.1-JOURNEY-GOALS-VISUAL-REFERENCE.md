@@ -1,5 +1,11 @@
 # Phase 05.1 — Journey & Goals visual reference (final approved layout)
 
+**Handover (21 Dec 2026):** Full approved iPad portrait/landscape rules, collapsed content, drawer behaviour, and master-reference split — [`PHASE-05.1-JOURNEY-GOALS-APPROVED-21-DEC-2026.md`](PHASE-05.1-JOURNEY-GOALS-APPROVED-21-DEC-2026.md). **Adaptive layout master:** Journey. **Internal card styling master:** Goals.
+
+## Journey iPad approval (21 Dec 2026)
+
+**Approved and locked:** Journey on **iPad portrait** and **iPad landscape** (collapsed grid + drawer). Collapsed portrait/landscape grid: **name, balance, % + 6px bar, chevron** only (no returned-amount summary). Expanded portrait inline + landscape drawer: Goals-master interior tokens; hero finance pair aligned to progress width. iPhone Journey unchanged.
+
 ## Goals visual lock (21 Dec 2026)
 
 **Approved and locked:** Goals on **iPhone**, **iPad portrait** (inline expanded card), and **iPad landscape** (collapsed grid + drawer detail).
@@ -14,6 +20,24 @@
 - Add Goal modal: iPhone centred charcoal; iPad glass frame (unchanged).
 
 Functional behaviour matrix: [`GOALS-FUNCTIONAL-REGRESSION.md`](GOALS-FUNCTIONAL-REGRESSION.md). **Master financial card tokens** (Journey alignment reference): [`GOALS-FINANCIAL-CARD-MASTER-REFERENCE.md`](GOALS-FINANCIAL-CARD-MASTER-REFERENCE.md).
+
+**Progress bar fill (approved exception 21 Dec 2026):** Goals layout/materials stay locked; **only** progress **fill/glow** uses the shared `.freedom-financial-progress` component and `--freedom-progress-*` tokens (all tabs and surfaces).
+
+## Journey collapsed iPad lock (21 Dec 2026)
+
+**Approved and locked:** Journey **collapsed** on **iPad portrait** and **landscape grid** — title + outstanding balance; **% only** above **6px** progress bar (no “returned of” line); chevron; liquid glass unchanged.
+
+**Progress bar fill:** Shared `.freedom-financial-progress` peach gradient on all surfaces; collapsed keeps **6px** height on iPad grid/portrait collapsed, **9px** on iPad portrait **expanded** inline.
+
+**Do not change** collapsed layout/typography without a new design review.
+
+## Journey expanded iPad portrait lock (21 Dec 2026)
+
+**Approved and locked:** Journey **expanded inline** card on **iPad portrait** — Goals-master hero (balance + Correct balance | Money returned + Original loan), progress block, Your Plan / Money Movements / Correct balance / footer, anthracite interior, collapsed-journey-cards unchanged.
+
+**Do not change** expanded portrait layout, section chrome, or typography without a new design review. **iPad landscape drawer** approved with Goals-master plan grid + Journey copy (“Estimated repayment needed”).
+
+**Optional future (not implemented):** slightly softer primary title/balance text — see handover doc.
 
 ---
 
@@ -68,6 +92,7 @@ iPhone and narrow landscape drawers keep established stacked layouts (no forced 
 
 ## Regression
 
+- `node scripts/capture-progress-bar-review.mjs` (Demo Mode — peach gradient bars on Journey / Goals / Overview)
 - `node scripts/test-visual-qa-journey-goals.mjs`
 - `npm run test:adaptive-layout-phase04`
 - `npm run test:goals-adaptive-interactions`

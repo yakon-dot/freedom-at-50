@@ -73,7 +73,7 @@ function resolveIphone17Id() {
   return null;
 }
 
-const iphoneId = resolveIphone17Id();
+const iphoneId=process.env.FREEDOM_INCREMENTAL_IPAD_ONLY==="1"?null:resolveIphone17Id();
 if (iphoneId) {
   try {
     run("xcrun", ["simctl", "boot", iphoneId]);
