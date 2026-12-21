@@ -13,6 +13,10 @@
 
 Prior portrait/landscape WebP backups: `assets/wallpapers/goals-landscape.webp.backup` (pre–05.2 landscape only).
 
+## Shared presentation (Journey + Goals)
+
+iPad **Add journey / Add goal** forms open in a viewport-centred **floating glass frame** (`freedom-add-card-glass-frame` inside `freedom-add-card-overlay`): ~10% background dim only (wallpaper stays sharp), Journey master liquid glass ring (~24–48px visible padding) around the unchanged charcoal form. Expanded **portrait** inline cards use a neutral charcoal scrim layered on approved outer glass; collapsed cards and landscape drawers are unchanged. See [`VISUAL-QA-CHECKLIST.md`](VISUAL-QA-CHECKLIST.md).
+
 ## Regression commands (Goals)
 
 - `npm run test:goals-adaptive-interactions`

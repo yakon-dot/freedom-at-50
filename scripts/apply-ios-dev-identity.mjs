@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 import { stripMacOsMetadata } from "./strip-macos-metadata.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -151,7 +152,16 @@ function main() {
       PROD_DISPLAY_NAME +
       " / AppIcon / iPhone-only"
   );
-  stripMacOsMetadata(path.join(root, "ios", "App", "App", "public"));
+  const iosPublic = path.join(root, "ios", "App", "App", "public");
+  stripMacOsMetadata(iosPublic);
+  const envWrite = spawnSync(process.execPath, ["scripts/write-freedom-dev-native-env.mjs"], {
+    cwd: root,
+    encoding: "utf8"
+  });
+  if (envWrite.status !== 0) {
+    console.error(envWrite.stderr || envWrite.stdout);
+    process.exit(envWrite.status || 1);
+  }
 }
 
 main();

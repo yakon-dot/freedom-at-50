@@ -58,5 +58,6 @@ try {
 /* In-place upgrade — preserves WKWebView localStorage (AGENTS.md simulator data rules). */
 run("xcrun", ["simctl", "install", simId, appPath]);
 run("xcrun", ["simctl", "launch", simId, bundleId]);
+run(process.execPath, ["scripts/verify-installed-freedom-dev-env.mjs"]);
 
 console.log(`PASS: Freedom Dev installed and launched on simulator ${simId}`);

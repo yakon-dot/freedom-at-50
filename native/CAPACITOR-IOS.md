@@ -116,6 +116,8 @@ For V2 feature work on Freedom Dev, the subscription gate can grant full Premium
 
 That path skips the paywall, unlocks personal writes (Journeys, Goals, Pensions, Notes), and **does not** call RevenueCat or write a fake entitlement into `freedom50-entitlement-cache-v1`. Production Release env, forged unlock flags on the production bundle id, and the PWA cannot activate the override (`npm run test:subscription-gate` covers this).
 
+`npm run cap:sync` copies **production** `freedom-native-env.js` into `ios/App/App/public`. `scripts/apply-ios-dev-identity.mjs` then runs `scripts/write-freedom-dev-native-env.mjs` so staged iOS web assets keep the Debug override. Any incremental `rsync` of `public/` into an installed Debug `.app` must use that repaired tree (see `npm run cap:ipad-incremental` and `npm run verify:freedom-dev-env` in `AGENTS.md`).
+
 ### Configuration required before enabling Dev subscription testing
 
 Do **not** paste the production public SDK key into `applePublicSdkKeyDev`. Before enabling Dev purchases, complete outside this repo:

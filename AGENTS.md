@@ -40,7 +40,7 @@ Apply this workflow to future Cursor and Codex work in the Freedom repository.
 
 ## Functional regression testing (mandatory)
 
-These rules apply to **all Freedom tabs** (Home, Overview, Journey, Goals, Pension, Notes, More/Archive/Victories, onboarding, Demo Mode, subscriptions) and to **every future V2 phase**, not only Journey. The permanent Journey behaviour matrix lives in [`docs/JOURNEY-FUNCTIONAL-REGRESSION.md`](docs/JOURNEY-FUNCTIONAL-REGRESSION.md); use it and phase tests as the depth standard; adapt the same pattern—persisted state vs UI drafts, Save semantics, adaptive portrait/landscape, three presentation surfaces where applicable—for Goals, Pension, and Notes.
+These rules apply to **all Freedom tabs** (Home, Overview, Journey, Goals, Pension, Notes, More/Archive/Victories, onboarding, Demo Mode, subscriptions) and to **every future V2 phase**, not only Journey. The permanent Journey behaviour matrix lives in [`docs/JOURNEY-FUNCTIONAL-REGRESSION.md`](docs/JOURNEY-FUNCTIONAL-REGRESSION.md). **Goals** (locked visual 21 Dec 2026) behaviour matrix: [`docs/GOALS-FUNCTIONAL-REGRESSION.md`](docs/GOALS-FUNCTIONAL-REGRESSION.md). Use these and phase tests as the depth standard; adapt the same pattern—persisted state vs UI drafts, Save semantics, adaptive portrait/landscape, three presentation surfaces where applicable—for Pension and Notes.
 
 Complete automated functional verification **before** asking Dorota for manual visual review on simulator or device. Run the permanent visual matrix in [`docs/VISUAL-QA-CHECKLIST.md`](docs/VISUAL-QA-CHECKLIST.md) for the tabs you touch (proactively for Pension/Notes before their glass phases). Do not rely on CSS/source-contract tests alone when adaptive layout or financial behaviour changes on any tab.
 
@@ -77,6 +77,8 @@ Run all that apply to the change; at minimum for Journey adaptive / financial ed
 - `npm run test:adaptive-layout-phase04`
 - `npm run test:journey-functional-regression` (add/reorder/archive/delete/forecast/persistence gaps; see checklist doc)
 - `npm run test:goals-adaptive-interactions` (Goals iPad/iPhone tap wiring after glass or adaptive edits)
+- `npm run test:goals-transaction-sequence` (Goals disposable custom goal; portrait, landscape drawer, iPhone)
+- `npm run test:goals-functional-regression` (Goals reorder, archive, summary, completed+target, cold start)
 - `npm run test:viewport-layout-phase0`
 - `npm run test:adaptive-shell-phase1`
 - `npm run test:phase1-ipad-regressions`
@@ -121,6 +123,7 @@ Applies to **iPhone 17** and **iPad Pro 13-inch (M5)** review simulators and all
 ### Scope guards
 
 - Journey visual design is **approved and locked** (iPhone + iPad). Treat Journey as the **master visual reference** for other tabs; do not change approved iPhone Journey outer liquid glass, wallpapers, materials, or iPad Journey layout unless the task explicitly includes a new design review.
+- Goals visual design is **approved and locked** (21 Dec 2026 — iPhone + iPad portrait + iPad landscape). See [`docs/PHASE-05.1-JOURNEY-GOALS-VISUAL-REFERENCE.md`](docs/PHASE-05.1-JOURNEY-GOALS-VISUAL-REFERENCE.md), [`docs/GOALS-FINANCIAL-CARD-MASTER-REFERENCE.md`](docs/GOALS-FINANCIAL-CARD-MASTER-REFERENCE.md), and [`docs/GOALS-FUNCTIONAL-REGRESSION.md`](docs/GOALS-FUNCTIONAL-REGRESSION.md). Do not change approved Goals layout, materials, or expanded-card styling unless the task explicitly includes a new design review.
 - Separate financial persisted state from in-memory adaptive UI drafts; drafts are not a second source of truth after Save.
 
 When in doubt, prefer **investigation → minimal fix → scoped test → handback** over a wide corrective pass (see [Roles and working rules](#roles-and-working-rules-mandatory)).

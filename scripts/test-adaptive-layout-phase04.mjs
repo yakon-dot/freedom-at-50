@@ -255,7 +255,7 @@ console.log("PASS: Journey landscape grid glass applies with drawer open or clos
 
 assert.match(
   index,
-  /body\.goals-active-v314:not\(\.freedom-wide-device\) #goals #goalsList[\s\S]*?--goals-surface-alpha:\.08/
+  /body\.goals-active-v314:not\(\.freedom-wide-device\) #goals #goalsList[\s\S]*?--goals-surface-alpha:\.30/
 );
 assert.match(
   index,
@@ -270,7 +270,31 @@ assert.match(index, /function wireGoalsCardRoot\(root\)/);
 assert.match(index, /function goalCorrectBalanceInputEl\(key,root\)/);
 assert.match(index, /function clearGoalCardDraft\(key\)/);
 assert.match(index, /const fieldRoot=goalsCardRootFor\(key\)/);
+assert.match(index, /\.freedom-add-card-overlay/);
+assert.match(index, /\.freedom-add-card-glass-frame/);
+assert.match(index, /background:rgba\(7,8,9,\.10\)/);
+assert.match(index, /--journey-surface-alpha:\.30/);
+assert.match(index, /--add-modal-col:65vw/);
+assert.match(index, /--add-modal-col:min\(65vw,58vw\)/);
+assert.match(index, /background:var\(--freedom-interior-anthracite\)!important/);
+assert.match(index, /--freedom-interior-anthracite:#0c0d0f/);
+assert.match(index, /goal-money-movements-grid[\s\S]*container-type:inline-size/);
+assert.match(index, /freedomSuppressDemoChrome/);
+assert.match(index, /freedom-demo-interaction-suppressed/);
+assert.match(index, /--freedom-iphone-add-band:min\(82vw/);
+assert.match(index, /freedomAddCardSavedScrollY/);
+assert.match(index, /goal-section-title::before/);
+assert.match(index, /background:#efcbaa;color:#17150b/);
+assert.match(index, /function freedomAddCardMount\(/);
+assert.match(index, /function freedomOpenAddCard\(/);
+assert.match(index, /addJourneyOverlay/);
+assert.match(index, /addGoalOverlay/);
+assert.match(
+  index,
+  /#loanList > \.loan-card:not\(\.is-collapsed\)[\s\S]*?background:var\(--freedom-interior-anthracite\)/
+);
 console.log("PASS: Goals liquid glass + Journey interaction parity wiring");
+console.log("PASS: Journey/Goals add-card modal + expanded readability scrim contracts");
 
 function resolveChromePath() {
   if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
@@ -343,6 +367,55 @@ try {
   assert.equal(iphoneGoals.adaptive, false);
   assert.equal(iphoneGoals.portrait, false);
   console.log("PASS: iPhone Goals — no adaptive layout classes");
+
+  await iphone.evaluate(() => {
+    Object.defineProperty(window.screen, "width", { configurable: true, get: () => 390 });
+    Object.defineProperty(window.screen, "height", { configurable: true, get: () => 844 });
+    window.FreedomViewportLayout?.sync?.();
+    localStorage.setItem("freedom50-welcome-complete-v1", "1");
+    localStorage.setItem("freedom50-look-around-complete-v1", "1");
+    localStorage.setItem("freedom50-first-time-complete-v1", "1");
+    window.enterDemo?.();
+    window.page?.("goals");
+    window.renderGoals?.();
+    window.scrollTo(0, 1200);
+    document.querySelector("#toggleAddGoal")?.click();
+  });
+  const iphoneAddGoal = await iphone.evaluate(() => {
+    const ov = document.getElementById("addGoalOverlay");
+    const card = document.getElementById("addGoalCard");
+    const listCard = document.querySelector("#goalsList > .goal-card");
+    const cardStyle = card ? getComputedStyle(card) : null;
+    const inputStyle = document.getElementById("newGoalCurrent")
+      ? getComputedStyle(document.getElementById("newGoalCurrent"))
+      : null;
+    const vw = window.innerWidth;
+    const cardW = card?.getBoundingClientRect().width ?? 0;
+    const listW = listCard?.getBoundingClientRect().width ?? 0;
+    return {
+      overlayOpen: ov && !ov.hidden,
+      inOverlay: ov?.contains(card),
+      lock: document.documentElement.classList.contains("freedom-add-modal-scroll-lock"),
+      noGlassFrame: !ov?.querySelector(".freedom-add-card-glass-frame")?.offsetParent,
+      bandRatio: vw ? cardW / vw : 0,
+      nearListWidth: listW ? Math.abs(cardW - listW) <= 6 : true,
+      phoneDevice: !document.body.classList.contains("freedom-wide-device"),
+      opaqueInterior: cardStyle?.backgroundColor === "rgb(12, 13, 15)",
+      inputMatchesInterior: inputStyle?.backgroundColor === "rgb(12, 13, 15)" || inputStyle?.backgroundColor === "rgb(16, 17, 20)",
+      noBackdrop: !cardStyle?.backdropFilter || cardStyle.backdropFilter === "none"
+    };
+  });
+  assert.equal(iphoneAddGoal.overlayOpen, true);
+  assert.equal(iphoneAddGoal.inOverlay, true);
+  assert.equal(iphoneAddGoal.lock, true);
+  assert.equal(iphoneAddGoal.opaqueInterior, true);
+  assert.equal(iphoneAddGoal.inputMatchesInterior, true);
+  assert.equal(iphoneAddGoal.noBackdrop, true);
+  assert.equal(iphoneAddGoal.phoneDevice, true);
+  assert.ok(iphoneAddGoal.bandRatio >= 0.78 && iphoneAddGoal.bandRatio <= 0.86, `add modal width ratio ${iphoneAddGoal.bandRatio}`);
+  assert.equal(iphoneAddGoal.nearListWidth, true);
+  await iphone.evaluate(() => document.querySelector("#closeAddGoal")?.click());
+  console.log("PASS: iPhone Goals — centred add form in overlay (no glass frame)");
 
   await iphone.goto(`http://127.0.0.1:${port}/index.html#pension`, { waitUntil: "networkidle0" });
   const iphonePension = await iphone.evaluate(() => ({
@@ -449,6 +522,55 @@ try {
   assert.ok(journeyCollapse.collapsed || journeyCollapse.wrapCollapsed || journeyCollapse.loanCollapsed === true);
   console.log("PASS: iPad portrait Journey — chevron expand/collapse inline (no drawer)");
 
+  await ipadP.evaluate(() => {
+    window.scrollTo(0, 480);
+    document.querySelector("#toggleAddJourney")?.click();
+  });
+  const addJourneyModal = await ipadP.evaluate(() => {
+    const ov = document.getElementById("addJourneyOverlay");
+    const frame = ov?.querySelector(".freedom-add-card-glass-frame");
+    const card = document.getElementById("addJourneyCard");
+    return {
+      overlay: ov?.hidden === false,
+      inFrame: !!frame?.contains(card),
+      scrollLock: document.documentElement.classList.contains("freedom-add-modal-scroll-lock"),
+      overlayNoBlur: !getComputedStyle(ov).backdropFilter || getComputedStyle(ov).backdropFilter === "none",
+      frameBlur: (getComputedStyle(frame).backdropFilter || "").includes("blur")
+    };
+  });
+  assert.equal(addJourneyModal.overlay, true);
+  assert.equal(addJourneyModal.inFrame, true);
+  assert.equal(addJourneyModal.scrollLock, true);
+  assert.equal(addJourneyModal.overlayNoBlur, true);
+  assert.equal(addJourneyModal.frameBlur, true);
+  await ipadP.evaluate(() => document.querySelector("#closeAddJourney")?.click());
+
+  await ipadP.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card");
+    if (card?.classList.contains("is-collapsed")) card.querySelector(".journey-chevron")?.click();
+  });
+  const journeyExpandedScrim = await ipadP.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card:not(.is-collapsed)");
+    if (!card) return false;
+    const s = getComputedStyle(card);
+    return (
+      s.backgroundColor.includes("12, 13, 15") &&
+      (!s.backdropFilter || s.backdropFilter === "none")
+    );
+  });
+  assert.equal(journeyExpandedScrim, true);
+  await ipadP.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card");
+    if (card && !card.classList.contains("is-collapsed")) {
+      card.querySelector(".journey-chevron")?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true })
+      );
+    }
+    if (window.state?.loans?.[0]) window.state.loans[0].collapsed = true;
+  });
+  await new Promise((r) => setTimeout(r, 400));
+  console.log("PASS: iPad portrait Journey — centred add modal + expanded readability scrim");
+
   await ipadP.evaluate(simulateIosPortraitScreenMismatch);
   await ipadP.evaluate(() => {
     if (window.FreedomGoalsAdaptive) window.FreedomGoalsAdaptive.sync();
@@ -486,6 +608,23 @@ try {
   assert.equal(goalsExpand.drawerOpen, false);
   assert.equal(goalsExpand.bodyOpen, true);
   console.log("PASS: iPad portrait Goals — single column + inline expand");
+
+  await ipadP.evaluate(() => {
+    window.scrollTo(0, 520);
+    document.querySelector("#toggleAddGoal")?.click();
+  });
+  const addGoalModal = await ipadP.evaluate(() => {
+    const ov = document.getElementById("addGoalOverlay");
+    const frame = ov?.querySelector(".freedom-add-card-glass-frame");
+    return {
+      overlay: ov?.hidden === false,
+      inFrame: !!frame?.contains(document.getElementById("addGoalCard"))
+    };
+  });
+  assert.equal(addGoalModal.overlay, true);
+  assert.equal(addGoalModal.inFrame, true);
+  await ipadP.evaluate(() => document.querySelector("#closeAddGoal")?.click());
+  console.log("PASS: iPad portrait Goals — centred add modal");
 
   await ipadP.evaluate(simulateIosPortraitScreenMismatch);
   await ipadP.evaluate(() => {
