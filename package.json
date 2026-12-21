@@ -7,6 +7,11 @@
   "scripts": {
     "cap:prepare": "node scripts/prepare-capacitor-web.mjs",
     "cap:sync": "npm run cap:prepare && npx cap sync ios && node scripts/apply-ios-dev-identity.mjs",
+    "cap:ipad-sim": "node scripts/build-freedom-dev-ipad-sim.mjs",
+    "cap:ipad-incremental": "node scripts/install-freedom-dev-ipad-incremental.mjs",
+    "verify:freedom-dev-env": "node scripts/verify-installed-freedom-dev-env.mjs",
+    "test:simulator-dev-handover": "node scripts/test-simulator-dev-handover.mjs",
+    "cap:goals-dual-sim": "node scripts/build-freedom-dev-goals-dual-sim.mjs",
     "cap:open": "npx cap open ios",
     "test:capacitor-web": "node scripts/test-capacitor-web-prepare.mjs",
     "test:ios-dev-identity": "node scripts/test-ios-dev-identity.mjs",
@@ -23,7 +28,11 @@
     "test:phase1-ipad-regressions": "node scripts/test-phase1-ipad-regressions.mjs",
     "test:demo-contextual-onboarding": "node scripts/test-demo-contextual-onboarding-priority.mjs",
     "test:wallpapers-phase03": "node scripts/test-wallpapers-phase03.mjs",
-    "test:adaptive-layout-phase04": "node scripts/test-adaptive-layout-phase04.mjs"
+    "test:adaptive-layout-phase04": "node scripts/test-adaptive-layout-phase04.mjs",
+    "test:journey-functional-regression": "node scripts/test-journey-functional-regression.mjs",
+    "test:goals-adaptive-interactions": "node scripts/test-goals-adaptive-interactions.mjs",
+    "test:goals-transaction-sequence": "node scripts/test-goals-transaction-sequence.mjs",
+    "test:goals-functional-regression": "node scripts/test-goals-functional-regression.mjs"
   },
   "dependencies": {
     "@capacitor/browser": "^8.0.5",

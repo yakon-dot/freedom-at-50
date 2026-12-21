@@ -30,7 +30,28 @@ assert.doesNotMatch(
 assert.match(index, /freedomJourneyAdaptive\.drafts/);
 assert.match(index, /drafts:\(\)=>JSON\.parse\(JSON\.stringify\(freedomJourneyAdaptive\.drafts\)\)/);
 assert.match(index, /captureJourneyCardDraft/);
+assert.match(index, /function journeyCorrectBalanceInputEl/);
+assert.match(index, /function journeyRepaymentInputEl/);
+assert.match(index, /function captureJourneyCardUiState/);
+assert.match(index, /function journeyPersistAndRefreshUi/);
+assert.match(index, /function clearJourneyCardDraft/);
+assert.match(
+  index,
+  /function clearJourneyCardDraft\(i\)\{[\s\S]*?delete freedomJourneyAdaptive\.drafts\[i\]/
+);
+assert.match(
+  index,
+  /clearJourneyCardDraft\(i\);[\s\S]{0,120}?persist\(\);[\s\S]{0,80}?render\(\);/
+);
 assert.match(index, /wireJourneyLoanRoot/);
+assert.match(
+  index,
+  /freedom-journey-adaptive-landscape\.freedom-journey-drawer-open #journey #loanList > \.loan-card\.is-collapsed\.freedom-adaptive-selected/
+);
+assert.match(
+  index,
+  /root\.querySelectorAll\("\[data-save-loan\]"\)[\s\S]*?journeyAdaptiveMode\(\)!=="portrait"[\s\S]*?toggleLoanCollapsed/
+);
 assert.match(index, /FreedomGoalsAdaptive/);
 assert.match(index, /FreedomPensionAdaptive/);
 assert.match(index, /FreedomOverviewAdaptive/);
@@ -214,6 +235,67 @@ console.log("PASS: portrait offsets, Goals charcoal controls, landscape chevrons
 assert.doesNotMatch(index, /freedom-glass-card|glass redesign/i);
 console.log("PASS: no glass card redesign in index");
 
+assert.match(
+  index,
+  /body\.freedom-journey-adaptive-portrait #journey #loanList > \.loan-card > \.card-body-wrap\{display:block\}/
+);
+assert.doesNotMatch(
+  index,
+  /body\.freedom-journey-adaptive-portrait #journey #loanList > \.loan-card \.card-body-wrap\{display:block\}/
+);
+assert.match(
+  index,
+  /body\.freedom-journey-adaptive-landscape #journey #loanList > \.loan-card\.is-collapsed[\s\S]*?backdrop-filter:var\(--glass-frost\)/
+);
+assert.doesNotMatch(
+  index,
+  /freedom-journey-adaptive-landscape:not\(\.freedom-journey-drawer-open\) #journey #loanList > \.loan-card\.is-collapsed[\s\S]*?--glass-surface/
+);
+console.log("PASS: Journey landscape grid glass applies with drawer open or closed");
+
+assert.match(
+  index,
+  /body\.goals-active-v314:not\(\.freedom-wide-device\) #goals #goalsList[\s\S]*?--goals-surface-alpha:\.30/
+);
+assert.match(
+  index,
+  /body\.freedom-goals-adaptive-landscape #goals #goalsList > \.goal-card\.is-collapsed[\s\S]*?backdrop-filter:var\(--glass-frost\)/
+);
+assert.match(
+  index,
+  /body\.goals-active-v314\.freedom-goals-adaptive-landscape\.freedom-goals-drawer-open #goals #goalsList > \.goal-card\.is-collapsed\.freedom-adaptive-selected[\s\S]*?rgb\(var\(--glass-peach\)/
+);
+assert.match(index, /contains\("freedom-goals-drawer-open"\)\?" freedom-adaptive-selected"/);
+assert.match(index, /function wireGoalsCardRoot\(root\)/);
+assert.match(index, /function goalCorrectBalanceInputEl\(key,root\)/);
+assert.match(index, /function clearGoalCardDraft\(key\)/);
+assert.match(index, /const fieldRoot=goalsCardRootFor\(key\)/);
+assert.match(index, /\.freedom-add-card-overlay/);
+assert.match(index, /\.freedom-add-card-glass-frame/);
+assert.match(index, /background:rgba\(7,8,9,\.10\)/);
+assert.match(index, /--journey-surface-alpha:\.30/);
+assert.match(index, /--add-modal-col:65vw/);
+assert.match(index, /--add-modal-col:min\(65vw,58vw\)/);
+assert.match(index, /background:var\(--freedom-interior-anthracite\)!important/);
+assert.match(index, /--freedom-interior-anthracite:#0c0d0f/);
+assert.match(index, /goal-money-movements-grid[\s\S]*container-type:inline-size/);
+assert.match(index, /freedomSuppressDemoChrome/);
+assert.match(index, /freedom-demo-interaction-suppressed/);
+assert.match(index, /--freedom-iphone-add-band:min\(82vw/);
+assert.match(index, /freedomAddCardSavedScrollY/);
+assert.match(index, /goal-section-title::before/);
+assert.match(index, /background:#efcbaa;color:#17150b/);
+assert.match(index, /function freedomAddCardMount\(/);
+assert.match(index, /function freedomOpenAddCard\(/);
+assert.match(index, /addJourneyOverlay/);
+assert.match(index, /addGoalOverlay/);
+assert.match(
+  index,
+  /#loanList > \.loan-card:not\(\.is-collapsed\)[\s\S]*?background:var\(--freedom-interior-anthracite\)/
+);
+console.log("PASS: Goals liquid glass + Journey interaction parity wiring");
+console.log("PASS: Journey/Goals add-card modal + expanded readability scrim contracts");
+
 function resolveChromePath() {
   if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
     return process.env.CHROME_PATH;
@@ -285,6 +367,55 @@ try {
   assert.equal(iphoneGoals.adaptive, false);
   assert.equal(iphoneGoals.portrait, false);
   console.log("PASS: iPhone Goals — no adaptive layout classes");
+
+  await iphone.evaluate(() => {
+    Object.defineProperty(window.screen, "width", { configurable: true, get: () => 390 });
+    Object.defineProperty(window.screen, "height", { configurable: true, get: () => 844 });
+    window.FreedomViewportLayout?.sync?.();
+    localStorage.setItem("freedom50-welcome-complete-v1", "1");
+    localStorage.setItem("freedom50-look-around-complete-v1", "1");
+    localStorage.setItem("freedom50-first-time-complete-v1", "1");
+    window.enterDemo?.();
+    window.page?.("goals");
+    window.renderGoals?.();
+    window.scrollTo(0, 1200);
+    document.querySelector("#toggleAddGoal")?.click();
+  });
+  const iphoneAddGoal = await iphone.evaluate(() => {
+    const ov = document.getElementById("addGoalOverlay");
+    const card = document.getElementById("addGoalCard");
+    const listCard = document.querySelector("#goalsList > .goal-card");
+    const cardStyle = card ? getComputedStyle(card) : null;
+    const inputStyle = document.getElementById("newGoalCurrent")
+      ? getComputedStyle(document.getElementById("newGoalCurrent"))
+      : null;
+    const vw = window.innerWidth;
+    const cardW = card?.getBoundingClientRect().width ?? 0;
+    const listW = listCard?.getBoundingClientRect().width ?? 0;
+    return {
+      overlayOpen: ov && !ov.hidden,
+      inOverlay: ov?.contains(card),
+      lock: document.documentElement.classList.contains("freedom-add-modal-scroll-lock"),
+      noGlassFrame: !ov?.querySelector(".freedom-add-card-glass-frame")?.offsetParent,
+      bandRatio: vw ? cardW / vw : 0,
+      nearListWidth: listW ? Math.abs(cardW - listW) <= 6 : true,
+      phoneDevice: !document.body.classList.contains("freedom-wide-device"),
+      opaqueInterior: cardStyle?.backgroundColor === "rgb(12, 13, 15)",
+      inputMatchesInterior: inputStyle?.backgroundColor === "rgb(12, 13, 15)" || inputStyle?.backgroundColor === "rgb(16, 17, 20)",
+      noBackdrop: !cardStyle?.backdropFilter || cardStyle.backdropFilter === "none"
+    };
+  });
+  assert.equal(iphoneAddGoal.overlayOpen, true);
+  assert.equal(iphoneAddGoal.inOverlay, true);
+  assert.equal(iphoneAddGoal.lock, true);
+  assert.equal(iphoneAddGoal.opaqueInterior, true);
+  assert.equal(iphoneAddGoal.inputMatchesInterior, true);
+  assert.equal(iphoneAddGoal.noBackdrop, true);
+  assert.equal(iphoneAddGoal.phoneDevice, true);
+  assert.ok(iphoneAddGoal.bandRatio >= 0.78 && iphoneAddGoal.bandRatio <= 0.86, `add modal width ratio ${iphoneAddGoal.bandRatio}`);
+  assert.equal(iphoneAddGoal.nearListWidth, true);
+  await iphone.evaluate(() => document.querySelector("#closeAddGoal")?.click());
+  console.log("PASS: iPhone Goals — centred add form in overlay (no glass frame)");
 
   await iphone.goto(`http://127.0.0.1:${port}/index.html#pension`, { waitUntil: "networkidle0" });
   const iphonePension = await iphone.evaluate(() => ({
@@ -391,6 +522,55 @@ try {
   assert.ok(journeyCollapse.collapsed || journeyCollapse.wrapCollapsed || journeyCollapse.loanCollapsed === true);
   console.log("PASS: iPad portrait Journey — chevron expand/collapse inline (no drawer)");
 
+  await ipadP.evaluate(() => {
+    window.scrollTo(0, 480);
+    document.querySelector("#toggleAddJourney")?.click();
+  });
+  const addJourneyModal = await ipadP.evaluate(() => {
+    const ov = document.getElementById("addJourneyOverlay");
+    const frame = ov?.querySelector(".freedom-add-card-glass-frame");
+    const card = document.getElementById("addJourneyCard");
+    return {
+      overlay: ov?.hidden === false,
+      inFrame: !!frame?.contains(card),
+      scrollLock: document.documentElement.classList.contains("freedom-add-modal-scroll-lock"),
+      overlayNoBlur: !getComputedStyle(ov).backdropFilter || getComputedStyle(ov).backdropFilter === "none",
+      frameBlur: (getComputedStyle(frame).backdropFilter || "").includes("blur")
+    };
+  });
+  assert.equal(addJourneyModal.overlay, true);
+  assert.equal(addJourneyModal.inFrame, true);
+  assert.equal(addJourneyModal.scrollLock, true);
+  assert.equal(addJourneyModal.overlayNoBlur, true);
+  assert.equal(addJourneyModal.frameBlur, true);
+  await ipadP.evaluate(() => document.querySelector("#closeAddJourney")?.click());
+
+  await ipadP.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card");
+    if (card?.classList.contains("is-collapsed")) card.querySelector(".journey-chevron")?.click();
+  });
+  const journeyExpandedScrim = await ipadP.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card:not(.is-collapsed)");
+    if (!card) return false;
+    const s = getComputedStyle(card);
+    return (
+      s.backgroundColor.includes("12, 13, 15") &&
+      (!s.backdropFilter || s.backdropFilter === "none")
+    );
+  });
+  assert.equal(journeyExpandedScrim, true);
+  await ipadP.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card");
+    if (card && !card.classList.contains("is-collapsed")) {
+      card.querySelector(".journey-chevron")?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true })
+      );
+    }
+    if (window.state?.loans?.[0]) window.state.loans[0].collapsed = true;
+  });
+  await new Promise((r) => setTimeout(r, 400));
+  console.log("PASS: iPad portrait Journey — centred add modal + expanded readability scrim");
+
   await ipadP.evaluate(simulateIosPortraitScreenMismatch);
   await ipadP.evaluate(() => {
     if (window.FreedomGoalsAdaptive) window.FreedomGoalsAdaptive.sync();
@@ -428,6 +608,23 @@ try {
   assert.equal(goalsExpand.drawerOpen, false);
   assert.equal(goalsExpand.bodyOpen, true);
   console.log("PASS: iPad portrait Goals — single column + inline expand");
+
+  await ipadP.evaluate(() => {
+    window.scrollTo(0, 520);
+    document.querySelector("#toggleAddGoal")?.click();
+  });
+  const addGoalModal = await ipadP.evaluate(() => {
+    const ov = document.getElementById("addGoalOverlay");
+    const frame = ov?.querySelector(".freedom-add-card-glass-frame");
+    return {
+      overlay: ov?.hidden === false,
+      inFrame: !!frame?.contains(document.getElementById("addGoalCard"))
+    };
+  });
+  assert.equal(addGoalModal.overlay, true);
+  assert.equal(addGoalModal.inFrame, true);
+  await ipadP.evaluate(() => document.querySelector("#closeAddGoal")?.click());
+  console.log("PASS: iPad portrait Goals — centred add modal");
 
   await ipadP.evaluate(simulateIosPortraitScreenMismatch);
   await ipadP.evaluate(() => {
@@ -590,6 +787,101 @@ try {
   assert.equal(drawerPlanMoney.save, true);
   console.log("PASS: landscape drawer — Save, Archive, Delete, planning and money shell");
 
+  const drawerCorrect = await ipadL.evaluate(() => {
+    const expand = document.querySelector("#journeyAdaptiveDrawerBody .goal-correct-expand");
+    return {
+      startsCollapsed: expand?.classList.contains("is-collapsed"),
+      display: expand ? getComputedStyle(expand).display : null
+    };
+  });
+  assert.equal(drawerCorrect.startsCollapsed, true);
+  assert.equal(drawerCorrect.display, "grid");
+  console.log("PASS: landscape drawer — Correct balance collapsed by default");
+
+  const drawerPayment = await ipadL.evaluate(() => {
+    const input = document.querySelector('#journeyAdaptiveDrawerBody input[data-field="payment"]');
+    if (!input) return false;
+    input.value = "210";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return input.value === "210";
+  });
+  assert.equal(drawerPayment, true);
+  console.log("PASS: landscape drawer — monthly repayment input editable");
+
+  await ipadL.evaluate(() => {
+    window.FreedomJourneyAdaptive?.setSelection?.(1);
+    window.FreedomJourneyAdaptive?.remountDrawer?.();
+  });
+  await new Promise((r) => setTimeout(r, 200));
+  const landscapeRepayBefore = await ipadL.evaluate(() => {
+    const el = document.querySelector(
+      '#journeyAdaptiveDrawerBody .loan-card[data-loan-index="1"] [data-loan-amount-for="1"]'
+    );
+    const parseEuro = (text) =>
+      Number(String(text || "").replace(/[^\d,.-]/g, "").replace(/,/g, ""));
+    return parseEuro(el?.textContent);
+  });
+  const landscapeRepayClick = await ipadL.evaluate(() => {
+    const drawer = document.querySelector("#journeyAdaptiveDrawerBody .loan-card[data-loan-index='1']");
+    if (!drawer) return { ok: false, reason: "no drawer card" };
+    const moneyBtn = drawer.querySelector("[data-loan-money-section]");
+    const moneySection = drawer.querySelector(".goal-section-money");
+    if (moneySection?.classList.contains("is-collapsed") && moneyBtn) moneyBtn.click();
+    const input = drawer.querySelector('[data-loan-repayment="1"]');
+    if (!input) return { ok: false, reason: "no repayment input" };
+    input.value = "500";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    drawer.querySelector('[data-add-repayment="1"]')?.click();
+    return {
+      ok: true,
+      fieldCleared: input.value === "",
+      drawerOpen: document.body.classList.contains("freedom-journey-drawer-open"),
+      sel: window.FreedomJourneyAdaptive?.selection?.()
+    };
+  });
+  await new Promise((r) => setTimeout(r, 400));
+  const landscapeRepay = await ipadL.evaluate(() => {
+    const parseEuro = (text) =>
+      Number(String(text || "").replace(/[^\d,.-]/g, "").replace(/,/g, ""));
+    const drawer = document.querySelector("#journeyAdaptiveDrawerBody .loan-card[data-loan-index='1']");
+    const afterEl = drawer?.querySelector('[data-loan-amount-for="1"]');
+    const lastText = drawer?.querySelector(".journey-last-repayment strong")?.textContent || "";
+    return {
+      after: parseEuro(afterEl?.textContent),
+      lastText
+    };
+  });
+  assert.ok(Number.isFinite(landscapeRepayBefore));
+  assert.equal(landscapeRepayClick.ok, true);
+  assert.equal(landscapeRepayClick.fieldCleared, true);
+  assert.ok(Math.abs(landscapeRepay.after - (landscapeRepayBefore - 500)) < 0.02);
+  assert.match(landscapeRepay.lastText, /500/);
+  assert.equal(landscapeRepayClick.drawerOpen, true);
+  assert.equal(landscapeRepayClick.sel, 1);
+  console.log("PASS: landscape drawer — €500 repayment commits once and updates balance");
+
+  await ipadL.evaluate(() => {
+    window.FreedomJourneyAdaptive?.setSelection?.(2);
+    window.FreedomJourneyAdaptive?.remountDrawer?.();
+  });
+  await new Promise((r) => setTimeout(r, 200));
+  const landscapeSaveOpen = await ipadL.evaluate(async () => {
+    const pay = document.querySelector('#journeyAdaptiveDrawerBody input[data-field="payment"]');
+    if (pay) pay.value = "600";
+    document.querySelector('#journeyAdaptiveDrawerFooter [data-save-loan="2"]')?.click();
+    await new Promise((r) => setTimeout(r, 1200));
+    const payAfter = document.querySelector('#journeyAdaptiveDrawerBody input[data-field="payment"]');
+    return {
+      payment: Number(payAfter?.value),
+      drawer: document.body.classList.contains("freedom-journey-drawer-open"),
+      sel: window.FreedomJourneyAdaptive?.selection?.()
+    };
+  });
+  assert.equal(landscapeSaveOpen.payment, 600);
+  assert.equal(landscapeSaveOpen.drawer, true);
+  assert.equal(landscapeSaveOpen.sel, 2);
+  console.log("PASS: landscape Save — plan persists and drawer stays open");
+
   await ipadL.evaluate(() => {
     document.getElementById("journeyAdaptiveDrawerClose")?.click();
   });
@@ -638,6 +930,130 @@ try {
   assert.equal(portraitExpanded.plan, true);
   console.log("PASS: iPad portrait — inline card expansion + Save/planning");
 
+  const portraitCorrectBalance = await ipadP.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card");
+    const expand = card?.querySelector(".goal-correct-expand");
+    const mainWrap = card?.querySelector(":scope > .card-body-wrap");
+    return {
+      correctCollapsed: expand?.classList.contains("is-collapsed"),
+      expandDisplay: expand ? getComputedStyle(expand).display : null,
+      mainDisplay: mainWrap ? getComputedStyle(mainWrap).display : null
+    };
+  });
+  assert.equal(portraitCorrectBalance.correctCollapsed, true);
+  assert.equal(portraitCorrectBalance.expandDisplay, "grid");
+  assert.equal(portraitCorrectBalance.mainDisplay, "block");
+  console.log("PASS: iPad portrait — Correct balance collapsed by default (nested wraps use grid)");
+
+  await ipadP.evaluate(() => {
+    document.querySelector("#loanList .goal-correct-btn")?.click();
+  });
+  await new Promise((r) => setTimeout(r, 200));
+  const afterCorrectOpen = await ipadP.evaluate(() => ({
+    open: !document.querySelector("#loanList .goal-correct-expand")?.classList.contains("is-collapsed"),
+    cardOpen: !document.querySelector("#loanList .loan-card")?.classList.contains("is-collapsed")
+  }));
+  assert.equal(afterCorrectOpen.open, true);
+  assert.equal(afterCorrectOpen.cardOpen, true);
+  await ipadP.evaluate(() => {
+    document.querySelector("#loanList .goal-correct-btn")?.click();
+  });
+  const afterCorrectClose = await ipadP.evaluate(() => ({
+    closed: document.querySelector("#loanList .goal-correct-expand")?.classList.contains("is-collapsed")
+  }));
+  assert.equal(afterCorrectClose.closed, true);
+  console.log("PASS: iPad portrait — Correct balance toggles without collapsing card");
+
+  const paymentEdit = await ipadP.evaluate(() => {
+    const input = document.querySelector('#loanList input[data-field="payment"]');
+    if (!input) return { ok: false, reason: "no payment input" };
+    input.focus();
+    const prev = input.value;
+    input.value = "123.45";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return { ok: input.value === "123.45" && !document.querySelector("#loanList .loan-card")?.classList.contains("is-collapsed") };
+  });
+  assert.equal(paymentEdit.ok, true);
+  console.log("PASS: iPad portrait — monthly repayment input accepts edits");
+
+  await ipadP.evaluate(() => {
+    document.querySelector("#loanList .goal-correct-btn")?.click();
+  });
+  const portraitCorrectSave = await ipadP.evaluate(() => {
+    const parseEuro = (text) =>
+      Number(String(text || "").replace(/[^\d,.-]/g, "").replace(/,/g, ""));
+    const card = document.querySelector('#loanList .loan-card[data-loan-index="0"]');
+    const input = card?.querySelector('[id^="loanCorrect_"]');
+    const before = parseEuro(card?.querySelector('[data-loan-amount-for="0"]')?.textContent);
+    const target = Math.round(Math.max(0, before - 88.88) * 100) / 100;
+    if (input) input.value = String(target);
+    card?.querySelector("[data-loan-correct-balance-save]")?.click();
+    return { target, cardOpen: !card?.classList.contains("is-collapsed") };
+  });
+  await new Promise((r) => setTimeout(r, 350));
+  const portraitCorrectAfter = await ipadP.evaluate(() => {
+    const parseEuro = (text) =>
+      Number(String(text || "").replace(/[^\d,.-]/g, "").replace(/,/g, ""));
+    const card = document.querySelector('#loanList .loan-card[data-loan-index="0"]');
+    return {
+      after: parseEuro(card?.querySelector('[data-loan-amount-for="0"]')?.textContent),
+      cardOpen: !card?.classList.contains("is-collapsed")
+    };
+  });
+  portraitCorrectSave.after = portraitCorrectAfter.after;
+  portraitCorrectSave.cardOpen = portraitCorrectAfter.cardOpen;
+  assert.ok(Math.abs(portraitCorrectSave.after - portraitCorrectSave.target) < 0.02);
+  assert.equal(portraitCorrectSave.cardOpen, true);
+  console.log("PASS: iPad portrait — Save correction updates balance and keeps card open");
+
+  const portraitSaveCollapses = await ipadP.evaluate(async () => {
+    const payment = document.querySelector('#loanList input[data-field="payment"]');
+    if (payment) payment.value = "650";
+    document.querySelector('#loanList [data-save-loan="0"]')?.click();
+    await new Promise((r) => setTimeout(r, 1800));
+    const payAfter = document.querySelector('#loanList input[data-field="payment"]');
+    return {
+      payment: Number(payAfter?.value),
+      collapsed: document.querySelector("#loanList .loan-card")?.classList.contains("is-collapsed"),
+      loanCollapsed: window.state?.loans?.[0]?.collapsed
+    };
+  });
+  assert.equal(portraitSaveCollapses.payment, 650);
+  assert.ok(portraitSaveCollapses.collapsed || portraitSaveCollapses.loanCollapsed === true);
+  console.log("PASS: iPad portrait — Save plan persists and collapses expanded card");
+
+  await ipadP.evaluate(() => {
+    document.querySelector("#loanList .loan-card .journey-chevron")?.click();
+  });
+  await new Promise((r) => setTimeout(r, 300));
+
+  const portraitRenameSync = await ipadP.evaluate(async () => {
+    const name = document.querySelector('#loanList input[data-field="name"]');
+    const pay = document.querySelector('#loanList input[data-field="payment"]');
+    if (name) name.value = "Kitchen";
+    if (pay) pay.value = "555";
+    document.querySelector('#loanList [data-save-loan="0"]')?.click();
+    await new Promise((r) => setTimeout(r, 1900));
+    const card = document.querySelector("#loanList .loan-card[data-loan-index='0']");
+    return {
+      collapsedTitle: card?.querySelector(".loan-title")?.textContent?.trim(),
+      draftKeys: Object.keys(window.FreedomJourneyAdaptive?.drafts?.() || {})
+    };
+  });
+  assert.equal(portraitRenameSync.collapsedTitle, "Kitchen");
+  assert.equal(portraitRenameSync.draftKeys.length, 0);
+  await ipadP.evaluate(() => document.querySelector("#loanList .loan-card .journey-chevron")?.click());
+  await new Promise((r) => setTimeout(r, 350));
+  const portraitReopened = await ipadP.evaluate(() => ({
+    name: document.querySelector('#loanList input[data-field="name"]')?.value,
+    payment: Number(document.querySelector('#loanList input[data-field="payment"]')?.value),
+    balance: document.querySelector('[data-loan-amount-for="0"]')?.textContent?.trim()
+  }));
+  assert.equal(portraitReopened.name, "Kitchen");
+  assert.equal(portraitReopened.payment, 555);
+  assert.ok(portraitReopened.balance);
+  console.log("PASS: iPad portrait — save clears draft; collapsed/expanded show Kitchen + plan");
+
   await ipadP.evaluate(() => {
     const root = document.querySelector('#loanList .loan-card[data-loan-index="0"]');
     const name = root?.querySelector('input[data-loan="0"][data-field="name"]');
@@ -658,6 +1074,106 @@ try {
   assert.equal(afterRotate.landscapeClass, true);
   assert.equal(afterRotate.draftName, "Rotation draft probe");
   console.log("PASS: portrait→landscape rotation preserves in-memory journey drafts");
+
+  await ipadL.evaluate(() => {
+    window.FreedomJourneyAdaptive?.setSelection?.(0);
+    window.FreedomJourneyAdaptive?.remountDrawer?.();
+    const root = document.querySelector("#journeyAdaptiveDrawerBody .loan-card");
+    const name = root?.querySelector('input[data-loan="0"][data-field="name"]');
+    if (name) {
+      name.value = "Landscape pick draft";
+      window.FreedomJourneyAdaptive?.captureDraft?.(0, root);
+    }
+  });
+  const landscapeSelRing = await ipadL.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card[data-loan-index='0']");
+    const cs = card ? getComputedStyle(card) : null;
+    return {
+      hasClass: card?.classList.contains("freedom-adaptive-selected"),
+      shadow: cs?.boxShadow || ""
+    };
+  });
+  assert.equal(landscapeSelRing.hasClass, true);
+  assert.match(landscapeSelRing.shadow, /239,\s*203,\s*170/);
+  await ipadL.setViewport({ width: 1032, height: 1376, isMobile: true, hasTouch: true });
+  await ipadL.evaluate(alignScreenToViewport);
+  await new Promise((r) => setTimeout(r, 300));
+  const afterLandscapeToPortrait = await ipadL.evaluate(() => {
+    const card = document.querySelector("#loanList .loan-card[data-loan-index='0']");
+    const cs = card ? getComputedStyle(card) : null;
+    return {
+      mode: window.FreedomJourneyAdaptive?.mode?.(),
+      sel: window.FreedomJourneyAdaptive?.selection?.() ?? null,
+      drawer: document.body.classList.contains("freedom-journey-drawer-open"),
+      hasSelectedClass: card?.classList.contains("freedom-adaptive-selected"),
+      shadow: cs?.boxShadow || "",
+      draftName: window.FreedomJourneyAdaptive?.drafts?.()?.[0]?.name ?? null
+    };
+  });
+  assert.equal(afterLandscapeToPortrait.mode, "portrait");
+  assert.equal(afterLandscapeToPortrait.sel, null);
+  assert.equal(afterLandscapeToPortrait.drawer, false);
+  assert.equal(afterLandscapeToPortrait.hasSelectedClass, false);
+  assert.doesNotMatch(afterLandscapeToPortrait.shadow, /0px 0px 20px/);
+  assert.equal(afterLandscapeToPortrait.draftName, "Landscape pick draft");
+  console.log("PASS: landscape→portrait rotation clears selection ring and keeps drafts");
+
+  await ipadL.setViewport({ width: 1376, height: 1032, isMobile: true, hasTouch: true });
+  await ipadL.evaluate(alignScreenToViewport);
+  await ipadL.evaluate(() => {
+    window.FreedomJourneyAdaptive?.setSelection?.(1);
+    window.FreedomJourneyAdaptive?.remountDrawer?.();
+    const root = document.querySelector("#journeyAdaptiveDrawerBody .loan-card");
+    const pay = root?.querySelector('input[data-loan="1"][data-field="payment"]');
+    if (pay) pay.value = "333";
+    window.FreedomJourneyAdaptive?.captureDraft?.(1, root);
+  });
+  await ipadL.evaluate(() => {
+    window.FreedomJourneyAdaptive?.setSelection?.(0);
+    window.FreedomJourneyAdaptive?.remountDrawer?.();
+  });
+  await new Promise((r) => setTimeout(r, 200));
+  const draftIsolation = await ipadL.evaluate(async () => {
+    const root = document.querySelector("#journeyAdaptiveDrawerBody .loan-card");
+    const name = root?.querySelector('input[data-loan="0"][data-field="name"]');
+    if (name) name.value = "Pantry Loan";
+    const pay = root?.querySelector('input[data-loan="0"][data-field="payment"]');
+    if (pay) pay.value = "444";
+    document.querySelector('#journeyAdaptiveDrawerFooter [data-save-loan="0"]')?.click();
+    await new Promise((r) => setTimeout(r, 1200));
+    const drafts = window.FreedomJourneyAdaptive?.drafts?.() || {};
+    return {
+      draft0: drafts[0] ?? null,
+      draft1Payment: drafts[1]?.payment ?? null
+    };
+  });
+  assert.equal(draftIsolation.draft0, null);
+  assert.equal(draftIsolation.draft1Payment, "333");
+  console.log("PASS: iPad landscape — saving one journey clears only that draft");
+
+  await ipadL.evaluate(() => {
+    window.FreedomJourneyAdaptive?.setSelection?.(0);
+    window.FreedomJourneyAdaptive?.remountDrawer?.();
+  });
+  await new Promise((r) => setTimeout(r, 200));
+  const landscapeRenameSync = await ipadL.evaluate(async () => {
+    const gridAfter = document.querySelector('#loanList .loan-card[data-loan-index="0"] .loan-title')?.textContent?.trim();
+    const drawerAfter = document.querySelector("#journeyAdaptiveDrawerBody input[data-loan='0'][data-field='name']")?.value;
+    const payAfter = Number(document.querySelector("#journeyAdaptiveDrawerBody input[data-loan='0'][data-field='payment']")?.value);
+    return {
+      gridAfter,
+      drawerAfter,
+      payAfter,
+      drawerOpen: document.body.classList.contains("freedom-journey-drawer-open"),
+      draft0: window.FreedomJourneyAdaptive?.drafts?.()?.[0] ?? null
+    };
+  });
+  assert.equal(landscapeRenameSync.gridAfter, "Pantry Loan");
+  assert.equal(landscapeRenameSync.drawerAfter, "Pantry Loan");
+  assert.equal(landscapeRenameSync.payAfter, 444);
+  assert.equal(landscapeRenameSync.drawerOpen, true);
+  assert.equal(landscapeRenameSync.draft0, null);
+  console.log("PASS: iPad landscape — save syncs grid summary + drawer detail fields");
 
   const ipadGoalsP = await browser.newPage();
   await ipadGoalsP.setViewport({ width: 1032, height: 1376, isMobile: true, hasTouch: true });

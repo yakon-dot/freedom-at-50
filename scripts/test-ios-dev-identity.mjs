@@ -134,7 +134,14 @@ function readIdentities(pbx) {
       fs.readFileSync(plistPath, "utf8"),
       /CFBundleDisplayName<\/key>\s*<string>\$\(FREEDOM_DISPLAY_NAME\)<\/string>/
     );
-    console.log("PASS: apply-ios-dev-identity repairs Cap sync overwrite");
+    const iosPublicEnv = path.join(root, "ios/App/App/public/freedom-native-env.js");
+    assert.ok(fs.existsSync(iosPublicEnv), "ios public freedom-native-env.js missing after apply");
+    assert.match(
+      fs.readFileSync(iosPublicEnv, "utf8"),
+      /unlockPremiumWithoutPurchases:\s*true/
+    );
+    assert.match(fs.readFileSync(iosPublicEnv, "utf8"), /isDevBuild:\s*true/);
+    console.log("PASS: apply-ios-dev-identity repairs Cap sync overwrite + Dev native env");
   } finally {
     fs.writeFileSync(pbxPath, pbxOriginal, "utf8");
     fs.writeFileSync(plistPath, plistOriginal, "utf8");

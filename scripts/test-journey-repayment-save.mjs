@@ -21,7 +21,7 @@ assert.match(
 );
 assert.match(
   index,
-  /data-add-repayment[\s\S]*?applyJourneyRepaymentToLoan\(i\)/
+  /data-add-repayment[\s\S]*?applyJourneyRepaymentToLoan\(i,\{root:cardRoot\}\)/
 );
 console.log("PASS: source contracts for journey repayment Save/Add share");
 
